@@ -145,7 +145,7 @@ const pages = [
   },
   {
     route: "/paslaugos/dantu-protezavimas",
-    title: "Dantų protezavimas Klaipėdoje - Dantų protezai nuo 350€ | Bangų klinika",
+    title: "Dantų protezavimas Klaipėdoje - kainos nuo 350€ | Bangų klinika",
     description: "Dantų protezavimas Klaipėdoje – prieinama kaina☑️patikimi sprendimai☑️prarastiems ar pažeistiems dantims atkurti. Sužinokite gydymo galimybes⏩Bangų klinikoje jau dabar.",
     schema: serviceSchema("Dantų protezavimas Klaipėdoje", "Dantų protezavimas", "Dantų protezavimo paslauga teikiama Bangų odontologijos klinikoje Klaipėdoje. Paslauga skirta pacientams, norintiems atkurti dantų funkciją ir estetiką Klaipėdos mieste.", `${SITE_ORIGIN}/paslaugos/dantu-protezavimas/`),
   },

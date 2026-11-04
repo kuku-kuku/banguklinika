@@ -9423,7 +9423,7 @@ function DantuProtezavimas() {
     /* @__PURE__ */ jsx(
       SEO,
       {
-        title: "Dantų protezavimas Klaipėdoje - Dantų protezai nuo 350€",
+        title: "Dantų protezavimas Klaipėdoje - kainos nuo 350€",
         description: "Dantų protezavimas Klaipėdoje – prieinama kaina☑️patikimi sprendimai☑️prarastiems ar pažeistiems dantims atkurti. Sužinokite gydymo galimybes⏩Bangų klinikoje jau dabar.",
         keywords: "dantu protezavimas, cerec, cirkonio keramika, protezai, klaipeda, implantai",
         structuredData
