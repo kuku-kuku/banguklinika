@@ -7877,6 +7877,126 @@ function DantuPlombavimas() {
     )
   ] });
 }
+function BeforeAfterSlider({
+  beforeSrc,
+  afterSrc,
+  beforeAlt = "Prieš procedūrą",
+  afterAlt = "Po procedūros",
+  className = "",
+  heightClass = "h-[220px] sm:h-[250px] lg:h-[280px]"
+}) {
+  const [sliderX, setSliderX] = useState(50);
+  const [missing, setMissing] = useState(false);
+  if (missing) {
+    return /* @__PURE__ */ jsx(
+      "div",
+      {
+        className: `relative w-full overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 ${className}`,
+        children: /* @__PURE__ */ jsx("div", { className: `flex w-full items-center justify-center text-sm text-slate-400 ${heightClass}`, children: "Nuotrauka ruošiama" })
+      }
+    );
+  }
+  const updateSlider = (clientX, rect) => {
+    const x = (clientX - rect.left) / rect.width * 100;
+    setSliderX(Math.max(0, Math.min(100, x)));
+  };
+  return /* @__PURE__ */ jsx(
+    "div",
+    {
+      className: `relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm select-none ${className}`,
+      children: /* @__PURE__ */ jsxs(
+        "div",
+        {
+          className: `relative w-full ${heightClass}`,
+          onMouseMove: (e) => {
+            if (e.buttons !== 1) return;
+            updateSlider(e.clientX, e.currentTarget.getBoundingClientRect());
+          },
+          onClick: (e) => updateSlider(e.clientX, e.currentTarget.getBoundingClientRect()),
+          onTouchMove: (e) => updateSlider(e.touches[0].clientX, e.currentTarget.getBoundingClientRect()),
+          children: [
+            /* @__PURE__ */ jsx(
+              "img",
+              {
+                src: afterSrc,
+                alt: afterAlt,
+                loading: "lazy",
+                onError: () => setMissing(true),
+                className: "absolute inset-0 w-full h-full object-cover pointer-events-none",
+                draggable: false
+              }
+            ),
+            /* @__PURE__ */ jsx(
+              "div",
+              {
+                className: "absolute inset-0",
+                style: {
+                  clipPath: `inset(0 ${100 - sliderX}% 0 0)`
+                },
+                children: /* @__PURE__ */ jsx(
+                  "img",
+                  {
+                    src: beforeSrc,
+                    alt: beforeAlt,
+                    loading: "lazy",
+                    onError: () => setMissing(true),
+                    className: "absolute inset-0 w-full h-full object-cover pointer-events-none",
+                    draggable: false
+                  }
+                )
+              }
+            ),
+            /* @__PURE__ */ jsx("span", { className: "absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow", children: "Prieš" }),
+            /* @__PURE__ */ jsx("span", { className: "absolute top-3 right-3 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white shadow", children: "Po" }),
+            /* @__PURE__ */ jsx(
+              "div",
+              {
+                className: "absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.08)]",
+                style: { left: `calc(${sliderX}% - 1px)` }
+              }
+            ),
+            /* @__PURE__ */ jsx(
+              "div",
+              {
+                className: "absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10",
+                style: { left: `${sliderX}%` },
+                children: /* @__PURE__ */ jsx("div", { className: "flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white shadow-lg", children: /* @__PURE__ */ jsxs(
+                  "svg",
+                  {
+                    viewBox: "0 0 24 24",
+                    className: "h-5 w-5 text-slate-700",
+                    fill: "none",
+                    stroke: "currentColor",
+                    strokeWidth: "2",
+                    strokeLinecap: "round",
+                    strokeLinejoin: "round",
+                    "aria-hidden": true,
+                    children: [
+                      /* @__PURE__ */ jsx("path", { d: "M8 6l-6 6 6 6" }),
+                      /* @__PURE__ */ jsx("path", { d: "M16 6l6 6-6 6" })
+                    ]
+                  }
+                ) })
+              }
+            ),
+            /* @__PURE__ */ jsx(
+              "input",
+              {
+                type: "range",
+                min: "0",
+                max: "100",
+                value: sliderX,
+                onChange: (e) => setSliderX(Number(e.target.value)),
+                className: "absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0",
+                "aria-label": "Before and after slider"
+              }
+            )
+          ]
+        }
+      )
+    }
+  );
+}
 const container$19 = {
   hidden: { opacity: 0, y: 10 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut", staggerChildren: 0.06 } }
@@ -7894,10 +8014,43 @@ const SL$13 = "#ecf5fb";
 function CheckIcon$1a() {
   return /* @__PURE__ */ jsx("svg", { viewBox: "0 0 24 24", className: "w-5 h-5 shrink-0 text-brand", "aria-hidden": true, children: /* @__PURE__ */ jsx("path", { d: "M20 6L9 17l-5-5", fill: "none", stroke: "currentColor", strokeWidth: "2" }) });
 }
+const cases$2 = [
+  {
+    slug: "nudile-krastai",
+    title: "Nudilę dantų kraštai",
+    desc: "Nudilus kandamiesiems kraštams, dantys gali atrodyti trumpesni, pasikeisti jų forma. Kompozitine medžiaga galima atkurti prarastus audinius."
+  },
+  {
+    slug: "nuskiles-kampas",
+    title: "Nuskilęs danties kampas",
+    desc: "Net ir nedidelis nuskilimas gali pakeisti danties formą ir bendrą šypsenos vaizdą. Plombuojant galima atkurti prarastą danties dalį, jo formą ir kraštą, priderinant kompozitinės medžiagos spalvą prie natūralaus danties."
+  },
+  {
+    slug: "nevienodo-ilgio",
+    title: "Nevienodo ilgio priekiniai dantys",
+    desc: "Kai priekiniai dantys skiriasi ilgiu, jų kandamieji kraštai gali sudaryti nelygią šypsenos liniją. Estetiniu plombavimu galima pakoreguoti dantų ilgį ir kraštus, atsižvelgiant į natūralią dantų formą bei sąkandį."
+  },
+  {
+    slug: "tarpai",
+    title: "Tarpai tarp dantų",
+    desc: "Kai kuriais atvejais nedidelius tarpdančių tarpus galima sumažinti kompozitine medžiaga, koreguojant dantų formą ir proporcijas."
+  },
+  {
+    slug: "po-ortodontinio",
+    title: "Formos korekcijos po ortodontinio gydymo",
+    desc: "Po ortodontinio gydymo dantų padėtis gali būti taisyklinga, tačiau jų forma, ilgis ar kandamieji kraštai vis dar gali būti nevienodi. Estetinio dantų plombavimo metu galima koreguoti ir atkurti dantų formą bei proporcijas."
+  },
+  {
+    slug: "harmonija",
+    title: "Tiesūs dantys, bet trūksta harmonijos",
+    desc: "Kartais dantų padėtis yra taisyklinga, tačiau jų forma, ilgis ar proporcijos tarpusavyje nedera. Tokiais atvejais estetiniu plombavimu galima koreguoti dantų formą ir proporcijas, siekiant vientisesnio šypsenos vaizdo."
+  }
+];
 const tocSections$17 = [
   { id: "kainos", label: "Kainos" },
   { id: "kas-yra", label: "Kas yra estetinis plombavimas?" },
   { id: "problemos", label: "Kokias problemas sprendžia?" },
+  { id: "atvejai", label: "Atvejai prieš / po" },
   { id: "procesas", label: "Kaip atliekamas?" },
   { id: "privalumai", label: "Privalumai" },
   { id: "rezultato-trukme", label: "Rezultato trukmė" },
@@ -8035,6 +8188,29 @@ function EstetinisPlombavimas() {
               ] }, i)) }),
               /* @__PURE__ */ jsx("p", { className: "text-slate-700 leading-relaxed mt-6", children: "Priklausomai nuo situacijos, estetiniu plombavimu galima koreguoti vieną dantį arba kelis dantis vienu metu. Vieno vizito metu dažnai atkuriami 4–6 priekiniai dantys, todėl pacientas rezultatą mato tą pačią dieną." })
             ] }) }),
+            /* @__PURE__ */ jsx(motion.section, { id: "atvejai", className: sectionWrap$14, variants: item$19, children: /* @__PURE__ */ jsx("div", { className: "rounded-3xl overflow-hidden border border-sky-200/40", style: { backgroundColor: SL$13 }, children: /* @__PURE__ */ jsxs("div", { className: "p-7 sm:p-10 lg:p-12", children: [
+              /* @__PURE__ */ jsxs("div", { className: "text-center mb-10 lg:mb-14", children: [
+                /* @__PURE__ */ jsx("h2", { className: "text-3xl font-extrabold tracking-tight mb-3", style: { color: P$13 }, children: "Keli dažniausi atvejai, kada gali būti atliekamas estetinis plombavimas" }),
+                /* @__PURE__ */ jsx("div", { className: "h-1.5 w-20 mx-auto rounded-full", style: { backgroundColor: S$13 } }),
+                /* @__PURE__ */ jsx("p", { className: "text-slate-500 text-sm mt-4", children: "Patraukite slankiklį ir palyginkite rezultatą prieš ir po procedūros." })
+              ] }),
+              /* @__PURE__ */ jsx("div", { className: "space-y-12 lg:space-y-16", children: cases$2.map((c, i) => /* @__PURE__ */ jsxs("div", { className: "grid md:grid-cols-2 gap-6 md:gap-10 lg:gap-14 items-center", children: [
+                /* @__PURE__ */ jsx("div", { className: i % 2 === 1 ? "md:order-2" : "", children: /* @__PURE__ */ jsx(
+                  BeforeAfterSlider,
+                  {
+                    beforeSrc: `/estetinis-plombavimas/${c.slug}-pries.webp`,
+                    afterSrc: `/estetinis-plombavimas/${c.slug}-po.webp`,
+                    beforeAlt: `${c.title} – prieš estetinį plombavimą`,
+                    afterAlt: `${c.title} – po estetinio plombavimo`,
+                    heightClass: "aspect-[3/2]"
+                  }
+                ) }),
+                /* @__PURE__ */ jsxs("div", { className: i % 2 === 1 ? "md:order-1" : "", children: [
+                  /* @__PURE__ */ jsx("h3", { className: "text-2xl sm:text-[1.75rem] font-bold tracking-tight mb-3", style: { color: P$13 }, children: c.title }),
+                  /* @__PURE__ */ jsx("p", { className: "text-slate-600 leading-relaxed", children: c.desc })
+                ] })
+              ] }, c.slug)) })
+            ] }) }) }),
             /* @__PURE__ */ jsx(motion.section, { id: "procesas", className: sectionWrap$14, variants: item$19, children: /* @__PURE__ */ jsxs("div", { className: whiteCard$12, children: [
               /* @__PURE__ */ jsx("h2", { className: "text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6", children: "Kaip atliekamas estetinis plombavimas?" }),
               /* @__PURE__ */ jsx("p", { className: "text-slate-700 leading-relaxed mb-6", children: "Estetinis plombavimas Bangų odontologijos klinikoje atliekamas laikantis nuoseklios ir kruopščiai suplanuotos procedūros eigos, užtikrinančios tiek estetiką, tiek dantų ilgaamžiškumą. Kiekvienas etapas pritaikomas individualiai, atsižvelgiant į paciento dantų būklę ir norimą pasiekti rezultatą." }),
@@ -9253,111 +9429,6 @@ function VaikuOdontologija() {
       }
     )
   ] });
-}
-function BeforeAfterSlider({
-  beforeSrc,
-  afterSrc,
-  beforeAlt = "Prieš procedūrą",
-  afterAlt = "Po procedūros",
-  className = ""
-}) {
-  const [sliderX, setSliderX] = useState(50);
-  const updateSlider = (clientX, rect) => {
-    const x = (clientX - rect.left) / rect.width * 100;
-    setSliderX(Math.max(0, Math.min(100, x)));
-  };
-  return /* @__PURE__ */ jsx(
-    "div",
-    {
-      className: `relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm select-none ${className}`,
-      children: /* @__PURE__ */ jsxs(
-        "div",
-        {
-          className: "relative w-full h-[220px] sm:h-[250px] lg:h-[280px]",
-          onMouseMove: (e) => {
-            if (e.buttons !== 1) return;
-            updateSlider(e.clientX, e.currentTarget.getBoundingClientRect());
-          },
-          onClick: (e) => updateSlider(e.clientX, e.currentTarget.getBoundingClientRect()),
-          onTouchMove: (e) => updateSlider(e.touches[0].clientX, e.currentTarget.getBoundingClientRect()),
-          children: [
-            /* @__PURE__ */ jsx(
-              "img",
-              {
-                src: afterSrc,
-                alt: afterAlt,
-                className: "absolute inset-0 w-full h-full object-cover pointer-events-none",
-                draggable: false
-              }
-            ),
-            /* @__PURE__ */ jsx(
-              "div",
-              {
-                className: "absolute inset-0",
-                style: {
-                  clipPath: `inset(0 ${100 - sliderX}% 0 0)`
-                },
-                children: /* @__PURE__ */ jsx(
-                  "img",
-                  {
-                    src: beforeSrc,
-                    alt: beforeAlt,
-                    className: "absolute inset-0 w-full h-full object-cover pointer-events-none",
-                    draggable: false
-                  }
-                )
-              }
-            ),
-            /* @__PURE__ */ jsx("span", { className: "absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow", children: "Prieš" }),
-            /* @__PURE__ */ jsx("span", { className: "absolute top-3 right-3 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white shadow", children: "Po" }),
-            /* @__PURE__ */ jsx(
-              "div",
-              {
-                className: "absolute top-0 bottom-0 w-[2px] bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.08)]",
-                style: { left: `calc(${sliderX}% - 1px)` }
-              }
-            ),
-            /* @__PURE__ */ jsx(
-              "div",
-              {
-                className: "absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10",
-                style: { left: `${sliderX}%` },
-                children: /* @__PURE__ */ jsx("div", { className: "flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white shadow-lg", children: /* @__PURE__ */ jsxs(
-                  "svg",
-                  {
-                    viewBox: "0 0 24 24",
-                    className: "h-5 w-5 text-slate-700",
-                    fill: "none",
-                    stroke: "currentColor",
-                    strokeWidth: "2",
-                    strokeLinecap: "round",
-                    strokeLinejoin: "round",
-                    "aria-hidden": true,
-                    children: [
-                      /* @__PURE__ */ jsx("path", { d: "M8 6l-6 6 6 6" }),
-                      /* @__PURE__ */ jsx("path", { d: "M16 6l6 6-6 6" })
-                    ]
-                  }
-                ) })
-              }
-            ),
-            /* @__PURE__ */ jsx(
-              "input",
-              {
-                type: "range",
-                min: "0",
-                max: "100",
-                value: sliderX,
-                onChange: (e) => setSliderX(Number(e.target.value)),
-                className: "absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0",
-                "aria-label": "Before and after slider"
-              }
-            )
-          ]
-        }
-      )
-    }
-  );
 }
 const container$14 = {
   hidden: { opacity: 0, y: 10 },
