@@ -194,7 +194,7 @@ export default function PulinioAtverimas() {
                   </Link>
                 </div>
                 <div className="relative bg-sky-50">                  <img
-                    src="/team/Jonas-light.jpg"
+                    src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                   loading="lazy"

@@ -23,7 +23,7 @@ const offers = [
       'Lielisks risinājums pacientiem, kuri vēlas dabiska izskata, ilgmūžīgas un bezmetāla zobu restaurācijas.',
     ctaText: 'Uzzināt vairāk par cirkonija kroņiem',
     ctaHref: '/lv/kontakti#registracija',
-    note: 'Bezmaksas sākotnējā konsultācija un ārsta sagatavots ārstniecības plāns. Iespēja maksāt pa daļām. Akcija ir spēkā līdz 2026-01-31.',
+    note: 'Sākotnējā konsultācija un ārsta sagatavots ārstniecības plāns – bez maksas, turpinot ārstēšanu mūsu klīnikā. Iespēja maksāt pa daļām. Akcija ir spēkā līdz 2026-01-31.',
     poster: true,
   },
   {
@@ -50,7 +50,7 @@ const offers = [
 const general = {
   treatmentDiscountTitle: 'Vispārīgā akcija turpinātai ārstniecībai',
   treatmentDiscountText:
-    'Pēc bezmaksas sākotnējās apskates tiek piemērotas atlaides turpinātai ārstniecībai, pārejot uz pilnu ārstniecības plānu. Konkrētas atlaides un nosacījumus uzzināsiet reģistrācijas laikā.',
+    'Turpinot ārstēšanu pie mums, sākotnējā apskate ir bez maksas, bet, pārejot uz pilnu ārstniecības plānu, tiek piemērotas atlaides turpmākajai ārstniecībai. Konkrētas atlaides un nosacījumus uzzināsiet reģistrācijas laikā.',
   note: '* Piedāvājumi ir spēkā, kamēr norādīts vietnē. Vairāk informācijas – reģistrācijas laikā.',
 }
 
@@ -69,7 +69,7 @@ export default function IpasiPiedavajumiLv() {
       <SEO
         lang="lv"
         title="All-on-4 zobu implantācija Klaipēdā – īpašie piedāvājumi"
-        description="Pilna žokļa atjaunošana uz 4 implantiem Klaipēdā – tikai 1 dienā no 3800 €. Īpašie piedāvājumi zobu implantācijai. Bezmaksas konsultācija."
+        description="Pilna žokļa atjaunošana uz 4 implantiem Klaipēdā – tikai 1 dienā no 3800 €. Īpašie piedāvājumi zobu implantācijai. Konsultācija bez maksas, turpinot ārstēšanu."
         canonical={`${SITE_URL}/lv/ipasi-piedavajumi`}
         alternates={[
           { lang: 'lt', url: `${SITE_URL}/ypatingi-pasiulymai` },

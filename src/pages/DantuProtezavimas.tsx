@@ -355,7 +355,7 @@ export default function DantuProtezavimas() {
                   </Link>
                 </div>
 
-                {/* Right: Jonas photo with fade */}
+                {/* Right: doctor photo with fade */}
                 <div className="relative bg-sky-50">
                   <img
                     src="/team/Donatas_light.jpg"

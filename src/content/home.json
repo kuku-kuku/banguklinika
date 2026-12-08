@@ -1,6 +1,6 @@
 {
   "seo": {
-    "description": "Odontologijos klinika Klaipėdoje: dantų gydymas, implantacija (Straumann®/Neodent®), CEREC protezavimas per 1 vizitą, AIRFLOW® higiena, estetinis plombavimas. Nemokama pirminė konsultacija ir nuolaidos.",
+    "description": "Odontologijos klinika Klaipėdoje: dantų gydymas, implantacija (Straumann®/Neodent®), CEREC protezavimas per 1 vizitą, AIRFLOW® higiena, estetinis plombavimas. Pirminė konsultacija nemokama tęsiantiems gydymą.",
     "keywords": "odontologijos klinika Klaipėda, dantų gydymas Klaipėda, dantų implantai, CEREC Klaipėda, burnos higiena, estetinė odontologija, dantų protezavimas",
     "image": "https://banguklinika.lt/hero.jpg"
   },
@@ -35,7 +35,7 @@
   ],
   "freeConsult": {
     "title": "Pirminė konsultacija nemokama",
-    "text": "Užsiregistruokite pirminiam įvertinimui ir gaukite 10–15% nuolaidą tęstiniam gydymui pereinant į pilną planą.",
+    "text": "Pirminė konsultacija nekainuoja, jei gydymą tęsiate mūsų klinikoje. Pereinantiems į pilną gydymo planą – 10–15% nuolaida tęstiniam gydymui.",
     "cta": "Registracija internetu",
     "note": "* Nuolaidos taikomos pagal klinikos taisykles. Daugiau informacijos – registracijos metu."
   },

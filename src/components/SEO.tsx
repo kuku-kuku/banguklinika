@@ -53,7 +53,7 @@ export default function SEO({
 
   const finalDescription =
     description ||
-    "Odontologijos klinika Klaipėdoje. Dantų gydymas, implantacija, CEREC protezavimas, burnos higiena. Nemokama konsultacija.";
+    "Odontologijos klinika Klaipėdoje. Dantų gydymas, implantacija, CEREC protezavimas, burnos higiena. Pirminė konsultacija nemokama tęsiantiems gydymą.";
 
   const canonicalUrl = canonical || SITE_URL;
   const { language, ogLocale } = LANG_META[lang] ?? LANG_META['lt'];

@@ -1090,7 +1090,7 @@ const navLv = [
 const homeLv = {
   seo: {
     title: "Zobārstniecības klīnika Klaipēdā",
-    description: "Zobārstniecības klīnika Klaipēdā: zobu ārstniecība, implantācija (Straumann®/Neodent®), CEREC protezēšana 1 vizītē, AIRFLOW® higiēna, estētiskā plombēšana. Bezmaksas sākotnējā konsultācija.",
+    description: "Zobārstniecības klīnika Klaipēdā: zobu ārstniecība, implantācija (Straumann®/Neodent®), CEREC protezēšana 1 vizītē, AIRFLOW® higiēna, estētiskā plombēšana. Sākotnējā konsultācija bez maksas, turpinot ārstēšanu pie mums.",
     keywords: "zobārstniecības klīnika Klaipēda, zobu ārstniecība Klaipēda, zobu implanti, CEREC Klaipēda, mutes higiēna, estētiskā zobārstniecība, zobu protezēšana"
   },
   hero: {
@@ -1113,7 +1113,7 @@ const homeLv = {
     ]
   },
   freeConsult: {
-    text: "Pierakstieties sākotnējam novērtējumam un saņemiet 10–15% atlaidi turpmākajai ārstniecībai, pārejot uz pilnu plānu.",
+    text: "Ja turpināt ārstēšanu mūsu klīnikā, sākotnējā konsultācija ir bez maksas. Pārejot uz pilnu ārstēšanas plānu – 10–15% atlaide turpmākajai ārstēšanai.",
     cta: "Reģistrācija tiešsaistē"
   }
 };
@@ -2064,7 +2064,7 @@ function SEO({
 }) {
   const cleanTitle = (title || "").replace(/\s*[|–—-]\s*Bangų\s*kl[iī]nika\s*$/i, "").replace(/\s*Bangų\s*kl[iī]nika\s*$/i, "").trim();
   const finalTitle = cleanTitle ? `${cleanTitle} | ${SITE_NAME}` : isHome ? HOME_TITLE : SITE_NAME;
-  const finalDescription = description || "Odontologijos klinika Klaipėdoje. Dantų gydymas, implantacija, CEREC protezavimas, burnos higiena. Nemokama konsultacija.";
+  const finalDescription = description || "Odontologijos klinika Klaipėdoje. Dantų gydymas, implantacija, CEREC protezavimas, burnos higiena. Pirminė konsultacija nemokama tęsiantiems gydymą.";
   const canonicalUrl = canonical || SITE_URL;
   const { language, ogLocale } = LANG_META[lang] ?? LANG_META["lt"];
   return /* @__PURE__ */ jsxs(Helmet, { children: [
@@ -4675,7 +4675,6 @@ const TEAM$1 = [
   { name: "Agnė Jurkutė", role: "Protezuojanti gydytoja odontologė", img: "/team/Agnė_light LT.jpg" },
   { name: "Donatas Bitinas", role: "Implantuojantis gydytojas odontologas", img: "/team/Donatas_light.jpg" },
   { name: "Donatas Kubilius", role: "Gydytojas, Veido ir Žandikaulių chirurgas", img: "/team/donataskubilius.jpg" },
-  { name: "Jonas Sabulis", role: "Protezuojantis gydytojas odontologas", img: "/team/Jonas-light.jpg" },
   { name: "Odeta Venckutė", role: "Gydytoja odontologė", img: "/team/Odeta-light.jpg" },
   { name: "Rūta Garšvienė", role: "Burnos higienistė, tiesinimo kapomis koordinatorė", img: "/team/Rūta_light.jpg" }
 ];
@@ -4852,7 +4851,7 @@ function Home() {
       {
         isHome: true,
         title: "Odontologijos klinika (stomatologijos) Klaipėdoje",
-        description: "Bangų klinika Klaipėdoje: visos dantų gydymo paslaugos – modernūs estetiniai sprendimai, individualūs gydymo planai. Nemokama pirminė konsultacija.",
+        description: "Bangų klinika Klaipėdoje: visos dantų gydymo paslaugos – modernūs estetiniai sprendimai, individualūs gydymo planai. Pirminė konsultacija nemokama tęsiantiems gydymą.",
         keywords: (_a2 = home.seo) == null ? void 0 : _a2.keywords,
         image: (_b2 = home.seo) == null ? void 0 : _b2.image,
         structuredData: {
@@ -5180,7 +5179,7 @@ function Home() {
           "Pirminė konsultacija ",
           /* @__PURE__ */ jsx("span", { style: { color: C$5.teal }, children: "nemokama" })
         ] }),
-        /* @__PURE__ */ jsx("p", { className: "mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl", children: "Mūsų tikslas – aiškus kelias link Jūsų sveikos šypsenos be jokių paslėptų mokesčių." }),
+        /* @__PURE__ */ jsx("p", { className: "mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl", children: "Tęsiantiems gydymą mūsų klinikoje pirminė konsultacija nekainuoja. Aiškus gydymo planas ir sąžininga kaina – be jokių paslėptų mokesčių." }),
         /* @__PURE__ */ jsx("div", { className: "pt-6", children: /* @__PURE__ */ jsx(
           Link,
           {
@@ -6551,12 +6550,6 @@ const team$1 = [
     photoFile: "Rūta_light"
   },
   {
-    name: "Jonas Sabulis",
-    role: "Protezuojantis gydytojas odontologas",
-    license: "OPL-05936",
-    photoFile: "Jonas-light"
-  },
-  {
     name: "Agnė Jurkutė",
     role: "Protezuojanti gydytoja odontologė",
     license: "OPL-05703",
@@ -6809,7 +6802,7 @@ const offers$1 = [
     suitableFor: "Puikus sprendimas pacientams, kurie nori natūraliai atrodančių, ilgaamžių ir metalų neturinčių dantų restauracijų.",
     ctaText: "Sužinoti daugiau apie cirkonio vainikėlius",
     ctaHref: "/ypatingi-pasiulymai/cirkonio-keramikos-vainikeliai",
-    note: "Nemokama pirminė konsultacija ir gydytojo sudarytas gydymo planas. Galimybė mokėti dalimis. Akcija galioja iki 2026-01-31.",
+    note: "Pirminė konsultacija ir gydytojo sudarytas gydymo planas – nemokamai, tęsiant gydymą mūsų klinikoje. Galimybė mokėti dalimis. Akcija galioja iki 2026-01-31.",
     poster: true
   },
   {
@@ -6834,7 +6827,7 @@ const offers$1 = [
 ];
 const general$1 = {
   treatmentDiscountTitle: "Bendra akcija tęstiniam gydymui",
-  treatmentDiscountText: "Po nemokamos pirminės apžiūros taikomos nuolaidos tęstiniam gydymui, pereinant į pilną gydymo planą. Konkrečias nuolaidas ir sąlygas sužinosite registracijos metu.",
+  treatmentDiscountText: "Tęsiantiems gydymą pirminė apžiūra nemokama, o pereinant į pilną gydymo planą taikomos nuolaidos tęstiniam gydymui. Konkrečias nuolaidas ir sąlygas sužinosite registracijos metu.",
   note: "* Pasiūlymai galioja kol nurodyta svetainėje. Daugiau informacijos – registracijos metu."
 };
 const offers$2 = {
@@ -10322,7 +10315,7 @@ function DantuTraukimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -10620,7 +10613,7 @@ function DantuTiesinimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -10949,7 +10942,7 @@ function EndodontinisGydymas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -11645,7 +11638,7 @@ function CirkonioOffer() {
               /* @__PURE__ */ jsx(
                 "img",
                 {
-                  src: "/team/Jonas-light.jpg",
+                  src: "/team/Donatas_light.jpg",
                   alt: "Bangų odontologijos klinikos gydytojas",
                   className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                   loading: "lazy"
@@ -11827,7 +11820,7 @@ function AllOn4Implants() {
               /* @__PURE__ */ jsx(
                 "img",
                 {
-                  src: "/team/Jonas-light.jpg",
+                  src: "/team/Donatas_light.jpg",
                   alt: "Bangų odontologijos klinikos gydytojas",
                   className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                   loading: "lazy"
@@ -13138,7 +13131,7 @@ function ProtiniuDantuSalinimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -13395,7 +13388,7 @@ function RentgenologiniaiTyrimai() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -13670,7 +13663,7 @@ function VienmomeneImplantacija() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -13909,7 +13902,7 @@ function DantuKarunieles() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -14247,7 +14240,7 @@ function KompensacijaProtezavimui() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -14506,7 +14499,7 @@ function SinusoPakelimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -14810,7 +14803,7 @@ function ZandikaulioKauloPriauginimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -15126,7 +15119,7 @@ function DantuTiltai() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -15420,7 +15413,7 @@ function BruksizmoDantuKapa() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -15704,7 +15697,7 @@ function CirkonioKeramikosVainikelis() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -15948,7 +15941,7 @@ function VaikuProfilaktinisPatikrinimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -16175,7 +16168,7 @@ function DantuHigienaVaikams() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -16409,7 +16402,7 @@ function TerapinisDantuGydymas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -16697,7 +16690,7 @@ function GydymasIconSistema() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -16934,7 +16927,7 @@ function DantuBalinimoKapos() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -17172,7 +17165,7 @@ function StraumannDantuImplantai() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -17919,7 +17912,7 @@ function DantuBalinimasSuLempa() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -18607,7 +18600,7 @@ function ZobuBalinesanaArLampuLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -18816,7 +18809,7 @@ function DantuMikroprotezavimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -19063,7 +19056,7 @@ function DantuUzklotai() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -19302,7 +19295,7 @@ function IsimamiProtezai() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -19559,7 +19552,7 @@ function PulinioAtverimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -19808,7 +19801,7 @@ function DantenuUzdegimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -20094,7 +20087,7 @@ function DantuFluoravimas() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light.jpg",
+                    src: "/team/Donatas_light.jpg",
                     alt: "Bangų odontologijos klinikos gydytojas",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -22441,7 +22434,6 @@ const POPULAR_SERVICES_LV = [
 const TEAM = [
   { name: "Donatas Bitinas", role: "Implantologs, zobārsts", img: "/team/Donatas_light LV.jpg" },
   { name: "Donatas Kubilius", role: "Sejas un žokļu ķirurgs", img: "/team/Donatas_Kubliuslight LV.jpg" },
-  { name: "Jonas Sabulis", role: "Protezējošs zobārsts", img: "/team/Jonas-light LV.jpg" },
   { name: "Odeta Venckutė", role: "Zobārste", img: "/team/Odeta-light LV.jpg" },
   { name: "Rūta Garšvienė", role: "Mutes higiēniste, kapu izlīdzināšanas koordinatore", img: "/team/Rūta_light LV.jpg" }
 ];
@@ -23939,7 +23931,6 @@ let team = [
   { name: "Donatas Kubilius", role: "Sejas un žokļu ķirurgs", license: "MPL-18980", photoFile: "Donatas_Kubliuslight LV" },
   { name: "Eglė Daknienė", role: "Zobu tehniķe", license: "BPL-04671" },
   { name: "Rūta Garšvienė", role: "Mutes higieniste, zobu izlīdzināšanas kapteiņu koordinatore", license: "BPL-07858", photoFile: "Rūta_light LV" },
-  { name: "Jonas Sabulis", role: "Protezēšanas zobārsts", license: "OPL-05936", photoFile: "Jonas-light LV" },
   { name: "Goda Daknytė", role: "Klīnikas administrācijas vadītāja" }
 ];
 team = team.slice().sort((a, b) => Number(hasPhoto(b.name, b.photoFile)) - Number(hasPhoto(a.name, a.photoFile)) || a.name.localeCompare(b.name));
@@ -26051,7 +26042,7 @@ function ZobuIzlinesanaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -27781,7 +27772,7 @@ function ZobuEkstrakcijaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -28078,7 +28069,7 @@ function EndodontijaLv() {
             /* @__PURE__ */ jsx(
               "img",
               {
-                src: "/team/Jonas-light%20LV.jpg",
+                src: "/team/Donatas_light%20LV.jpg",
                 alt: "Bangų zobārstniecības klīnikas ārsts",
                 className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                 loading: "lazy"
@@ -28537,7 +28528,7 @@ const offers = [
     suitableFor: "Lielisks risinājums pacientiem, kuri vēlas dabiska izskata, ilgmūžīgas un bezmetāla zobu restaurācijas.",
     ctaText: "Uzzināt vairāk par cirkonija kroņiem",
     ctaHref: "/lv/kontakti#registracija",
-    note: "Bezmaksas sākotnējā konsultācija un ārsta sagatavots ārstniecības plāns. Iespēja maksāt pa daļām. Akcija ir spēkā līdz 2026-01-31.",
+    note: "Sākotnējā konsultācija un ārsta sagatavots ārstniecības plāns – bez maksas, turpinot ārstēšanu mūsu klīnikā. Iespēja maksāt pa daļām. Akcija ir spēkā līdz 2026-01-31.",
     poster: true
   },
   {
@@ -28560,7 +28551,7 @@ const offers = [
 ];
 const general = {
   treatmentDiscountTitle: "Vispārīgā akcija turpinātai ārstniecībai",
-  treatmentDiscountText: "Pēc bezmaksas sākotnējās apskates tiek piemērotas atlaides turpinātai ārstniecībai, pārejot uz pilnu ārstniecības plānu. Konkrētas atlaides un nosacījumus uzzināsiet reģistrācijas laikā.",
+  treatmentDiscountText: "Turpinot ārstēšanu pie mums, sākotnējā apskate ir bez maksas, bet, pārejot uz pilnu ārstniecības plānu, tiek piemērotas atlaides turpmākajai ārstniecībai. Konkrētas atlaides un nosacījumus uzzināsiet reģistrācijas laikā.",
   note: "* Piedāvājumi ir spēkā, kamēr norādīts vietnē. Vairāk informācijas – reģistrācijas laikā."
 };
 function IpasiPiedavajumiLv() {
@@ -28578,7 +28569,7 @@ function IpasiPiedavajumiLv() {
       {
         lang: "lv",
         title: "All-on-4 zobu implantācija Klaipēdā – īpašie piedāvājumi",
-        description: "Pilna žokļa atjaunošana uz 4 implantiem Klaipēdā – tikai 1 dienā no 3800 €. Īpašie piedāvājumi zobu implantācijai. Bezmaksas konsultācija.",
+        description: "Pilna žokļa atjaunošana uz 4 implantiem Klaipēdā – tikai 1 dienā no 3800 €. Īpašie piedāvājumi zobu implantācijai. Konsultācija bez maksas, turpinot ārstēšanu.",
         canonical: `${SITE_URL$1}/lv/ipasi-piedavajumi`,
         alternates: [
           { lang: "lt", url: `${SITE_URL$1}/ypatingi-pasiulymai` },
@@ -29157,7 +29148,7 @@ function StraumannImplantiLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -29438,7 +29429,7 @@ function SinusaPacelsanaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -29750,7 +29741,7 @@ function ZoklakaulaAugmentacijaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -30072,7 +30063,7 @@ function GudribasZobuIzvilksanaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -30338,7 +30329,7 @@ function AbscesaAtversanaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -30592,7 +30583,7 @@ function TulitejasImplantacijaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -30834,7 +30825,7 @@ function CirkonijaKeramikasKronitisLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -31092,7 +31083,7 @@ function ZobuKronitiLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -31459,7 +31450,7 @@ function ZobuTiltiLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -31758,7 +31749,7 @@ function MikroprotezesanaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -32012,7 +32003,7 @@ function ZobuUzlikasLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -32258,7 +32249,7 @@ function IznemamasProtezesLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -32502,7 +32493,7 @@ function ProtezesanasKompensacijaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -32767,7 +32758,7 @@ function TerapeitiskaArstesanaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -33062,7 +33053,7 @@ function ArstesanaIconSistemaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -33308,7 +33299,7 @@ function SmaganuIekaisumsGingivitsLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -33603,7 +33594,7 @@ function BruksismaKapaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -33893,7 +33884,7 @@ function ZobuBalinesanasKapasLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -34136,7 +34127,7 @@ function ZobuFluoresanaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -34380,7 +34371,7 @@ function BernuProfilaktiskaParbaudeLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -34615,7 +34606,7 @@ function BernuMutesHigienaLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -34856,7 +34847,7 @@ function RentgenaIzmeklejumiLv() {
                 /* @__PURE__ */ jsx(
                   "img",
                   {
-                    src: "/team/Jonas-light%20LV.jpg",
+                    src: "/team/Donatas_light%20LV.jpg",
                     alt: "Bangų zobārstniecības klīnikas ārsts",
                     className: "w-full lg:absolute lg:inset-0 lg:h-full object-contain",
                     loading: "lazy"
@@ -35601,7 +35592,7 @@ function RakstsLv() {
           /* @__PURE__ */ jsxs("div", { className: "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm", children: [
             /* @__PURE__ */ jsx("p", { className: "text-[10px] font-bold tracking-[0.18em] uppercase mb-2", style: { color: C$2.teal }, children: "Pirmais vizīts" }),
             /* @__PURE__ */ jsx("h3", { className: "text-base font-extrabold leading-snug mb-2", style: { color: C$2.deepTeal }, children: "Sākotnējā konsultācija ir bezmaksas" }),
-            /* @__PURE__ */ jsx("p", { className: "text-sm text-slate-500 leading-relaxed mb-5", children: "Ir jautājumi? Mūsu ārsti novērtēs situāciju un piedāvās piemērotāko risinājumu." }),
+            /* @__PURE__ */ jsx("p", { className: "text-sm text-slate-500 leading-relaxed mb-5", children: "Ja turpināt ārstēšanu mūsu klīnikā, konsultācija ir bez maksas. Ārsti novērtēs situāciju un piedāvās piemērotāko risinājumu." }),
             /* @__PURE__ */ jsxs(
               "a",
               {
@@ -36324,7 +36315,7 @@ function StraipsnisPage() {
           /* @__PURE__ */ jsxs("div", { className: "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm", children: [
             /* @__PURE__ */ jsx("p", { className: "text-[10px] font-bold tracking-[0.18em] uppercase mb-2", style: { color: C.teal }, children: "Pirmasis vizitas" }),
             /* @__PURE__ */ jsx("h3", { className: "text-base font-extrabold leading-snug mb-2", style: { color: C.deepTeal }, children: "Pirminė konsultacija nemokama" }),
-            /* @__PURE__ */ jsx("p", { className: "text-sm text-slate-500 leading-relaxed mb-5", children: "Turite klausimų? Mūsų gydytojai įvertins situaciją ir pasiūlys tinkamiausią sprendimą." }),
+            /* @__PURE__ */ jsx("p", { className: "text-sm text-slate-500 leading-relaxed mb-5", children: "Jei gydymą tęsiate mūsų klinikoje, konsultacija nekainuoja. Gydytojai įvertins situaciją ir pasiūlys tinkamiausią sprendimą." }),
             /* @__PURE__ */ jsxs(
               "a",
               {

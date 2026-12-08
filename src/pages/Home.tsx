@@ -81,7 +81,6 @@ const TEAM = [
   { name: 'Agnė Jurkutė',     role: 'Protezuojanti gydytoja odontologė',                  img: '/team/Agnė_light LT.jpg' },
   { name: 'Donatas Bitinas',   role: 'Implantuojantis gydytojas odontologas',              img: '/team/Donatas_light.jpg' },
   { name: 'Donatas Kubilius',  role: 'Gydytojas, Veido ir Žandikaulių chirurgas',          img: '/team/donataskubilius.jpg' },
-  { name: 'Jonas Sabulis',     role: 'Protezuojantis gydytojas odontologas',               img: '/team/Jonas-light.jpg' },
   { name: 'Odeta Venckutė',    role: 'Gydytoja odontologė',                                img: '/team/Odeta-light.jpg' },
   { name: 'Rūta Garšvienė',   role: 'Burnos higienistė, tiesinimo kapomis koordinatorė', img: '/team/Rūta_light.jpg' },
 ]
@@ -273,7 +272,7 @@ export default function Home() {
       <SEO
         isHome
         title="Odontologijos klinika (stomatologijos) Klaipėdoje"
-        description="Bangų klinika Klaipėdoje: visos dantų gydymo paslaugos – modernūs estetiniai sprendimai, individualūs gydymo planai. Nemokama pirminė konsultacija."
+        description="Bangų klinika Klaipėdoje: visos dantų gydymo paslaugos – modernūs estetiniai sprendimai, individualūs gydymo planai. Pirminė konsultacija nemokama tęsiantiems gydymą."
         keywords={home.seo?.keywords}
         image={home.seo?.image}
         structuredData={{
@@ -601,7 +600,7 @@ export default function Home() {
                   Pirminė konsultacija <span style={{ color: C.teal }}>nemokama</span>
                 </h2>
                 <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  Mūsų tikslas – aiškus kelias link Jūsų sveikos šypsenos be jokių paslėptų mokesčių.
+                  Tęsiantiems gydymą mūsų klinikoje pirminė konsultacija nekainuoja. Aiškus gydymo planas ir sąžininga kaina – be jokių paslėptų mokesčių.
                 </p>
                 <div className="pt-6">
                   <Link

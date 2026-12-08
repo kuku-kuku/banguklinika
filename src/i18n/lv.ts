@@ -54,7 +54,7 @@ export const homeLv = {
   seo: {
     title: 'Zobārstniecības klīnika Klaipēdā',
     description:
-      'Zobārstniecības klīnika Klaipēdā: zobu ārstniecība, implantācija (Straumann®/Neodent®), CEREC protezēšana 1 vizītē, AIRFLOW® higiēna, estētiskā plombēšana. Bezmaksas sākotnējā konsultācija.',
+      'Zobārstniecības klīnika Klaipēdā: zobu ārstniecība, implantācija (Straumann®/Neodent®), CEREC protezēšana 1 vizītē, AIRFLOW® higiēna, estētiskā plombēšana. Sākotnējā konsultācija bez maksas, turpinot ārstēšanu pie mums.',
     keywords:
       'zobārstniecības klīnika Klaipēda, zobu ārstniecība Klaipēda, zobu implanti, CEREC Klaipēda, mutes higiēna, estētiskā zobārstniecība, zobu protezēšana',
   },
@@ -83,7 +83,7 @@ export const homeLv = {
   },
   freeConsult: {
     title: 'Sākotnējā konsultācija ir bezmaksas',
-    text: 'Pierakstieties sākotnējam novērtējumam un saņemiet 10–15% atlaidi turpmākajai ārstniecībai, pārejot uz pilnu plānu.',
+    text: 'Ja turpināt ārstēšanu mūsu klīnikā, sākotnējā konsultācija ir bez maksas. Pārejot uz pilnu ārstēšanas plānu – 10–15% atlaide turpmākajai ārstēšanai.',
     cta: 'Reģistrācija tiešsaistē',
     note: '* Atlaides tiek piemērotas saskaņā ar klīnikas noteikumiem. Vairāk informācijas — reģistrācijas laikā.',
   },
@@ -94,7 +94,7 @@ export const implantacijaLv = {
   seo: {
     title: 'Zobu implantācija Klaipēdā',
     description:
-      'Zobu implantācija Klaipēdā — modernākais zaudēto zobu atjaunošanas risinājums. Straumann® un Neodent® implanti. Bezmaksas konsultācija.',
+      'Zobu implantācija Klaipēdā — modernākais zaudēto zobu atjaunošanas risinājums. Straumann® un Neodent® implanti. Konsultācija bez maksas, turpinot ārstēšanu pie mums.',
     keywords:
       'zobu implantācija Klaipēda, zobu implanti, Straumann implanti, ALL-ON-4, zobu atjaunošana',
     canonical: `${SITE_URL}/lv/pakalpojumi/zobu-implantacija`,

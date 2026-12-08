@@ -231,7 +231,7 @@ export default function ZobuBalinesanaArLampuLv() {
                 </div>
                 <div className="relative bg-sky-50">
                   <img
-                    src="/team/Jonas-light.jpg"
+                    src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                     loading="lazy"

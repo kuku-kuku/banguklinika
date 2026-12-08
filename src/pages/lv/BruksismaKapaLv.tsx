@@ -194,7 +194,7 @@ export default function BruksismaKapaLv() {
                   </Link>
                 </div>
                 <div className="relative bg-sky-50">                  <img
-                    src="/team/Jonas-light%20LV.jpg"
+                    src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                   loading="lazy"

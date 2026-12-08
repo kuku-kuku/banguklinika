@@ -55,7 +55,6 @@ const POPULAR_SERVICES_LV = [
 const TEAM = [
   { name: 'Donatas Bitinas',   role: 'Implantologs, zobārsts',                                img: '/team/Donatas_light LV.jpg' },
   { name: 'Donatas Kubilius',  role: 'Sejas un žokļu ķirurgs',                                img: '/team/Donatas_Kubliuslight LV.jpg' },
-  { name: 'Jonas Sabulis',     role: 'Protezējošs zobārsts',                                  img: '/team/Jonas-light LV.jpg' },
   { name: 'Odeta Venckutė',    role: 'Zobārste',                                              img: '/team/Odeta-light LV.jpg' },
   { name: 'Rūta Garšvienė',   role: 'Mutes higiēniste, kapu izlīdzināšanas koordinatore',   img: '/team/Rūta_light LV.jpg' },
 ]
