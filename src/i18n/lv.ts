@@ -26,11 +26,64 @@ export const ROUTE_MAP_LT_TO_LV: Record<string, string> = {
   '/kontaktai':                          '/lv/kontakti',
   '/ypatingi-pasiulymai':               '/lv/ipasi-piedavajumi',
   '/slapuku-politika':                  '/lv/sikdatnu-politika',
+  '/paslaugos/pulinio-atverimas': '/lv/pakalpojumi/abscesa-atversana',
+  '/paslaugos/gydymas-icon-sistema': '/lv/pakalpojumi/arstesana-icon-sistema',
+  '/paslaugos/dantu-higiena-vaikams': '/lv/pakalpojumi/bernu-mutes-higiena',
+  '/paslaugos/vaiku-profilaktinis-patikrinimas': '/lv/pakalpojumi/bernu-profilaktiska-parbaude',
+  '/paslaugos/bruksizmo-dantu-kapa': '/lv/pakalpojumi/bruksisma-kapa',
+  '/paslaugos/cirkonio-keramikos-vainikelis': '/lv/pakalpojumi/cirkonija-keramikas-kronitis',
+  '/paslaugos/protiniu-dantu-salinimas': '/lv/pakalpojumi/gudribas-zobu-izvilksana',
+  '/paslaugos/isimami-protezai': '/lv/pakalpojumi/iznemamas-protezes',
+  '/paslaugos/dantu-mikroprotezavimas': '/lv/pakalpojumi/mikroprotezesana',
+  '/musu-darbai': '/lv/musu-darbi',
+  '/paslaugos/skubi-pagalba': '/lv/pakalpojumi/neatliekama-palidziba',
+  '/paslaugos': '/lv/pakalpojumi',
+  '/paslaugos/kompensacija-protezavimui': '/lv/pakalpojumi/protezesanas-kompensacija',
+  '/paslaugos/rentgenologiniai-tyrimai': '/lv/pakalpojumi/rentgena-izmeklejumi',
+  '/paslaugos/sinuso-pakelimas': '/lv/pakalpojumi/sinusa-pacelsana',
+  '/paslaugos/dantenu-uzdegimas-gingivitas': '/lv/pakalpojumi/smaganu-iekaisums-gingivits',
+  '/paslaugos/straumann-dantu-implantai': '/lv/pakalpojumi/straumann-implanti',
+  '/paslaugos/terapinis-dantu-gydymas': '/lv/pakalpojumi/terapeitiska-arstesana',
+  '/paslaugos/vienmomente-implantacija': '/lv/pakalpojumi/tulitejas-implantacija',
+  '/paslaugos/dantu-balinimo-kapos': '/lv/pakalpojumi/zobu-balinesanas-kapas',
+  '/paslaugos/dantu-fluoravimas': '/lv/pakalpojumi/zobu-fluoresana',
+  '/paslaugos/dantu-karunieles': '/lv/pakalpojumi/zobu-kroniti',
+  '/paslaugos/dantu-tiltai': '/lv/pakalpojumi/zobu-tilti',
+  '/paslaugos/dantu-uzklotai': '/lv/pakalpojumi/zobu-uzlikas',
+  '/paslaugos/zandikaulio-kaulo-priauginimas': '/lv/pakalpojumi/zoklakaula-augmentacija',
+  '/straipsniai': '/lv/raksti',
 }
 
 export const ROUTE_MAP_LV_TO_LT: Record<string, string> = Object.fromEntries(
   Object.entries(ROUTE_MAP_LT_TO_LV).map(([lt, lv]) => [lv, lt])
 )
+
+/** Adresai svetainėje baigiasi „/“, o žemėlapio raktai – ne. */
+const stripSlash = (path: string) => path.replace(/\/+$/, '') || '/'
+
+const absoluteUrl = (path: string) =>
+  `https://www.banguklinika.lt${path === '/' ? '/' : `${path}/`}`
+
+/** Tas pats puslapis kita kalba arba tos kalbos pradžia, jei atitikmens nėra */
+export function getAltPath(pathname: string): string {
+  const path = stripSlash(pathname)
+  return path === '/lv' || path.startsWith('/lv/')
+    ? ROUTE_MAP_LV_TO_LT[path] ?? '/'
+    : ROUTE_MAP_LT_TO_LV[path] ?? '/lv'
+}
+
+/** hreflang nuorodos puslapiui; undefined, jei jis neturi atitikmens kita kalba */
+export function getAlternates(pathname: string): { lang: string; url: string }[] | undefined {
+  const path = stripSlash(pathname)
+  const lt = ROUTE_MAP_LV_TO_LT[path] ?? path
+  const lv = ROUTE_MAP_LT_TO_LV[lt]
+  if (!lv) return undefined
+  return [
+    { lang: 'lt', url: absoluteUrl(lt) },
+    { lang: 'lv', url: absoluteUrl(lv) },
+    { lang: 'x-default', url: absoluteUrl(lt) },
+  ]
+}
 
 /** Navbar labels in Latvian */
 export const navLv = [

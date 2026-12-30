@@ -1,4 +1,6 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
+import { getAlternates } from "../i18n/lv";
 
 const SITE_NAME = "Bangų klinika";
 const SITE_URL = "https://banguklinika.lt";
@@ -40,6 +42,8 @@ export default function SEO({
   lang = 'lt',
   alternates,
 }: Props) {
+  const { pathname } = useLocation();
+  const hreflangs = getAlternates(pathname) ?? alternates;
   const cleanTitle = (title || "")
     .replace(/\s*[|–—-]\s*Bangų\s*kl[iī]nika\s*$/i, "")
     .replace(/\s*Bangų\s*kl[iī]nika\s*$/i, "")
@@ -100,7 +104,7 @@ export default function SEO({
       <link rel="canonical" href={canonicalUrl} />
 
       {/* hreflang alternate links for multilingual SEO */}
-      {alternates?.map((a) => (
+      {hreflangs?.map((a) => (
         <link key={a.lang} rel="alternate" hrefLang={a.lang} href={a.url} />
       ))}
 

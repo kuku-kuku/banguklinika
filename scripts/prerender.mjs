@@ -554,6 +554,11 @@ const pages = [
     description: "Kokius slapukus naudoja Bangų klinikos svetainė, kam jie skirti, kiek laiko galioja ir kaip pakeisti savo pasirinkimą.",
   },
   {
+    route: "/musu-darbai",
+    title: "Mūsų darbai | Bangų klinika",
+    description: "Realūs pacientų rezultatai — All-on-4 implantacija, dantų atstatymas. Prieš ir po nuotraukos.",
+  },
+  {
     route: "/draugai",
     title: "Draugai | Bangų klinika",
     description: "Mūsų partneriai ir draugai – įmonės ir projektai, su kuriais džiaugiamės bendradarbiauti.",
@@ -606,7 +611,7 @@ function upsertTag(html, regex, replacement) {
   return html.replace("</head>", `${replacement}\n</head>`);
 }
 
-function injectHead(html, { route, title, description, schema }) {
+function injectHead(html, { route, title, description, schema }, alternates) {
   const url = SITE_ORIGIN + normalizeRoute(route);
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
@@ -622,6 +627,17 @@ function injectHead(html, { route, title, description, schema }) {
     /<link\s+rel=["']canonical["']\s+href=["'][\s\S]*?["']\s*\/?>/i,
     `<link rel="canonical" href="${escapeHtml(url)}" />`
   );
+
+  const lang = /^\/lv(\/|$)/.test(route) ? "lv" : "lt";
+  html = html.replace(/<html\b[^>]*>/i, `<html lang="${lang}">`);
+
+  // data-rh – kad naršyklėje šias žymas perimtų react-helmet-async ir jos nesidubliuotų
+  if (alternates) {
+    const links = alternates
+      .map((a) => `<link data-rh="true" rel="alternate" hreflang="${a.lang}" href="${escapeHtml(a.url)}" />`)
+      .join("\n");
+    html = html.replace("</head>", `${links}\n</head>`);
+  }
 
   if (schema) {
     html = upsertTag(
@@ -644,7 +660,7 @@ async function run() {
     throw new Error(`Nerandu ${serverEntryPath}. Pirma paleisk vite build --ssr.`);
   }
 
-  const { render } = await import(pathToFileURL(serverEntryPath).href);
+  const { render, getAlternates } = await import(pathToFileURL(serverEntryPath).href);
 
   const template = fs.readFileSync(templatePath, "utf8");
 
@@ -675,7 +691,7 @@ async function run() {
 
       let output = template;
       output = output.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
-      output = injectHead(output, page);
+      output = injectHead(output, page, getAlternates(page.route));
 
       writeFileForRoute(page.route, output);
       console.log("[prerender] ✓", route);
@@ -684,7 +700,7 @@ async function run() {
       console.error(`[prerender] ✗ KLAIDA ${route}:`, err.message);
       // Jei render nepavyko – įrašom tuščią template su teisingais meta tagais
       let fallback = template;
-      fallback = injectHead(fallback, page);
+      fallback = injectHead(fallback, page, getAlternates(page.route));
       writeFileForRoute(page.route, fallback);
       errors++;
     }

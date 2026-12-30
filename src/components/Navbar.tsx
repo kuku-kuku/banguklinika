@@ -1,7 +1,7 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ROUTE_MAP_LT_TO_LV, ROUTE_MAP_LV_TO_LT, navLv } from '../i18n/lv'
+import { getAltPath, navLv } from '../i18n/lv'
 import { SERVICE_TREE, type ServiceNode } from '../data/serviceTree'
 
 type DropItem = ServiceNode
@@ -116,18 +116,6 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => { setLangOpen(false) }, [location.pathname])
-
-  /** Map current path to the equivalent path in the other language */
-  function getAltPath(): string {
-    const path = location.pathname
-    if (isLv) {
-      // LV → LT
-      return ROUTE_MAP_LV_TO_LT[path] ?? '/'
-    } else {
-      // LT → LV
-      return ROUTE_MAP_LT_TO_LV[path] ?? '/lv'
-    }
-  }
 
   function scrollToTopInstant() {
     requestAnimationFrame(() =>
@@ -372,14 +360,14 @@ export default function Navbar() {
                 className="absolute right-0 top-[calc(100%+6px)] z-50 w-32 rounded-xl border border-gray-100 bg-white shadow-soft p-1"
               >
                 <Link
-                  to={isLv ? getAltPath() : location.pathname}
+                  to={isLv ? getAltPath(location.pathname) : location.pathname}
                   onClick={() => { setLangOpen(false); if (!isLv) return; scrollToTopInstant() }}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${!isLv ? 'font-semibold text-primary-700 bg-primary-50' : 'text-gray-700 hover:bg-primary-50 hover:text-primary-700'}`}
                 >
                   Lietuvių
                 </Link>
                 <Link
-                  to={isLv ? location.pathname : getAltPath()}
+                  to={isLv ? location.pathname : getAltPath(location.pathname)}
                   onClick={() => { setLangOpen(false); if (isLv) return; scrollToTopInstant() }}
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${isLv ? 'font-semibold text-primary-700 bg-primary-50' : 'text-gray-700 hover:bg-primary-50 hover:text-primary-700'}`}
                 >
@@ -571,7 +559,7 @@ export default function Navbar() {
               <div className="mt-2 pt-2 border-t border-gray-100">
                 <p className="px-2 pb-1 text-[12px] font-semibold uppercase tracking-wide text-gray-400">Kalba / Valoda</p>
                 <Link
-                  to={isLv ? getAltPath() : location.pathname}
+                  to={isLv ? getAltPath(location.pathname) : location.pathname}
                   onClick={() => { setOpenMobile(false); setMobileOpenIndex(null); if (!isLv) return; scrollToTopInstant() }}
                   className={`flex items-center justify-between px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${!isLv ? 'text-primary-700 bg-primary-50 font-semibold' : 'text-gray-700 hover:bg-primary-50 hover:text-primary-700'}`}
                 >
@@ -579,7 +567,7 @@ export default function Navbar() {
                   {!isLv && <span className="text-xs text-primary-500">✓</span>}
                 </Link>
                 <Link
-                  to={isLv ? location.pathname : getAltPath()}
+                  to={isLv ? location.pathname : getAltPath(location.pathname)}
                   onClick={() => { setOpenMobile(false); setMobileOpenIndex(null); if (isLv) return; scrollToTopInstant() }}
                   className={`flex items-center justify-between px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${isLv ? 'text-primary-700 bg-primary-50 font-semibold' : 'text-gray-700 hover:bg-primary-50 hover:text-primary-700'}`}
                 >

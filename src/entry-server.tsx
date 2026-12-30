@@ -5,6 +5,8 @@ import { HelmetProvider } from 'react-helmet-async'
 import { MotionConfig } from 'framer-motion'
 import App from './App'
 
+export { getAlternates } from './i18n/lv'
+
 export function render(url: string) {
   const helmetContext: { helmet?: any } = {}
   const html = renderToString(
