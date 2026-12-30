@@ -114,6 +114,7 @@ import RakstsLv from './pages/lv/RakstsLv'
 import { LangProvider } from './context/LanguageContext'
 import { useLenis } from './hooks/useLenis'
 import Draugai from './pages/Draugai'
+import SlapukuPolitika from './pages/SlapukuPolitika'
 import MusuDarbai from './pages/MusuDarbai'
 import Straipsniai from './pages/Straipsniai'
 import StraipsnisPage from './pages/StraipsnisPage'
@@ -199,6 +200,7 @@ export default function App() {
           <Route path="/paslaugos/dantenu-uzdegimas-gingivitas" element={<DantenuUzdegimas />} />
           <Route path="/paslaugos/dantu-fluoravimas" element={<DantuFluoravimas />} />
           <Route path="/draugai" element={<Draugai />} />
+          <Route path="/slapuku-politika" element={<SlapukuPolitika />} />
           <Route path="/musu-darbai" element={<MusuDarbai />} />
           <Route path="/straipsniai" element={<Straipsniai />} />
           <Route path="/straipsniai/:slug" element={<StraipsnisPage />} />

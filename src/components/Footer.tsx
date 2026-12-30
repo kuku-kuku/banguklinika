@@ -431,6 +431,9 @@ export default function Footer() {
               ? `© ${new Date().getFullYear()} Bangų klinika. Visas tiesības aizsargātas.`
               : `© ${new Date().getFullYear()} Bangų klinika. Visos teisės saugomos.`}
           </p>
+          {!isLv && (
+            <Link to="/slapuku-politika" className="footer-link">Slapukų politika</Link>
+          )}
           <p className="inline-flex items-center gap-1">
             {isLv ? 'Izveidots ar mīlestību' : 'Sukurta su meile'} •{' '}
             <a

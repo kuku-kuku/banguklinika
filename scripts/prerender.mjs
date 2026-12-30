@@ -544,6 +544,11 @@ const pages = [
     description: "Aktuālie Bangų klīnikas piedāvājumi un akcijas zobārstniecības pakalpojumiem.",
   },
   {
+    route: "/slapuku-politika",
+    title: "Slapukų politika | Bangų klinika",
+    description: "Kokius slapukus naudoja Bangų klinikos svetainė, kam jie skirti, kiek laiko galioja ir kaip pakeisti savo pasirinkimą.",
+  },
+  {
     route: "/draugai",
     title: "Draugai | Bangų klinika",
     description: "Mūsų partneriai ir draugai – įmonės ir projektai, su kuriais džiaugiamės bendradarbiauti.",
