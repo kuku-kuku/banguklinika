@@ -196,6 +196,19 @@ function getClinicStatus(isLv: boolean) {
   return `${closedNowText} ${formatNextOpenText(isLv, next.dow, next.open)}`
 }
 
+const LEGAL_LINKS = {
+  lt: [
+    { to: '/privatumo-politika', label: 'Privatumo politika' },
+    { to: '/slapuku-politika', label: 'Slapukų politika' },
+    { to: '/taisykles', label: 'Klinikos taisyklės' },
+  ],
+  lv: [
+    { to: '/lv/privatuma-politika', label: 'Privātuma politika' },
+    { to: '/lv/sikdatnu-politika', label: 'Sīkdatņu politika' },
+    { to: '/lv/noteikumi', label: 'Klīnikas noteikumi' },
+  ],
+}
+
 export default function Footer() {
   const location = useLocation()
   const { pathname } = location
@@ -431,9 +444,11 @@ export default function Footer() {
               ? `© ${new Date().getFullYear()} Bangų klinika. Visas tiesības aizsargātas.`
               : `© ${new Date().getFullYear()} Bangų klinika. Visos teisės saugomos.`}
           </p>
-          <Link to={isLv ? '/lv/sikdatnu-politika' : '/slapuku-politika'} className="footer-link">
-            {isLv ? 'Sīkdatņu politika' : 'Slapukų politika'}
-          </Link>
+          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {LEGAL_LINKS[isLv ? 'lv' : 'lt'].map((l) => (
+              <Link key={l.to} to={l.to} className="footer-link">{l.label}</Link>
+            ))}
+          </nav>
           <p className="inline-flex items-center gap-1">
             {isLv ? 'Izveidots ar mīlestību' : 'Sukurta su meile'} •{' '}
             <a

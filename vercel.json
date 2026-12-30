@@ -360,6 +360,27 @@
     },
 
     {
+      "source": "/lt/privatumo-politika",
+      "destination": "/privatumo-politika/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/privatumo-politika/",
+      "destination": "/privatumo-politika/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/taisykles",
+      "destination": "/taisykles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/taisykles/",
+      "destination": "/taisykles/",
+      "statusCode": 301
+    },
+
+    {
       "source": "/lt/:path*",
       "destination": "/",
       "permanent": true

@@ -26,6 +26,8 @@ export const ROUTE_MAP_LT_TO_LV: Record<string, string> = {
   '/kontaktai':                          '/lv/kontakti',
   '/ypatingi-pasiulymai':               '/lv/ipasi-piedavajumi',
   '/slapuku-politika':                  '/lv/sikdatnu-politika',
+  '/privatumo-politika':                '/lv/privatuma-politika',
+  '/taisykles':                         '/lv/noteikumi',
   '/paslaugos/pulinio-atverimas': '/lv/pakalpojumi/abscesa-atversana',
   '/paslaugos/gydymas-icon-sistema': '/lv/pakalpojumi/arstesana-icon-sistema',
   '/paslaugos/dantu-higiena-vaikams': '/lv/pakalpojumi/bernu-mutes-higiena',

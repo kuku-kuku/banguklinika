@@ -110,12 +110,16 @@ import BernuMutesHigienaLv from './pages/lv/BernuMutesHigienaLv'
 import RentgenaIzmeklejumiLv from './pages/lv/RentgenaIzmeklejumiLv'
 import MusuDarbiLv from './pages/lv/MusuDarbiLv'
 import SikdatnuPolitikaLv from './pages/lv/SikdatnuPolitikaLv'
+import PrivatumaPolitikaLv from './pages/lv/PrivatumaPolitikaLv'
+import NoteikumiLv from './pages/lv/NoteikumiLv'
 import RakstiLv from './pages/lv/RakstiLv'
 import RakstsLv from './pages/lv/RakstsLv'
 import { LangProvider } from './context/LanguageContext'
 import { useLenis } from './hooks/useLenis'
 import Draugai from './pages/Draugai'
 import SlapukuPolitika from './pages/SlapukuPolitika'
+import PrivatumoPolitika from './pages/PrivatumoPolitika'
+import Taisykles from './pages/Taisykles'
 import MusuDarbai from './pages/MusuDarbai'
 import Straipsniai from './pages/Straipsniai'
 import StraipsnisPage from './pages/StraipsnisPage'
@@ -202,6 +206,8 @@ export default function App() {
           <Route path="/paslaugos/dantu-fluoravimas" element={<DantuFluoravimas />} />
           <Route path="/draugai" element={<Draugai />} />
           <Route path="/slapuku-politika" element={<SlapukuPolitika />} />
+          <Route path="/privatumo-politika" element={<PrivatumoPolitika />} />
+          <Route path="/taisykles" element={<Taisykles />} />
           <Route path="/musu-darbai" element={<MusuDarbai />} />
           <Route path="/straipsniai" element={<Straipsniai />} />
           <Route path="/straipsniai/:slug" element={<StraipsnisPage />} />
@@ -259,6 +265,8 @@ export default function App() {
             <Route path="pakalpojumi/rentgena-izmeklejumi" element={<RentgenaIzmeklejumiLv />} />
             <Route path="musu-darbi" element={<MusuDarbiLv />} />
             <Route path="sikdatnu-politika" element={<SikdatnuPolitikaLv />} />
+            <Route path="privatuma-politika" element={<PrivatumaPolitikaLv />} />
+            <Route path="noteikumi" element={<NoteikumiLv />} />
             <Route path="ipasi-piedavajumi" element={<IpasiPiedavajumiLv />} />
             <Route path="raksti" element={<RakstiLv />} />
             <Route path="raksti/:slug" element={<RakstsLv />} />

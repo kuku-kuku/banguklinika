@@ -539,6 +539,16 @@ const pages = [
   { route: "/lv/raksti/ko-darit-kad-sap-gudribas-zobs",      title: "Ko darīt, kad sāp gudrības zobs? | Bangų klinika",                  description: "Gudrības zobu sāpes ir viens no biežākajiem iemesliem, kāpēc pacienti steidzas pie zobārsta. Kā rīkoties un kad nepieciešama izraušana?" },
   { route: "/lv/raksti/ko-darit-kad-sap-zobs",               title: "Ko darīt, kad sāp zobs? | Bangų klinika",                           description: "Zoba sāpes bieži pārsteidz negaidīti. Kā rīkoties, kad nepieciešama neatliekamā palīdzība un ko darīt nedēļas nogalē?" },
   {
+    route: "/lv/privatuma-politika",
+    title: "Privātuma politika | Bangų klinika",
+    description: "Kā Bangų klīnika apstrādā pacientu un vietnes apmeklētāju personas datus: nolūki, glabāšanas termiņi, saņēmēji un jūsu tiesības.",
+  },
+  {
+    route: "/lv/noteikumi",
+    title: "Klīnikas iekšējās kārtības noteikumi | Bangų klinika",
+    description: "Bangų klīnikas iekšējās kārtības noteikumi: pieraksts un vizītes atcelšana, pacientu tiesības un pienākumi, norēķini, garantija, dokumenti un sūdzības.",
+  },
+  {
     route: "/lv/sikdatnu-politika",
     title: "Sīkdatņu politika | Bangų klinika",
     description: "Kādas sīkdatnes izmanto Bangų klīnikas vietne, kam tās paredzētas, cik ilgi tās ir derīgas un kā mainīt savu izvēli.",
@@ -547,6 +557,16 @@ const pages = [
     route: "/lv/ipasi-piedavajumi",
     title: "Īpašie piedāvājumi | Bangų klinika Klaipēdā",
     description: "Aktuālie Bangų klīnikas piedāvājumi un akcijas zobārstniecības pakalpojumiem.",
+  },
+  {
+    route: "/privatumo-politika",
+    title: "Privatumo politika | Bangų klinika",
+    description: "Kaip Bangų klinika tvarko pacientų ir svetainės lankytojų asmens duomenis: tikslai, saugojimo terminai, gavėjai ir jūsų teisės.",
+  },
+  {
+    route: "/taisykles",
+    title: "Klinikos vidaus tvarkos taisyklės | Bangų klinika",
+    description: "Bangų klinikos vidaus tvarkos taisyklės: registracija ir vizito atšaukimas, pacientų teisės ir pareigos, atsiskaitymas, garantija, dokumentai ir skundai.",
   },
   {
     route: "/slapuku-politika",

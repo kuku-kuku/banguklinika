@@ -219,6 +219,18 @@
   </url>
 
   <url>
+    <loc>https://banguklinika.lt/privatumo-politika</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://banguklinika.lt/taisykles</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
     <loc>https://banguklinika.lt/slapuku-politika</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -627,6 +639,18 @@
   <url>
     <loc>https://banguklinika.lt/lv/raksti/ko-darit-kad-sap-zobs</loc>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://banguklinika.lt/lv/privatuma-politika</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://banguklinika.lt/lv/noteikumi</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 
   <url>

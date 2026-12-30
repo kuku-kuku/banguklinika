@@ -60,6 +60,11 @@ export default function ContactForm() {
         <textarea required value={message} onChange={e=>setMessage(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border px-3 py-2 resize-none" placeholder="Trumpai aprašykite poreikį..." />
       </div>
 
+      <p className="text-xs text-slate-500 leading-relaxed">
+        Pateiktus duomenis naudosime jūsų užklausai atsakyti ir vizitui suderinti. Plačiau –{' '}
+        <a href="/privatumo-politika/" className="underline hover:text-primary-700">Privatumo politikoje</a>.
+      </p>
+
       <div className="flex items-center gap-3">
         <button className="btn-primary" type="submit" disabled={status==="loading"}>
           {status === "loading" ? "Siunčiama..." : "Siųsti užklausą"}

@@ -60,6 +60,11 @@ export default function ContactFormLv() {
         <textarea required value={message} onChange={e=>setMessage(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border px-3 py-2 resize-none" placeholder="Īsi aprakstiet savu vajadzību..." />
       </div>
 
+      <p className="text-xs text-slate-500 leading-relaxed">
+        Iesniegtos datus izmantosim, lai atbildētu uz jūsu pieprasījumu un saskaņotu vizīti. Vairāk –{' '}
+        <a href="/lv/privatuma-politika/" className="underline hover:text-primary-700">Privātuma politikā</a>.
+      </p>
+
       <div className="flex items-center gap-3">
         <button className="btn-primary" type="submit" disabled={status==="loading"}>
           {status === "loading" ? "Nosūta..." : "Nosūtīt pieteikumu"}
