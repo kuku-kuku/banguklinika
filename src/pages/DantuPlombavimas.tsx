@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-14 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -38,7 +38,7 @@ function CheckIcon() {
 
 function ToothIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
     </svg>
   )
@@ -46,7 +46,7 @@ function ToothIcon() {
 
 function ShieldIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   )
@@ -54,7 +54,7 @@ function ShieldIcon() {
 
 function ClockIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   )
@@ -105,12 +105,12 @@ export default function DantuPlombavimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-12 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų plombavimas Klaipėdoje
             </h1>
 
             <div className="mb-8">
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų plombavimas yra viena dažniausiai atliekamų odontologinių procedūrų, skirta sustabdyti danties pažeidimų progresavimą ir atkurti jo funkciją bei sandarumą. Laiku atliktas danties plombavimas padeda apsaugoti dantį nuo tolimesnio gedimo, sumažinti skausmo riziką ir išvengti sudėtingesnio gydymo ateityje.
                 </p>
@@ -121,20 +121,20 @@ export default function DantuPlombavimas() {
             </div>
 
             <div className="flex justify-start">
-              <Link to="/kontaktai" className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/kontaktai" className="btn-ink">
                 Registruotis vizitui
               </Link>
             </div>
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Danties plombavimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Danties plombavimo kaina priklauso nuo danties būklės, pažeidimo apimties, naudojamų medžiagų ir procedūros sudėtingumo. Prieš pradedant gydymą Bangų odontologijos klinikoje visuomet atliekama konsultacija ir profilaktinis patikrinimas, kurių metu sudaromas individualus gydymo planas.
                     </p>
                   </div>
@@ -144,17 +144,17 @@ export default function DantuPlombavimas() {
                   {[
                     ['Konsultacija, profilaktinis patikrinimas', '20 €'],
                   ].map(([name, price], i) => (
-                    <div key={i} className="flex justify-between items-center bg-white rounded-2xl px-5 py-3 border" style={{ borderColor: S }}>
-                      <span className="text-slate-700 text-sm font-medium">{name}</span>
+                    <div key={i} className="flex justify-between items-center bg-white rounded-card px-5 py-3 border" style={{ borderColor: 'var(--hairline-strong)' }}>
+                      <span className="muted text-sm font-medium">{name}</span>
                       <span className="font-extrabold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Plombavimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Danties plombavimas helio plomba', '70 – 90 €'],
                         ['Danties plombavimas stiklojonomerine plomba', '40 – 60 €'],
@@ -162,16 +162,16 @@ export default function DantuPlombavimas() {
                         ['Gydomasis pamušalas (kalcio/stiklojonomerinis)', 'nuo 15 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Papildomos paslaugos</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Nuskausminimas', '10 €'],
                         ['Vienkartinės priemonės', '15 €'],
@@ -179,7 +179,7 @@ export default function DantuPlombavimas() {
                         ['Koferdamo sistemos naudojimas', '10 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -187,7 +187,7 @@ export default function DantuPlombavimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli danties plombavimo kaina aptariama individualios konsultacijos metu.
                 </p>
               </div>
@@ -196,22 +196,22 @@ export default function DantuPlombavimas() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -227,13 +227,13 @@ export default function DantuPlombavimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Odeta-light.jpg"
                     alt="Odeta Balsienė – odontologė Bangų klinikoje"
@@ -256,11 +256,11 @@ export default function DantuPlombavimas() {
           {/* KAS TAI YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6 text-center sm:text-left">
+              <h2 className="text-h2 font-extrabold text-ink mb-6 text-center sm:text-left">
                 Kas yra danties plombavimas?
               </h2>
 
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed mb-8">
+              <div className="prose prose-slate max-w-none muted leading-relaxed mb-8">
                 <p className="mb-4">
                   Danties plombavimas – tai odontologinė procedūra, kurios metu pašalinami ėduonies ar kitaip pažeisti danties audiniai, o susidariusi ertmė atkuriama specialia plombine medžiaga. Tokiu būdu dantis tampa sandarus, atgauna savo funkciją ir yra apsaugomas nuo bakterijų patekimo bei tolimesnio gedimo.
                 </p>
@@ -272,22 +272,22 @@ export default function DantuPlombavimas() {
               <div className="grid sm:grid-cols-3 gap-6">
                 <div className={innerCard}>
                   <ToothIcon />
-                  <h3 className="font-semibold text-darkblue-700 mb-2">Funkcijos atkūrimas</h3>
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <h3 className="font-semibold text-ink mb-2">Funkcijos atkūrimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atkuriama danties kramtymo funkcija ir anatominė forma, leidžianti išvengti sąkandžio problemų.
                   </p>
                 </div>
                 <div className={innerCard}>
                   <ShieldIcon />
-                  <h3 className="font-semibold text-darkblue-700 mb-2">Apsauga ir sandarumas</h3>
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <h3 className="font-semibold text-ink mb-2">Apsauga ir sandarumas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Užkertamas kelias bakterijų plitimui ir danties nervo pažeidimams.
                   </p>
                 </div>
                 <div className={innerCard}>
                   <ClockIcon />
-                  <h3 className="font-semibold text-darkblue-700 mb-2">Ilgaamžiškumas</h3>
-                  <p className="text-sm text-slate-700 leading-relaxed">
+                  <h3 className="font-semibold text-ink mb-2">Ilgaamžiškumas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Laiku atliktas plombavimas leidžia išsaugoti natūralų dantį ilgus metus.
                   </p>
                 </div>
@@ -298,11 +298,11 @@ export default function DantuPlombavimas() {
           {/* KADA REIKALINGA */}
           <motion.section id="kada-reikalingas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kada reikalingas dantų plombavimas?
               </h2>
 
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed mb-6">
+              <div className="prose prose-slate max-w-none muted leading-relaxed mb-6">
                 <p>
                   Dantų plombavimas reikalingas tuomet, kai danties audiniai yra pažeisti ir būtina sustabdyti tolimesnį gedimo procesą. Dažniausiai plombavimas atliekamas ankstyvose stadijose, kai problemą dar galima išspręsti konservatyviai. Į odontologą rekomenduojama kreiptis, jei pastebimi šie požymiai:
                 </p>
@@ -316,14 +316,14 @@ export default function DantuPlombavimas() {
                   "Senos, nesandarios plombos, kurios gali leisti bakterijoms patekti į danties vidų",
                   "Maisto strigimas ar nemalonus pojūtis konkrečioje danties vietoje"
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1"><CheckIcon /></span>
-                    <span className="text-slate-700 font-medium">{text}</span>
+                    <span className="muted font-medium">{text}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 italic">
+              <p className="muted italic">
                 Laiku atliktas plombavimas padeda apsaugoti dantį nuo tolimesnio irimo, sumažina skausmo riziką ir leidžia išvengti šaknų kanalų gydymo ar danties netekimo ateityje.
               </p>
             </div>
@@ -332,11 +332,11 @@ export default function DantuPlombavimas() {
           {/* PLOMBAVIMO TIPAI */}
           <motion.section id="tipai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kokie dantų plombavimo tipai taikomi?
               </h2>
 
-              <p className="text-slate-700 mb-6">
+              <p className="muted mb-6">
                 Dantų plombavimas nėra vienodas visiems pacientams – plombavimo tipas parenkamas atsižvelgiant į danties pažeidimo pobūdį, gylį ir vietą. Bangų odontologijos klinikoje kiekvienam pacientui sudaromas individualus gydymo planas.
               </p>
 
@@ -348,8 +348,8 @@ export default function DantuPlombavimas() {
                   { title: "Gilus plombavimas", desc: "Kai pažeidimas yra arti danties nervo ir reikalingas ypatingas tikslumas bei papildomos apsauginės medžiagos." }
                 ].map((type, i) => (
                   <div key={i} className={innerCard}>
-                    <h3 className="font-bold text-darkblue-700 mb-2">{type.title}</h3>
-                    <p className="text-sm text-slate-700 leading-relaxed">{type.desc}</p>
+                    <h3 className="font-bold text-ink mb-2">{type.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{type.desc}</p>
                   </div>
                 ))}
               </div>
@@ -359,51 +359,51 @@ export default function DantuPlombavimas() {
           {/* EIGA (STEPS) */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kaip atliekamas dantų plombavimas?
               </h2>
 
-              <p className="text-slate-700 mb-8">
+              <p className="muted mb-8">
                 Dantų plombavimas Bangų odontologijos klinikoje atliekamas laikantis aiškios, saugios ir pacientui suprantamos procedūros eigos.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none group-hover:text-brand/20 transition-colors">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden group">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     01
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Apžiūra ir diagnostika</h3>
-                  <p className="text-sm text-slate-600 relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Apžiūra ir diagnostika</h3>
+                  <p className="text-sm muted relative z-10">
                     Odontologas įvertina danties būklę, nustato pažeidimo gylį ir, jei reikia, atlieka rentgeno tyrimą. Tai leidžia tiksliai suplanuoti gydymą.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none group-hover:text-brand/20 transition-colors">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden group">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     02
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Audinių paruošimas</h3>
-                  <p className="text-sm text-slate-600 relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Audinių paruošimas</h3>
+                  <p className="text-sm muted relative z-10">
                     Pašalinami ėduonies pažeisti ar susilpnėję danties audiniai, siekiant užtikrinti, kad bakterijos neplistų toliau. Svarbu švariai išvalyti ertmę.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none group-hover:text-brand/20 transition-colors">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden group">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     03
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Plombavimas</h3>
-                  <p className="text-sm text-slate-600 relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Plombavimas</h3>
+                  <p className="text-sm muted relative z-10">
                     Paruošta ertmė atkuriama modernia plombine medžiaga, atstatant natūralią danties formą. Medžiaga sluoksniuojama ir kietinama.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none group-hover:text-brand/20 transition-colors">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden group">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     04
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Poliravimas</h3>
-                  <p className="text-sm text-slate-600 relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Poliravimas</h3>
+                  <p className="text-sm muted relative z-10">
                     Plomba koreguojama ir poliruojama, kad būtų lygi, patogi sukandus ir natūraliai derėtų su kitais dantimis.
                   </p>
                 </div>
@@ -414,28 +414,28 @@ export default function DantuPlombavimas() {
           {/* INFO BLOKAI */}
           <motion.section id="svarbi-informacija" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Svarbi informacija pacientams
               </h2>
 
               <div className="space-y-6">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-lg text-darkblue-700 mb-3">Ar dantų plombavimas skausmingas?</h3>
-                  <p className="text-slate-700 leading-relaxed">
+                  <h3 className="font-bold text-lg text-ink mb-3">Ar dantų plombavimas skausmingas?</h3>
+                  <p className="muted leading-relaxed">
                     Dantų plombavimas dažniausiai atliekamas be skausmo, taikant vietinę nejautrą. Prieš procedūrą odontologas pasirūpina, kad jaustumėtės komfortiškai. Procedūros metu galite jausti tik nežymų spaudimą ar vibraciją. Po plombavimo kai kuriais atvejais gali pasireikšti laikinas jautrumas, kuris greitai praeina.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-lg text-darkblue-700 mb-3">Kiek laiko tarnauja dantų plombos?</h3>
-                  <p className="text-slate-700 leading-relaxed">
+                  <h3 className="font-bold text-lg text-ink mb-3">Kiek laiko tarnauja dantų plombos?</h3>
+                  <p className="muted leading-relaxed">
                     Tarnavimo laikas priklauso nuo plombos dydžio, vietos ir priežiūros. Kokybiškai atliktos plombos tarnauja daugelį metų. Didžiausią įtaką ilgaamžiškumui turi asmeninė burnos higiena ir reguliarūs profilaktiniai patikrinimai, leidžiantys laiku pastebėti ir pakoreguoti senas plombas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-lg text-darkblue-700 mb-3">Ką svarbu žinoti po dantų plombavimo?</h3>
-                  <p className="text-slate-700 leading-relaxed">
+                  <h3 className="font-bold text-lg text-ink mb-3">Ką svarbu žinoti po dantų plombavimo?</h3>
+                  <p className="muted leading-relaxed">
                     Pirmosiomis valandomis po gydymo rekomenduojama vengti kieto maisto ir nekramtyti plombuota puse, ypač jei buvo taikyta nejautra (kad neįsikąstumėte). Jei jaučiate laikiną jautrumą šalčiui ar kramtant – tai normalu ir dažniausiai praeina per kelias dienas. Svarbiausia – kruopšti kasdienė higiena.
                   </p>
                 </div>
@@ -446,10 +446,10 @@ export default function DantuPlombavimas() {
           {/* KODĖL MES & FINAL CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={`${whiteCard} mb-6`}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką?
               </h2>
-              <p className="text-slate-700 mb-0 max-w-3xl leading-relaxed">
+              <p className="muted mb-0 max-w-3xl leading-relaxed">
                 Renkantis danties plombavimą svarbu ne tik procedūros kaina, bet ir gydymo kokybė, naudojamos medžiagos bei specialisto patirtis. Bangų odontologijos klinikoje dantų plombavimas atliekamas laikantis šiuolaikinių odontologijos standartų, skiriant ypatingą dėmesį tikslumui, saugumui ir ilgalaikiam rezultatui.
               </p>
               <p>
@@ -461,14 +461,14 @@ export default function DantuPlombavimas() {
             </div>
 
             <div className={whiteCard}>
-              <h3 className="font-bold text-xl text-darkblue-700 mb-3">Kviečiame registruotis vizitui</h3>
-              <p className="text-slate-600 mb-6 max-w-2xl">
+              <h3 className="font-bold text-xl text-ink mb-3">Kviečiame registruotis vizitui</h3>
+              <p className="muted mb-6 max-w-2xl">
                 Jeigu pastebėjote danties pažeidimus, jautrumą ar skausmą, nelaukite. Laiku atliktas gydymas padeda išsaugoti dantis.
               </p>
-              <p className="text-slate-600 mb-6 max-w-2xl">
+              <p className="muted mb-6 max-w-2xl">
                 Bangų odontologijos klinikoje Jūsų laukia profesionali komanda, modernios technologijos ir individualus požiūris į kiekvieną pacientą. Užsiregistruokite vizitui ir pasirūpinkite savo dantų sveikata patikimai ir užtikrintai.
               </p>
-              <Link to="/kontaktai" className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/kontaktai" className="btn-ink">
                 Registruotis vizitui
               </Link>
             </div>

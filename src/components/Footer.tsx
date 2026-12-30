@@ -1,7 +1,6 @@
-import { CLINIC } from '../data/clinic'
+import { CLINIC, clinicHours } from '../data/clinic'
 import { Link, useLocation } from 'react-router-dom'
-import { MapPin, Phone, Mail, Clock, ChevronDown } from 'lucide-react' // Pridėtas ChevronDown
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 function getHeaderOffset(): number {
   const sticky = document.querySelector('header.sticky') as HTMLElement | null
@@ -93,7 +92,7 @@ const SERVICE_GROUPS_LV: ServiceGroup[] = [
     ],
   },
   {
-    heading: 'Ķirurģija un implantāti',
+    heading: 'Ķirurģija un implanti',
     items: [
       { label: 'Zobu implantācija',            to: '/lv/pakalpojumi/zobu-implantacija' },
       { label: 'Mutes ķirurģija',              to: '/lv/pakalpojumi/mutes-hirurgija' },
@@ -196,6 +195,28 @@ function getClinicStatus(isLv: boolean) {
   return `${closedNowText} ${formatNextOpenText(isLv, next.dow, next.open)}`
 }
 
+const NAV = {
+  lt: [
+    { to: '/apie', label: 'Apie mus' },
+    { to: '/paslaugos', label: 'Paslaugos' },
+    { to: '/kainos', label: 'Kainos' },
+    { to: '/ypatingi-pasiulymai', label: 'Ypatingi pasiūlymai' },
+    { to: '/musu-darbai', label: 'Mūsų darbai' },
+    { to: '/straipsniai', label: 'Straipsniai' },
+    { to: '/draugai', label: 'Draugai' },
+    { to: '/kontaktai', label: 'Kontaktai' },
+  ],
+  lv: [
+    { to: '/lv/par-mums', label: 'Par mums' },
+    { to: '/lv/pakalpojumi', label: 'Pakalpojumi' },
+    { to: '/lv/cenas', label: 'Cenas' },
+    { to: '/lv/ipasi-piedavajumi', label: 'Īpašie piedāvājumi' },
+    { to: '/lv/musu-darbi', label: 'Mūsu darbi' },
+    { to: '/lv/raksti', label: 'Raksti' },
+    { to: '/lv/kontakti', label: 'Kontakti' },
+  ],
+}
+
 const LEGAL_LINKS = {
   lt: [
     { to: '/privatumo-politika', label: 'Privatumo politika' },
@@ -209,259 +230,121 @@ const LEGAL_LINKS = {
   ],
 }
 
+/** +37067191399 → +370 671 91399 */
+const prettyPhone = CLINIC.phone.replace(/^(\+370)(\d{3})(\d{5})$/, '$1 $2 $3')
+
 export default function Footer() {
-  const location = useLocation()
-  const { pathname } = location
+  const { pathname, hash } = useLocation()
   const isLv = pathname.startsWith('/lv')
+  const lang = isLv ? 'lv' : 'lt'
+  const contactPath = isLv ? '/lv/kontakti' : '/kontaktai'
+  const onContactPage = pathname.replace(/\/$/, '') === contactPath
 
-  const hoursListRef = useRef<HTMLUListElement | null>(null)
-  const [hoursBodyHeight, setHoursBodyHeight] = useState<number>(0)
-  
-  // Pridėta state mobilaus dropdown'o valdymui
-  const [openGroup, setOpenGroup] = useState<string | null>(null)
+  /* Būsena priklauso nuo laiko, todėl skaičiuojama tik naršyklėje: kitaip į
+     iš anksto sugeneruotą HTML įsirašytų generavimo momento tekstas. */
+  const [status, setStatus] = useState('')
+  useEffect(() => {
+    const update = () => setStatus(getClinicStatus(isLv))
+    update()
+    const timer = setInterval(update, 60_000)
+    return () => clearInterval(timer)
+  }, [isLv])
 
   useEffect(() => {
-    const el = hoursListRef.current
-    if (!el) return
-    const measure = () => setHoursBodyHeight(el.offsetHeight || 0)
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    const onResize = () => measure()
-    window.addEventListener('resize', onResize)
-    return () => { ro.disconnect(); window.removeEventListener('resize', onResize) }
-  }, [])
-
-  useEffect(() => {
-    const contactPath = isLv ? '/lv/kontakti' : '/kontaktai'
-    if (
-      location.pathname === contactPath &&
-      (location.hash === '#registracija' || location.hash === '#contact-form')
-    ) {
-      robustScrollToForm()
-    }
-  }, [location.pathname, location.hash, isLv])
+    if (onContactPage && (hash === '#registracija' || hash === '#contact-form')) robustScrollToForm()
+  }, [onContactPage, hash])
 
   const handleRegistrationClick: React.MouseEventHandler<HTMLAnchorElement> = (e) => {
-    const contactPath = isLv ? '/lv/kontakti' : '/kontaktai'
-    if (pathname === contactPath) {
-      e.preventDefault()
-      robustScrollToForm()
-    }
+    if (!onContactPage) return
+    e.preventDefault()
+    robustScrollToForm()
   }
-
-  const contactHref = isLv ? '/lv/kontakti#registracija' : '/kontaktai#registracija'
-  const logoHref = isLv ? '/lv' : '/'
-  const serviceGroups = isLv ? SERVICE_GROUPS_LV : SERVICE_GROUPS_LT
 
   return (
     <footer className="footer-dark">
-      <div className="container-narrow px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:gap-8 grid-cols-1 md:grid-cols-12 text-sm">
+      <div className="container-wide pb-12 pt-8 lg:pb-16 lg:pt-10">
+        {/* Kontaktai – tai, ko poraštėje ieškoma dažniausiai */}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
+          <div className="md:col-span-2 lg:col-span-4">
+            <Link to={isLv ? '/lv' : '/'} aria-label={isLv ? 'Bangų klīnika – sākums' : 'Bangų klinika – pradžia'} className="inline-block">
+              <img src="/Asset 64.svg" width={862} height={289} alt="" className="h-16 w-auto lg:h-20" draggable={false} />
+            </Link>
+            <p className="mt-4 text-small text-[var(--text-mute-on-ink)]">
+              {isLv ? 'Moderna zobārstniecība Klaipēdas centrā.' : 'Moderni odontologija Klaipėdos centre.'}
+            </p>
+          </div>
 
-        {/* Brand + Contact */}
-        <div className="md:col-span-3 space-y-5 pr-0 md:pr-4">
-          <Link to={logoHref} aria-label="Bangų klinika" className="inline-flex items-center">
-            <img
-              src="/Asset 64.svg"
-              width={862}
-              height={289}
-              alt="Bangų klinika"
-              className="h-14 sm:h-20 w-auto object-contain select-none"
-              draggable={false}
-            />
-          </Link>
-          <p className="text-xs text-white/80 leading-relaxed">
-            {isLv ? 'Moderna zobārstniecība Klaipēdas centrā.' : 'Moderni odontologija Klaipėdos centre.'}
-          </p>
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-3">
-            <div className="flex items-start gap-2 text-xs text-white/85">
-              <MapPin size={14} className="mt-[2px] opacity-80 shrink-0" />
-              <span className="leading-relaxed">{CLINIC.address}</span>
-            </div>
-            {/* Pakeista inline-flex į flex, kad telefonas ir el. paštas kristų į naujas eilutes */}
-            <a href={`tel:${CLINIC.phone}`} className="footer-link flex items-center gap-2 text-xs">
-              <Phone size={14} className="opacity-80 shrink-0" />
-              <span>{CLINIC.phone}</span>
+          <div className="lg:col-span-4">
+            <h2 className="footer-heading">{isLv ? 'Kontakti' : 'Kontaktai'}</h2>
+            <a href={`tel:${CLINIC.phone}`} className="footer-link mt-3 text-h3 font-bold tabular-nums">{prettyPhone}</a>
+            <br />
+            <a href={`mailto:${CLINIC.email}`} className="footer-link text-body">{CLINIC.email}</a>
+            <br />
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC.address)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-link text-body"
+            >
+              {CLINIC.address}
             </a>
-            <a href={`mailto:${CLINIC.email}`} className="footer-link flex items-center gap-2 text-xs">
-              <Mail size={14} className="opacity-80 shrink-0" />
-              <span className="break-all">{CLINIC.email}</span>
-            </a>
-            <div className="flex items-center gap-2 text-xs text-white/75 pt-1">
-              <Clock size={14} className="opacity-70 shrink-0" />
-              <span>{getClinicStatus(isLv)}</span>
-            </div>
+          </div>
+
+          <div className="lg:col-span-4">
+            <h2 className="footer-heading">{isLv ? 'Darba laiks' : 'Darbo laikas'}</h2>
+            <dl className="mt-4 grid max-w-[16rem] grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-body">
+              {clinicHours(lang).map((h) => (
+                <React.Fragment key={h.day}>
+                  <dt className="text-[var(--text-mute-on-ink)]">{h.day}</dt>
+                  <dd className="tabular-nums">{h.time}</dd>
+                </React.Fragment>
+              ))}
+            </dl>
+            <p className="mt-3 min-h-[1.5rem] text-small font-semibold text-tide-bright">{status}</p>
+            <Link to={`${contactPath}#registracija`} onClick={handleRegistrationClick} className="btn-paper mt-4">
+              {isLv ? 'Reģistrācija tiešsaistē' : 'Registracija internetu'}
+            </Link>
           </div>
         </div>
 
-        {/* Navigation */}
-        <div className="md:col-span-2">
-          <h4 className="text-sm font-semibold mb-3 text-white">
-            {isLv ? 'Navigācija' : 'Navigacija'}
-          </h4>
-          <ul className="space-y-2">
-            {isLv ? (
-              <>
-                <li><Link to="/lv" className="footer-link">Sākums</Link></li>
-                <li><Link to="/lv/pakalpojumi" className="footer-link">Pakalpojumi</Link></li>
-                <li><Link to="/lv/cenas" className="footer-link">Cenas</Link></li>
-                <li><Link to="/lv/kontakti" className="footer-link">Kontakti</Link></li>
-                <li><Link to="/lv/par-mums" className="footer-link">Par mums</Link></li>
-                <li><Link to="/lv/ipasi-piedavajumi" className="footer-link">Īpaši piedāvājumi</Link></li>
-                <li><Link to="/lv/raksti" className="footer-link">Raksti</Link></li>
-              </>
-            ) : (
-              <>
-                <li><Link to="/" className="footer-link">Pradžia</Link></li>
-                <li><Link to="/paslaugos" className="footer-link">Paslaugos</Link></li>
-                <li><Link to="/kainos" className="footer-link">Kainos</Link></li>
-                <li><Link to="/kontaktai" className="footer-link">Kontaktai</Link></li>
-                <li><Link to="/apie" className="footer-link">Apie</Link></li>
-                <li><Link to="/ypatingi-pasiulymai" className="footer-link">Ypatingi pasiūlymai</Link></li>
-                <li><Link to="/draugai" className="footer-link">Draugai</Link></li>
-                <li><Link to="/straipsniai" className="footer-link">Straipsniai</Link></li>
-              </>
-            )}
-          </ul>
-        </div>
+        <div className="mt-12 grid gap-10 border-t border-white/15 pt-10 lg:grid-cols-12 lg:gap-x-8">
+          <nav aria-label={isLv ? 'Kājenes navigācija' : 'Poraštės navigacija'} className="lg:col-span-4">
+            <h2 className="footer-heading">{isLv ? 'Klīnika' : 'Klinika'}</h2>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 p-0 text-small">
+              {NAV[lang].map((l) => (
+                <li key={l.to}><Link to={l.to} className="footer-link">{l.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
 
-        {/* Services */}
-        <div className="md:col-span-5">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <h4 className="text-sm font-semibold text-white">
-              {isLv ? 'Pakalpojumi' : 'Paslaugos'}
-            </h4>
-          </div>
-
-          {/* Desktop: category columns */}
-          <div className="hidden md:grid grid-cols-2 gap-x-5 gap-y-4">
-            {serviceGroups.map((group) => (
-              <div key={group.heading}>
-                <p className="text-[10px] font-semibold text-white/40 uppercase tracking-widest mb-2.5 whitespace-nowrap">
-                  {group.heading}
-                </p>
-                <ul className="space-y-1.5">
-                  {group.items.map((s) => (
-                    <li key={s.to}>
-                      <Link to={s.to} className="footer-link text-xs leading-snug">
-                        {s.label}
-                      </Link>
-                    </li>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:col-span-8 lg:grid-cols-4">
+            {(isLv ? SERVICE_GROUPS_LV : SERVICE_GROUPS_LT).map((g) => (
+              <div key={g.heading}>
+                <h2 className="footer-heading">{g.heading}</h2>
+                <ul className="mt-3 space-y-1 p-0 text-small">
+                  {g.items.map((s) => (
+                    <li key={s.to}><Link to={s.to} className="footer-link">{s.label}</Link></li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-
-          {/* Mobile: kategorijų akordeonas */}
-          <div className="md:hidden space-y-2.5">
-            {serviceGroups.map((group) => {
-              const isOpen = openGroup === group.heading
-              return (
-                <div key={group.heading} className="border border-white/10 rounded-lg overflow-hidden bg-white/5">
-                  <button
-                    onClick={() => setOpenGroup(isOpen ? null : group.heading)}
-                    className="w-full flex items-center justify-between p-3 text-left focus:outline-none"
-                  >
-                    <span className="text-[11px] font-semibold text-white/70 uppercase tracking-widest">
-                      {group.heading}
-                    </span>
-                    <ChevronDown
-                      size={14}
-                      className={`text-white/50 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-3 pb-3">
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4">
-                        {group.items.map((s) => (
-                          <li key={s.to}>
-                            <Link to={s.to} className="footer-link text-xs leading-snug">
-                              {s.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Hours + CTA */}
-        <div className="md:col-span-2">
-          <h4 className="text-sm font-semibold mb-3 text-white">
-            {isLv ? 'Darba laiks' : 'Darbo laikas'}
-          </h4>
-          <ul className="space-y-1 text-xs" ref={hoursListRef}>
-            {CLINIC.hours.map((h) => (
-              <li key={h.day} className="flex items-center justify-between text-white/90 gap-2">
-                <div className="flex items-center gap-1.5">
-                  <Clock size={13} className="opacity-70 shrink-0" />
-                  <span>{h.day}</span>
-                </div>
-                <span className="tabular-nums">{h.time}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-5 hidden md:block">
-            <Link
-              to={contactHref}
-              onClick={handleRegistrationClick}
-              className="btn btn-primary rounded-xl w-full text-center"
-            >
-              {isLv ? 'Reģistrācija tiešsaistē' : 'Registracija internetu'}
-            </Link>
-          </div>
-
-          <div className="mt-4 md:hidden">
-            <div
-              className="w-full flex justify-center items-center"
-              style={{
-                height: hoursBodyHeight ? `${hoursBodyHeight}px` : undefined,
-                minHeight: hoursBodyHeight ? undefined : 64,
-              }}
-            >
-              <Link
-                to={contactHref}
-                onClick={handleRegistrationClick}
-                className="btn btn-primary rounded-full text-sm leading-tight px-4 py-2 w-10/12 max-w-[240px] text-center"
-              >
-                {isLv ? 'Reģistrācija tiešsaistē' : 'Registracija internetu'}
-              </Link>
-            </div>
-          </div>
         </div>
       </div>
 
-      <div className="bg-darkblue-700">
-        <div className="container-narrow px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/70">
-          <p>
-            {isLv
-              ? `© ${new Date().getFullYear()} Bangų klinika. Visas tiesības aizsargātas.`
-              : `© ${new Date().getFullYear()} Bangų klinika. Visos teisės saugomos.`}
-          </p>
-          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-            {LEGAL_LINKS[isLv ? 'lv' : 'lt'].map((l) => (
-              <Link key={l.to} to={l.to} className="footer-link">{l.label}</Link>
+      <div className="border-t border-white/15">
+        <div className="container-wide flex flex-col gap-3 py-6 text-micro text-[var(--text-mute-on-ink)] lg:flex-row lg:items-center lg:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 p-0">
+            {LEGAL_LINKS[lang].map((l) => (
+              <li key={l.to}><Link to={l.to} className="footer-link">{l.label}</Link></li>
             ))}
-          </nav>
-          <p className="inline-flex items-center gap-1">
+          </ul>
+          <p>
+            © {new Date().getFullYear()} {isLv ? 'Bangų klīnika. Visas tiesības aizsargātas.' : 'Bangų klinika. Visos teisės saugomos.'}
+          </p>
+          <p>
             {isLv ? 'Izveidots ar mīlestību' : 'Sukurta su meile'} •{' '}
-            <a
-              href="https://beneta.lt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-white/40 hover:decoration-white transition"
-              aria-label="Beneta"
-            >
-              Beneta
-            </a>
+            <a href="https://beneta.lt" target="_blank" rel="noopener noreferrer" className="footer-link underline underline-offset-2">Beneta</a>
           </p>
         </div>
       </div>

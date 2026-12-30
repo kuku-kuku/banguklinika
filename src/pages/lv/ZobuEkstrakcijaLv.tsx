@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -89,12 +89,12 @@ export default function ZobuEkstrakcijaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Zobu ekstrakcija Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Zobu ekstrakcija ir zobārstniecības procedūra, ko veic tad, kad zobu vairs nevar saglabāt vai kad tas apdraud vispārējo mutes veselību. Lai gan mūsdienu zobārstniecība vienmēr cenšas saglabāt dabīgos zobus, noteiktās situācijās to izvilkšana kļūst par nepieciešamu un racionālāko risinājumu.
                 </p>
@@ -107,7 +107,7 @@ export default function ZobuEkstrakcijaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -115,29 +115,29 @@ export default function ZobuEkstrakcijaLv() {
 
             {/* CENAS */}
             <motion.section id="cenas" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Zobu ekstrakcijas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Zobu ekstrakcijas cena ir atkarīga no procedūras sarežģītības, zoba atrašanās vietas, sakņu struktūras un apkārtējo audu stāvokļa. Pirms procedūras veikšanas vienmēr tiek veikta apskate, kuras laikā tiek novērtēta situācija un izvēlēta drošākā un piemērotākā zoba izvilkšanas metode.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Zobu izvilkšana</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Saknes izvilkšana', '60 – 80 €'],
                         ['Vienkārša zoba izvilkšana', '80 – 100 €'],
                         ['Sarežģīta gudrības zoba izvilkšana', '120 – 150 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -145,7 +145,7 @@ export default function ZobuEkstrakcijaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza zobu ekstrakcijas cena Klaipēdā tiek apspriesta individuālās konsultācijas laikā, ņemot vērā konkrēto klīnisko situāciju. Caurspīdīga cenu veidošana un profesionāla pieeja ļauj pacientiem justies pārliecināti un pieņemt informētu lēmumu.
                 </p>
               </div>
@@ -154,21 +154,21 @@ export default function ZobuEkstrakcijaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā novērtēsim jūsu mutes veselības stāvokli, atbildēsim uz jūsu jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs cenšamies, lai katrs pacients justos droši — no pirmās konsultācijas līdz gala rezultātam. Pierakstieties un speriet pirmo soli ceļā uz veselīgu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais novērtējums',
                         'tiek apspriesti iespējamie ārstēšanas veidi',
@@ -184,12 +184,12 @@ export default function ZobuEkstrakcijaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -209,9 +209,9 @@ export default function ZobuEkstrakcijaLv() {
           {/* KAS IR */}
           <motion.section id="kas-ir" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir zobu ekstrakcija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir zobu ekstrakcija?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu ekstrakcija ir zobārstniecības procedūra, kuras laikā zobs tiek izņemts no žokļa kaula alveolas. Šī procedūra tiek pielietota gadījumos, kad zobs ir stipri bojāts ar kariesu, traumu vai infekciju, nepareizi izaudzis vai traucē citu zobu ārstniecībai vai pareizajam sakodumam.
                 </p>
@@ -225,14 +225,14 @@ export default function ZobuEkstrakcijaLv() {
           {/* KAD NEPIECIEŠAMA */}
           <motion.section id="kad-nepieciesama" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kad nepieciešama zobu ekstrakcija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kad nepieciešama zobu ekstrakcija?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu ekstrakcija tiek veikta tikai tad, kad nav iespējas zobu saglabāt vai kad tā atstāšana mutē var radīt nopietnākas veselības problēmas. Pirms lēmuma pieņemšanas vienmēr tiek izvērtētas iespējamās alternatīvas, taču noteiktos gadījumos zoba izvilkšana ir drošākais un efektīvākais risinājums.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Zobu ekstrakcija var būt nepieciešama, ja:</h3>
+                <h3 className="font-semibold text-ink">Zobu ekstrakcija var būt nepieciešama, ja:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -242,17 +242,17 @@ export default function ZobuEkstrakcijaLv() {
                     'nepieciešams radīt vietu ortodontiskai ārstniecībai',
                     'zobs apdraud vispārējo mutes un žokļa veselību',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  <span className="font-semibold text-darkblue-700">Piezīme:</span>{' '}
+              <div className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                <p className="text-sm muted leading-relaxed">
+                  <span className="font-semibold text-ink">Piezīme:</span>{' '}
                   Savlaicīgi veikta zobu ekstrakcija palīdz izvairīties no sarežģītākām komplikācijām un rada priekšnosacījumus turpmākai ārstniecībai, piemēram, protezēšanai vai implantācijai.
                 </p>
               </div>
@@ -262,23 +262,23 @@ export default function ZobuEkstrakcijaLv() {
           {/* EKSTRAKCIJAS VEIDI */}
           <motion.section id="veidi" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādi ir zobu ekstrakcijas veidi?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādi ir zobu ekstrakcijas veidi?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu ekstrakcijas metode tiek izvēlēta individuāli, ņemot vērā zoba atrašanās vietu, sakņu struktūru un apkārtējo audu stāvokli. Visbiežāk izšķir divus galvenos zobu ekstrakcijas veidus.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Vienkārša zobu ekstrakcija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Vienkārša zobu ekstrakcija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Vienkārša zobu ekstrakcija tiek veikta, kad zobs ir pilnībā izaudzis un viegli pieejams. Procedūras laikā zobārsts, izmantojot speciālus instrumentus, maigi atbrīvo zobu un to izvelk. Šī metode parasti tiek veikta ātri, un dzīšana norit vienmērīgi.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Ķirurģiska zobu ekstrakcija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Ķirurģiska zobu ekstrakcija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ķirurģiska zobu ekstrakcija tiek pielietota sarežģītākos gadījumos — kad zobs ir daļēji vai pilnībā neizaudzis, iestrēdzis, nolūzis vai kad saknes ir sarežģītas formas. Procedūras laikā var tikt veikts neliels iegriezums smaganās vai zobs tiek izvilkts pa daļām. Neskatoties uz sarežģītību, izmantojot mūsdienu metodes un atbilstošu anestēziju, procedūra tiek veikta droši un kontrolēti.
                   </p>
                 </div>
@@ -289,9 +289,9 @@ export default function ZobuEkstrakcijaLv() {
           {/* BĒRNIEM UN PUSAUDŽIEM */}
           <motion.section id="berniem" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Zobu ekstrakcija bērniem un pusaudžiem</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Zobu ekstrakcija bērniem un pusaudžiem</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu ekstrakcija bērniem vai pusaudžiem visbiežāk tiek veikta tikai tad, kad tas ir nepieciešams un kad nav iespējas zobu saglabāt. Tas var būt piena zobu izvilkšana, ja tie traucē pastāvīgo zobu augšanai, vai pastāvīgo zobu ekstrakcija pie lieliem bojājumiem vai ortodontiskās ārstēšanas nepieciešamības.
                 </p>
@@ -308,11 +308,11 @@ export default function ZobuEkstrakcijaLv() {
           {/* KAVĒŠANĀS RISKS */}
           <motion.section id="kavesanas-risks" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas notiek, ja zobs netiek savlaicīgi izvilkts?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Atlikta zobu ekstrakcija var izraisīt ne tikai ilgstošas sāpes, bet arī nopietnākas mutes veselības problēmas. Bojāts vai inficēts zobs bieži kļūst par pastāvīgu baktēriju perēkli, kas laika gaitā var ietekmēt apkārtējos audus, smaganas un žokļa kaulu.
                 </p>
@@ -332,41 +332,41 @@ export default function ZobuEkstrakcijaLv() {
           {/* KĀ TIEK VEIKTA */}
           <motion.section id="ka-notiek" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā tiek veikta zobu ekstrakcija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā tiek veikta zobu ekstrakcija?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu ekstrakcija Bangų zobārstniecības klīnikā tiek veikta pēc skaidras un drošas secības, lai procedūra būtu pēc iespējas komfortablāka pacientam un neradītu papildu stresu. Katrs gadījums tiek vērtēts individuāli, tāpēc procedūras gaita var nedaudz atšķirties atkarībā no zoba novietojuma un sarežģītības.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Apskate un sagatavošanās</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Apskate un sagatavošanās</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pirms zobu ekstrakcijas veikšanas zobārsts rūpīgi novērtē zoba un visas mutes dobuma stāvokli. Tiek veikta klīniskā apskate, novērtēts zoba novietojums, apkārtējo audu stāvoklis un iespējamie riska faktori. Ja situācija prasa detalizētāku novērtējumu, tiek nozīmēts rentgena izmeklējums, kas ļauj precīzi noteikt zoba sakņu formu, to novietojumu attiecībā pret žokļa kaulu un blakus esošajiem zobiem vai nerviem.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Anestēzija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Anestēzija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pirms procedūras uzsākšanas tiek piemērota vietējā nejutība, kas droši atsāpina ārstējamo apgabalu. Tas nodrošina, ka zobu ekstrakcijas laikā pacients nejutīs sāpes, bet tikai vieglu spiedienu vai kustību. Anestēzijas metode tiek izvēlēta individuāli, ņemot vērā pacienta jutīgumu, procedūras sarežģītību un vispārējo pašsajūtu.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zoba izvilkšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Zoba izvilkšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kad anestēzija sāk darboties, zobārsts uzmanīgi atbrīvo zobu no alveolas un to izvelk. Procedūra tiek veikta maigi, cenšoties pēc iespējas mazāk traumēt apkārtējos audus. Sarežģītākos gadījumos, piemēram, kad zobs ir cieši ieaudzis vai daļēji neizaudzis, tas var tikt izvilkts pa daļām.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Brūces apstrāde un ieteikumi</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Brūces apstrāde un ieteikumi</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pēc zoba izvilkšanas brūce tiek rūpīgi iztīrīta, lai samazinātu infekcijas risku un radītu priekšnosacījumus dabīgai dzīšanai. Ja nepieciešams, tiek uzliktas šuves vai speciāli hemostatiskas līdzekļi. Procedūras beigās pacientam tiek sniegti skaidri un saprotami ieteikumi.
                   </p>
                 </div>
@@ -377,11 +377,11 @@ export default function ZobuEkstrakcijaLv() {
           {/* VAI SĀPĪGA */}
           <motion.section id="ar-sapiga" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Vai zobu ekstrakcija ir sāpīga?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Mūsdienu zobārstniecībā zobu ekstrakcija tiek veikta tā, lai pacients neciestu sāpes. Izmantojot efektīvu vietējo nejutību, procedūras laikā sāpes netiek izjustas, un lielākā daļa pacientu procedūru raksturo kā īsu un vieglāk panesamu, nekā gaidīts.
                 </p>
@@ -395,11 +395,11 @@ export default function ZobuEkstrakcijaLv() {
           {/* PIRMS EKSTRAKCIJAS */}
           <motion.section id="pirms-ekstrakcijas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ko darīt, ja zobs sāp pirms ekstrakcijas?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zoba sāpes bieži ir signāls, ka mutes dobumā notiek iekaisuma procesi vai bojājumi, kurus nevajadzētu ignorēt. Ja zobs sāp stipri, pastāvīgi vai sāpes pastiprinās, svarīgi nekavējoties vērsties pie zobārsta. Savlaicīgi veikta apskate ļauj novērtēt situāciju un izlemt, vai zobu var ārstēt vai nepieciešama zobu ekstrakcija.
                 </p>
@@ -419,9 +419,9 @@ export default function ZobuEkstrakcijaLv() {
           {/* PĒC EKSTRAKCIJAS */}
           <motion.section id="pec-ekstrakcijas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ko svarīgi zināt pēc zobu ekstrakcijas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ko svarīgi zināt pēc zobu ekstrakcijas?</h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4 mb-6">
+              <div className="muted leading-relaxed space-y-4 mb-6">
                 <p>
                   Pēc zobu ekstrakcijas ķermenim ir nepieciešams laiks dzīšanai, tāpēc pirmās dienas pēc procedūras ir īpaši svarīgas. Atbilstoša aprūpe palīdz samazināt diskomfortu, nodrošina vienmērīgu dzīšanu un palīdz izvairīties no iespējamām komplikācijām.
                 </p>
@@ -431,7 +431,7 @@ export default function ZobuEkstrakcijaLv() {
               </div>
 
               <div className={innerCard + ' mb-6'}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">Tāpat ieteicams:</h3>
+                <h3 className="font-semibold text-ink mb-4">Tāpat ieteicams:</h3>
                 <ul className="space-y-3">
                   {[
                     'pirmo dienu izvairīties no karstas pārtikas un dzērieniem, izvēlēties mīkstu, siltu ēdienu',
@@ -441,13 +441,13 @@ export default function ZobuEkstrakcijaLv() {
                   ].map((text, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Viegls pietūkums, jutīgums vai sāpīgums pirmajās dienās ir normāla ķermeņa reakcija. Šīs sajūtas parasti pakāpeniski mazinās. Ja sāpes pastiprinās, parādās intensīvs pietūkums vai citi neparasti simptomi, svarīgi nekavējoties vērsties pie zobārsta.
                 </p>
@@ -461,11 +461,11 @@ export default function ZobuEkstrakcijaLv() {
           {/* KĀPĒC IZVĒLĒTIES MŪS */}
           <motion.section id="kapec-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc vērts izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties zobu ekstrakcijas pakalpojumus, svarīga nav tikai pati procedūra, bet arī tas, kā tā tiek veikta — no lēmuma pieņemšanas līdz aprūpei pēc procedūras. Bangų zobārstniecības klīnikā zobu ekstrakcija tiek veikta atbildīgi, cenšoties maksimāli aizsargāt pacienta komfortu un mutes veselību.
                 </p>
@@ -482,11 +482,11 @@ export default function ZobuEkstrakcijaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties zobu ekstrakcijā Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja jūtat zobu sāpes, diskomfortu vai saņēmāt ieteikumu zobu izvilkt, aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā tiks novērtēts jūsu mutes stāvoklis, apspriesti iespējamie ārstniecības risinājumi un, ja nepieciešams, saplānota droša zobu ekstrakcija.
                 </p>
@@ -500,7 +500,7 @@ export default function ZobuEkstrakcijaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

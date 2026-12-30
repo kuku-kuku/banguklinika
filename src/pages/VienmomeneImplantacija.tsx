@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -81,12 +81,12 @@ export default function VienmomeneImplantacija() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Vienmomentė implantacija Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Danties netekimas ar būtinybė jį pašalinti dažnai turi tiesioginę įtaką ne tik burnos funkcijai, bet
                   ir bendrai savijautai bei pasitikėjimui savimi. Net ir vieno danties praradimas gali sukelti kramtymo
@@ -108,7 +108,7 @@ export default function VienmomeneImplantacija() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -116,27 +116,27 @@ export default function VienmomeneImplantacija() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Vienmomentės implantacijos kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Vienmomentės implantacijos kaina priklauso nuo klinikinės situacijos, danties padėties ir aplinkinių audinių bei kaulo būklės. Prieš atliekant procedūrą visuomet atliekama apžiūra ir skaitmeninė diagnostika, kurios metu įvertinamas tinkamumas šiam gydymo metodui.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Implantacija</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Vienmomentė implantacija', 'nuo 1200 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -144,7 +144,7 @@ export default function VienmomeneImplantacija() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli vienmomentės implantacijos Klaipėdoje kaina aptariama individualios konsultacijos metu, atsižvelgiant į konkrečią klinikinę situaciją. Skaidri kainodara ir profesionalus požiūris leidžia pacientams jaustis užtikrintai ir priimti informuotą sprendimą.
                 </p>
               </div>
@@ -155,22 +155,22 @@ export default function VienmomeneImplantacija() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -186,13 +186,13 @@ export default function VienmomeneImplantacija() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -215,9 +215,9 @@ export default function VienmomeneImplantacija() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra vienmomentė implantacija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra vienmomentė implantacija?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vienmomentė implantacija – tai modernus dantų atkūrimo metodas, kai pažeisto ar nebeišsaugomo
                   danties pašalinimas ir dantų implanto įsriegimas atliekami to paties vizito metu. Šis gydymo būdas
@@ -247,16 +247,16 @@ export default function VienmomeneImplantacija() {
           {/* KADA TAIKOMA */}
           <motion.section id="kada-taikoma" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada taikoma vienmomentė implantacija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada taikoma vienmomentė implantacija?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Vienmomentė implantacija taikoma tik kruopščiai įvertinus burnos būklę. Dažniausiai ji
                 rekomenduojama, kai dantis yra nepataisomai pažeistas, tačiau aplinkiniai audiniai yra pakankamai
                 sveiki.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Šis metodas ypač tinkamas, kai:</h3>
+                <h3 className="font-semibold text-ink">Šis metodas ypač tinkamas, kai:</h3>
                 <div className="grid gap-3">
                   {[
                     'reikalingas danties šalinimas dėl traumos ar karieso',
@@ -265,17 +265,17 @@ export default function VienmomeneImplantacija() {
                     'svarbus greitas estetinės zonos atkūrimas',
                     'pacientas nori sumažinti bendrą gydymo trukmę',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Priekinėje dantų srityje šis metodas dažnai pasirenkamas dėl estetikos svarbos ir psichologinio
                   komforto, nes net trumpalaikis danties netekimas gali turėti įtakos šypsenai ir savijautai.
@@ -292,54 +292,54 @@ export default function VienmomeneImplantacija() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekama vienmomentė implantacija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekama vienmomentė implantacija?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Vienmomentė implantacija yra nuoseklus, keliais etapais pagrįstas gydymo procesas, kuriame kiekvienas
                 žingsnis turi įtakos galutiniam rezultatui.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Diagnostika ir planavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Diagnostika ir planavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atliekami rentgeno arba 3D kompiuterinės tomografijos tyrimai. Įvertinamas kaulo kiekis,
                     dantenų būklė, infekcijos rizika ir sudaromas individualus gydymo planas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Danties pašalinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Danties pašalinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Dantis pašalinamas maksimaliai tausojant aplinkinius audinius, siekiant išsaugoti natūralią
                     kaulo struktūrą, kuri yra svarbi implanto stabilumui.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Implanto įsriegimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Implanto įsriegimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Į tą pačią vietą įsriegiamas dantų implantas. Jei pasiekiamas pakankamas pirminis stabilumas,
                     gali būti tvirtinamas laikinas vainikėlis, ypač estetinėje zonoje.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gijimo laikotarpis</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Gijimo laikotarpis</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Vyksta osteointegracija – implanto suaugimas su kaulu. Šis procesas trunka kelis mėnesius ir
                     yra esminis ilgalaikio rezultato užtikrinimui.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Galutinis protezavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Galutinis protezavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pagaminamas individualus danties vainikėlis, kuris atkartoja natūralią danties formą, spalvą
                     ir funkciją.
                   </p>
@@ -351,9 +351,9 @@ export default function VienmomeneImplantacija() {
           {/* PRIVALUMAI */}
           <motion.section id="privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Vienmomentės implantacijos privalumai</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Vienmomentės implantacijos privalumai</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vienmomentė implantacija šiuolaikinėje implantologijoje vertinama kaip pažangus ir pacientui itin
                   patogus gydymo metodas, leidžiantis efektyviai suderinti danties šalinimą ir implantavimą vieno
@@ -390,11 +390,11 @@ export default function VienmomeneImplantacija() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta kreiptis į Bangų odontologijos kliniką dėl vienmomentės implantacijos?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Danties netekimas ar būtinybė jį šalinti dažnai sukelia ne tik funkcinius, bet ir estetinius bei
                   emocinius iššūkius. Tokiose situacijose svarbiausia tampa greitas, tikslus ir saugus sprendimas,
@@ -419,11 +419,11 @@ export default function VienmomeneImplantacija() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis vienmomentei implantacijai Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu norite atkurti pašalintą dantį per vieną vizitą, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta Jūsų burnos būklė, atlikta skaitmeninė diagnostika ir, esant poreikiui, suplanuota vienmomentė implantacija.
                 </p>
@@ -437,7 +437,7 @@ export default function VienmomeneImplantacija() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

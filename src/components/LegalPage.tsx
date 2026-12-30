@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import AnimatedSection from './AnimatedSection'
+import PageHero from './PageHero'
 import SEO from './SEO'
 
 /** Pastraipa arba sąrašas su (nebūtina) įžangine eilute */
@@ -27,7 +27,7 @@ export function LegalLink({ href, children }: { href: string; children: ReactNod
   return (
     <a
       href={href}
-      className="text-primary-700 underline underline-offset-2 break-words"
+      className="break-words text-tide-text underline underline-offset-2"
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {children}
@@ -39,61 +39,56 @@ export default function LegalPage({
   title, description, canonical, lang = 'lt', updated, intro, contentsLabel, sections, numbered = false,
 }: Props) {
   return (
-    <AnimatedSection>
+    <>
       <SEO lang={lang} title={`${title} | Bangų klinika`} description={description} canonical={canonical} />
+      <PageHero lines={[title]} lead={intro} meta={updated} />
 
-      <div className="container-narrow py-16 sm:py-24">
-        <div className="max-w-3xl text-slate-600 leading-relaxed">
-          <header className="space-y-4">
-            <h1 className="text-4xl sm:text-5xl font-bold text-darkblue-700 tracking-tight">{title}</h1>
-            <p className="text-sm text-slate-500">{updated}</p>
-            <p>{intro}</p>
-          </header>
-
-          <nav aria-label={contentsLabel} className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-            <p className="font-semibold text-darkblue-700">{contentsLabel}</p>
-            <ol className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2 text-sm">
+      <div className="container-wide grid gap-12 pb-section pt-section-tight lg:grid-cols-12 lg:gap-16">
+        <aside className="lg:col-span-4">
+          <nav aria-label={contentsLabel} className="lg:sticky lg:top-24">
+            <p className="text-h3 font-bold">{contentsLabel}</p>
+            <ol className="mt-4 space-y-1 border-l border-hairline-strong p-0 text-small">
               {sections.map((s, i) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="hover:text-primary-700 hover:underline">
+                  <a href={`#${s.id}`} className="-ml-px block border-l border-transparent py-1.5 pl-4 hover:border-tide-text">
                     {i + 1}. {s.title}
                   </a>
                 </li>
               ))}
             </ol>
           </nav>
+        </aside>
 
-          <div className="mt-12 space-y-12">
-            {sections.map((s, i) => (
-              <section key={s.id} id={s.id} className="scroll-mt-14 space-y-4">
-                <h2 className="text-2xl font-bold text-darkblue-700">
-                  {i + 1}. {s.title}
-                </h2>
-                {s.blocks.map((b, j) => {
-                  const body = isList(b) ? (
-                    <>
-                      {b.intro && <p>{b.intro}</p>}
-                      <ul className={`list-disc space-y-2 pl-5 marker:text-primary-700 ${b.intro ? 'mt-2' : ''}`}>
-                        {b.list.map((item, k) => <li key={k}>{item}</li>)}
-                      </ul>
-                    </>
-                  ) : (
-                    <p>{b}</p>
-                  )
-                  return numbered ? (
-                    <div key={j} className="flex gap-3">
-                      <span className="shrink-0 w-10 tabular-nums font-medium text-darkblue-700">{i + 1}.{j + 1}.</span>
-                      <div className="min-w-0">{body}</div>
-                    </div>
-                  ) : (
-                    <div key={j}>{body}</div>
-                  )
-                })}
-              </section>
-            ))}
-          </div>
+        <div className="space-y-12 lg:col-span-8">
+          {sections.map((s, i) => (
+            <section key={s.id} id={s.id} className="scroll-mt-24 space-y-4">
+              <h2 className="text-h3 font-extrabold">
+                {i + 1}. {s.title}
+              </h2>
+              {s.blocks.map((b, j) => {
+                const body = isList(b) ? (
+                  <>
+                    {b.intro && <p>{b.intro}</p>}
+                    <ul className={`list-disc space-y-2 pl-5 marker:text-tide-text ${b.intro ? 'mt-2' : ''}`}>
+                      {b.list.map((item, k) => <li key={k}>{item}</li>)}
+                    </ul>
+                  </>
+                ) : (
+                  <p>{b}</p>
+                )
+                return numbered ? (
+                  <div key={j} className="measure flex gap-3">
+                    <span className="w-10 shrink-0 font-semibold tabular-nums">{i + 1}.{j + 1}.</span>
+                    <div className="muted min-w-0">{body}</div>
+                  </div>
+                ) : (
+                  <div key={j} className="muted measure">{body}</div>
+                )
+              })}
+            </section>
+          ))}
         </div>
       </div>
-    </AnimatedSection>
+    </>
   )
 }

@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P = '#002045'
-const S = '#006b5f'
-const SL = '#ecf5fb'
+const P = 'var(--ink)'
+const S = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -239,11 +239,11 @@ export default function VisiZobiUz4ImplantiemLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Visi zobi uz 4 implantiem (All-on-4 implanti)
             </h1>
 
-            <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+            <div className="prose prose-slate max-w-none muted leading-relaxed space-y-4">
               <p>
                 Zobu zaudēšana ir ne tikai estētiska, bet arī funkcionāla problēma, kas tieši ietekmē
                 košļāšanu, runāšanu un vispārējo mutes veselību. Zaudējot lielāku daudzumu zobu, tradicionālie
@@ -267,13 +267,13 @@ export default function VisiZobiUz4ImplantiemLv() {
             <div className="flex flex-wrap gap-3 mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
               <a
                 href="#kainos"
-                className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-brand/20 text-darkblue-700 hover:bg-brand-50 transition"
+                className="btn-line"
               >
                 Skatīt cenas
               </a>
@@ -282,13 +282,13 @@ export default function VisiZobiUz4ImplantiemLv() {
 
           {/* KAINOS */}
           <motion.section id="kainos" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
-                  <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                     Visi zobi uz 4 implantiem — cenas
                   </h2>
-                  <p className="text-slate-600">
+                  <p className="muted">
                     Katrā piedāvājumā ietilpst 3D rentgena uzņēmums, implanti, oriģinālas protezēšanas detaļas
                     un neizņemama pagaidu protēze. Pēc „All-on-4" implantācijas uzreiz tiek nostiprinātas
                     pagaidu protēzes, lai pacients varētu normāli smaidīt un košļāt dzīšanas laikā.
@@ -300,8 +300,8 @@ export default function VisiZobiUz4ImplantiemLv() {
                 {packages.map((p, i) => (
                   <div
                     key={i}
-                    className="bg-white p-6 sm:p-7 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all flex flex-col"
-                    style={{ borderColor: S }}
+                    className="bg-white p-6 sm:p-7 rounded-image border transition-all flex flex-col"
+                    style={{ borderColor: 'var(--hairline-strong)' }}
                   >
                     <h3 className="text-base font-extrabold mb-3 leading-snug" style={{ color: P }}>
                       {p.title}
@@ -309,7 +309,7 @@ export default function VisiZobiUz4ImplantiemLv() {
                     <div className="text-3xl font-extrabold mb-4" style={{ color: P }}>
                       {p.price}
                     </div>
-                    <ul className="space-y-2 text-sm text-slate-700 mb-4 flex-1">
+                    <ul className="space-y-2 text-sm muted mb-4 flex-1">
                       {p.bullets.map((b, j) => (
                         <li key={j} className="flex items-start gap-2">
                           <span className="mt-1"><CheckIcon /></span>
@@ -321,7 +321,7 @@ export default function VisiZobiUz4ImplantiemLv() {
                 ))}
               </div>
 
-              <div className="text-slate-600 text-sm mt-6 space-y-3">
+              <div className="muted text-sm mt-6 space-y-3">
                 <p>
                   Pagaidu protēzes parasti tiek nēsātas apmēram 3–6 mēnešus, līdz implanti pilnībā integrējas
                   kaulā. Pēc šī perioda tiek veikts galīgais novērtējums, nolasīti precīzi nospiedumi, tiek
@@ -339,25 +339,25 @@ export default function VisiZobiUz4ImplantiemLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja jums ir jautājumi vai vēlaties uzzināt vairāk par ārstniecības iespējām, aicinām
                     pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā mēs novērtēsim
                     jūsu mutes stāvokli, atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu
                     ārstniecības gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Mēs tiecamies, lai katrs pacients justos droši — no pirmās konsultācijas līdz galīgajam
                     rezultātam. Pierakstieties un speriet pirmo soli uz veselīgu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais novērtējums',
                         'tiek apspriestas iespējamās ārstniecības metodes',
@@ -373,12 +373,12 @@ export default function VisiZobiUz4ImplantiemLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/donataskubilius.jpg"
                     alt="Donatas Kubilius – implantologs Bangų klīnikā"
@@ -399,10 +399,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas ir zobu atjaunošana ar 4 implantiem?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu atjaunošana ar 4 implantiem (ALL-ON-4 metode) ir mūsdienu implantoloģisks risinājums,
                   kad visa augšējā vai apakšējā žokļa zobu rinda tiek atjaunota, nostiprinot fiksētu protēzi
@@ -436,10 +436,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* KADA REKOMENDUOJAMAS */}
           <motion.section id="kada-rekomenduojamas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kad ir ieteicama zobu atjaunošana ar 4 implantiem?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu atjaunošana ar 4 implantiem ir ieteicama pacientiem, kuri zaudējuši lielāko daļu vai
                   visus zobus vienā vai abos žokļos un vēlas fiksētu, ērtāku risinājumu nekā izņemamās
@@ -474,10 +474,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* KAIP VEIKIA */}
           <motion.section id="kaip-veikia" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kā darbojas ALL-ON-4 implantu metode?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   ALL-ON-4 implantu metode ir balstīta uz precīzu implantu izvietojumu un košļāšanas slodzes
                   sadalījumu. Daudzu implantu vietā visai zobu rindai tiek izmantoti četri implanti: divi
@@ -514,10 +514,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* PRIVALUMAI */}
           <motion.section id="privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kādas ir galvenās zobu atjaunošanas ar 4 implantiem priekšrocības?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu atjaunošanai ar 4 implantiem ir vairākas svarīgas priekšrocības, kuru dēļ šī metode
                   bieži tiek izvēlēta, atjaunojot visu augšējā vai apakšējā žokļa zobu rindu. Pirmkārt, tas
@@ -552,11 +552,11 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* NETINKAMAS */}
           <motion.section id="netinkamas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kam var nebūt piemērota ALL-ON-4 metode?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Lai gan zobu atjaunošana ar 4 implantiem ir progresīva un bieži izmantota metode, tā nav
                 universāls risinājums visiem pacientiem. Piemērotība ir atkarīga no mutes stāvokļa, kaula
                 daudzuma, vispārējās veselības, higiēnas paradumiem un pacienta iespējām ievērot ārsta
@@ -564,7 +564,7 @@ export default function VisiZobiUz4ImplantiemLv() {
                 rezultāts, bet arī reālie medicīniskie apstākļi.
               </p>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">ALL-ON-4 var netikt ieteikta, ja:</h3>
+              <h3 className="font-semibold text-ink mb-4">ALL-ON-4 var netikt ieteikta, ja:</h3>
               <div className="grid gap-3">
                 {[
                   'mutē ir aktīva infekcija, neārstēts iekaisums vai progresējusi periodonta slimība',
@@ -573,20 +573,20 @@ export default function VisiZobiUz4ImplantiemLv() {
                   'mutes higiēna ir nepietiekama un to neizdodas uzlabot pirms ārstniecības',
                   'pacients smēķē, nekontrolē bruksismu vai nevar ievērot pēcoperācijas norādījumus',
                 ].map((t, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1"><CheckIcon /></span>
-                    <span className="text-slate-700">{t}</span>
+                    <span className="muted">{t}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Šādos gadījumos ārsts vispirms var ieteikt sagatavošanas ārstēšanu: infekciju kontroli,
                 profesionālu mutes higiēnu, periodontoloģisku ārstēšanu, kaula papildināšanu vai citu
                 implantācijas plānu. Dažreiz četru implantu vietā var tikt piedāvāts lielāks implantu skaits
                 vai posmveida zobu atjaunošana.
               </p>
-              <p className="text-slate-700 leading-relaxed mt-4">
+              <p className="muted leading-relaxed mt-4">
                 Svarīgākais ir tas, ka lēmums netiek pieņemts pēc viena rādītāja. Galīgā piemērotība tiek
                 noteikta tikai pēc konsultācijas, 3D izmeklējuma un individuālas risku analīzes. Šāds
                 piesardzīgs novērtējums palīdz izvēlēties drošāko ceļu, izvairīties no nepamatotām gaidām un
@@ -600,10 +600,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* PROCEDURA */}
           <motion.section id="procedura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kā notiek zobu atjaunošana ar 4 implantiem?
               </h2>
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Bangų zobārstniecības klīnikā procedūra tiek veikta secīgi, pamatojoties uz diagnostikas
                 datiem un individuālo pacienta situāciju. Precīza plānošana palīdz izvēlēties implantu
                 atrašanās vietu, izvērtēt protezēšanas iespējas un paredzēt dzīšanas gaitu.
@@ -612,9 +612,9 @@ export default function VisiZobiUz4ImplantiemLv() {
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {processSteps.map((s) => (
                   <div key={s.n} className={innerCard}>
-                    <div className="text-4xl font-bold text-brand/20 mb-2">{s.n}</div>
-                    <h3 className="font-bold text-darkblue-700 mb-2">{s.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{s.text}</p>
+                    <div className="text-h2 font-black text-tide-text mb-2">{s.n}</div>
+                    <h3 className="font-bold text-ink mb-2">{s.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{s.text}</p>
                   </div>
                 ))}
               </div>
@@ -624,11 +624,11 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* GIJIMAS */}
           <motion.section id="gijimas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kā notiek dzīšana pēc zobu atjaunošanas ar 4 implantiem?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Dzīšana pēc zobu atjaunošanas ar 4 implantiem ir svarīgs ārstniecības posms, no kura ir
                   atkarīga implantu integrācija, protēzes stabilitāte un ilgstošais rezultāts. Lai gan
@@ -644,7 +644,7 @@ export default function VisiZobiUz4ImplantiemLv() {
                 </p>
               </div>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">Dzīšanas posmi:</h3>
+              <h3 className="font-semibold text-ink mb-4">Dzīšanas posmi:</h3>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   ['Pirmās 24–72 st.', 'Iespējams pietūkums, jutīgums un nepieciešamība ievērot saudzīgāku režīmu.'],
@@ -653,13 +653,13 @@ export default function VisiZobiUz4ImplantiemLv() {
                   ['3–6 mēn.', 'Notiek osteointegrācija — implantu saplūšana ar žokļa kaulu.'],
                 ].map(([title, text], i) => (
                   <div key={i} className={innerCard}>
-                    <div className="font-bold text-darkblue-700 mb-1">{title}</div>
-                    <p className="text-sm text-slate-600 leading-relaxed">{text}</p>
+                    <div className="font-bold text-ink mb-1">{title}</div>
+                    <p className="text-sm muted leading-relaxed">{text}</p>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Dzīšanas laikā ir ieteicams izvairīties no cietas pārtikas, lielas fiziskās slodzes,
                 smēķēšanas un patvaļīgas zāļu lietošanas. Regulāras kontroles vizītes ļauj izvērtēt, vai
                 implanti dzīst atbilstoši plānam, vai pagaidu protēze pareizi sadala slodzi un kad var plānot
@@ -672,10 +672,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* MITAI */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Mīti par zobu atjaunošanu ar 4 implantiem
               </h2>
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu atjaunošana ar 4 implantiem joprojām ir apvīta ar dažādiem mītiem, kas pacientiem var
                 radīt šaubas vai lieku uztraukumu. Mūsdienu implantoloģija balstās uz precīzu diagnostiku,
                 individuālu plānošanu un modernām ārstniecības metodēm, tāpēc daudzi vecie priekšstati par
@@ -686,10 +686,10 @@ export default function VisiZobiUz4ImplantiemLv() {
                 {myths.map((m, i) => (
                   <div key={i} className={innerCard}>
                     <div className="flex items-baseline gap-2 mb-2">
-                      <span className="text-sm font-extrabold text-brand">#{i + 1}</span>
-                      <h3 className="font-bold text-darkblue-700 leading-snug">{m.title}</h3>
+                      <span className="text-sm font-extrabold text-tide-text">#{i + 1}</span>
+                      <h3 className="font-bold text-ink leading-snug">{m.title}</h3>
                     </div>
-                    <p className="text-sm text-slate-600 leading-relaxed">{m.text}</p>
+                    <p className="text-sm muted leading-relaxed">{m.text}</p>
                   </div>
                 ))}
               </div>
@@ -699,17 +699,17 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* DUK */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Biežāk uzdotie jautājumi
               </h2>
               <div className="space-y-3">
                 {faqs.map((f, i) => (
-                  <details key={i} className="group bg-white rounded-xl border border-slate-200 shadow-sm">
-                    <summary className="cursor-pointer list-none p-4 sm:p-5 flex items-start justify-between gap-4 font-semibold text-darkblue-700">
+                  <details key={i} className="group bg-white rounded-card border border-hairline-strong">
+                    <summary className="cursor-pointer list-none p-4 sm:p-5 flex items-start justify-between gap-4 font-semibold text-ink">
                       <span>{f.q}</span>
-                      <span className="text-brand transition-transform group-open:rotate-45 text-2xl leading-none shrink-0">+</span>
+                      <span className="text-tide-text transition-transform group-open:rotate-45 text-h3 font-bold leading-none shrink-0">+</span>
                     </summary>
-                    <div className="px-4 sm:px-5 pb-5 text-slate-700 leading-relaxed">{f.a}</div>
+                    <div className="px-4 sm:px-5 pb-5 muted leading-relaxed">{f.a}</div>
                   </details>
                 ))}
               </div>
@@ -719,10 +719,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* KODĖL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties zobu atjaunošanu ar 4 implantiem, svarīga ir ne tikai pati implantācijas
                   procedūra, bet arī viss ārstniecības process — no precīzas diagnostikas līdz pagaidu
@@ -753,10 +753,10 @@ export default function VisiZobiUz4ImplantiemLv() {
           {/* FINAL CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Pierakstieties konsultācijai Bangų klīnikā
               </h2>
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-6 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-6 space-y-4">
                 <p>
                   Vizītes laikā tiks novērtēts jūsu mutes stāvoklis, apspriestas iespējamās ārstniecības
                   alternatīvas un plānota vispiemērotākā ALL-ON-4 implantācijas gaita. Speriet pirmo soli uz
@@ -765,7 +765,7 @@ export default function VisiZobiUz4ImplantiemLv() {
               </div>
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

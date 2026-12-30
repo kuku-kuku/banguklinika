@@ -17,16 +17,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P = '#002045'
-const S = '#006b5f'
-const SL = '#ecf5fb'
+const P = 'var(--ink)'
+const S = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -237,11 +237,11 @@ export default function VisiDantysAnt4Implantu() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Visi dantys ant 4 implantų (All-on-4 implantai)
             </h1>
 
-            <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+            <div className="prose prose-slate max-w-none muted leading-relaxed space-y-4">
               <p>
                 Dantų netekimas – tai ne tik estetinė, bet ir funkcinė problema, kuri tiesiogiai veikia
                 kramtymą, kalbėjimą ir bendrą burnos sveikatą. Netekus didesnio kiekio dantų, tradiciniai
@@ -264,13 +264,13 @@ export default function VisiDantysAnt4Implantu() {
             <div className="flex flex-wrap gap-3 mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
               <a
                 href="#kainos"
-                className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-brand/20 text-darkblue-700 hover:bg-brand-50 transition"
+                className="btn-line"
               >
                 Žiūrėti kainas
               </a>
@@ -279,13 +279,13 @@ export default function VisiDantysAnt4Implantu() {
 
           {/* KAINOS */}
           <motion.section id="kainos" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
-                  <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                     Visi dantys ant 4 implantų – kainos
                   </h2>
-                  <p className="text-slate-600">
+                  <p className="muted">
                     Į kiekvieną pasiūlymą įeina 3D rentgeno nuotrauka, implantai, originalios protezavimo
                     detalės ir neišimamas laikinas protezas. Po „All-on-4“ implantacijos iš karto pritvirtinami
                     laikini protezai, kad pacientas galėtų normaliai šypsotis ir kramtyti gijimo laikotarpiu.
@@ -297,8 +297,8 @@ export default function VisiDantysAnt4Implantu() {
                 {packages.map((p, i) => (
                   <div
                     key={i}
-                    className="bg-white p-6 sm:p-7 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all flex flex-col"
-                    style={{ borderColor: S }}
+                    className="bg-white p-6 sm:p-7 rounded-image border transition-all flex flex-col"
+                    style={{ borderColor: 'var(--hairline-strong)' }}
                   >
                     <h3 className="text-base font-extrabold mb-3 leading-snug" style={{ color: P }}>
                       {p.title}
@@ -306,7 +306,7 @@ export default function VisiDantysAnt4Implantu() {
                     <div className="text-3xl font-extrabold mb-4" style={{ color: P }}>
                       {p.price}
                     </div>
-                    <ul className="space-y-2 text-sm text-slate-700 mb-4 flex-1">
+                    <ul className="space-y-2 text-sm muted mb-4 flex-1">
                       {p.bullets.map((b, j) => (
                         <li key={j} className="flex items-start gap-2">
                           <span className="mt-1"><CheckIcon /></span>
@@ -318,7 +318,7 @@ export default function VisiDantysAnt4Implantu() {
                 ))}
               </div>
 
-              <div className="text-slate-600 text-sm mt-6 space-y-3">
+              <div className="muted text-sm mt-6 space-y-3">
                 <p>
                   Laikini protezai paprastai nešiojami apie 3–6 mėnesius, kol implantai pilnai prigyja
                   kaule. Po šio laikotarpio atliekamas galutinis įvertinimas, nuimami tikslūs atspaudai,
@@ -336,24 +336,24 @@ export default function VisiDantysAnt4Implantu() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame
                     registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų
                     burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki
                     galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -369,12 +369,12 @@ export default function VisiDantysAnt4Implantu() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/donataskubilius.jpg"
                     alt="Donatas Kubilius – implantologas Bangų klinikoje"
@@ -395,10 +395,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas yra dantų atkūrimas 4 implantais?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų atkūrimas 4 implantais (ALL-ON-4 metodas) – tai šiuolaikinis implantologinis
                   sprendimas, kai visas viršutinio arba apatinio žandikaulio dantų lankas atkuriamas tvirtinant
@@ -432,10 +432,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* KADA REKOMENDUOJAMAS */}
           <motion.section id="kada-rekomenduojamas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kada rekomenduojamas dantų atkūrimas 4 implantais?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų atkūrimas 4 implantais rekomenduojamas pacientams, kurie yra netekę daugumos arba visų
                   dantų viename ar abiejuose žandikauliuose ir nori fiksuoto, patogesnio sprendimo nei
@@ -469,10 +469,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* KAIP VEIKIA */}
           <motion.section id="kaip-veikia" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip veikia ALL-ON-4 implantų metodas?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   ALL-ON-4 implantų metodas pagrįstas tiksliu implantų išdėstymu ir kramtymo apkrovos
                   paskirstymu. Vietoje daugelio implantų visam dantų lankui naudojami keturi implantai: du
@@ -508,10 +508,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* PRIVALUMAI */}
           <motion.section id="privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kokie yra pagrindiniai dantų atkūrimo 4 implantais privalumai?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų atkūrimas 4 implantais turi kelis svarbius privalumus, dėl kurių šis metodas dažnai
                   pasirenkamas atkuriant visą viršutinio arba apatinio žandikaulio dantų lanką. Pirmiausia,
@@ -546,11 +546,11 @@ export default function VisiDantysAnt4Implantu() {
           {/* NETINKAMAS */}
           <motion.section id="netinkamas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kam gali būti netinkamas ALL-ON-4 metodas?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Nors dantų atkūrimas 4 implantais yra pažangus ir dažnai taikomas metodas, jis nėra
                 universalus sprendimas visiems pacientams. Tinkamumas priklauso nuo burnos būklės, kaulo
                 kiekio, bendros sveikatos, higienos įpročių ir paciento galimybių laikytis gydytojo
@@ -558,7 +558,7 @@ export default function VisiDantysAnt4Implantu() {
                 rezultatą, bet ir realias medicinines sąlygas.
               </p>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">ALL-ON-4 gali būti nerekomenduojamas, jei:</h3>
+              <h3 className="font-semibold text-ink mb-4">ALL-ON-4 gali būti nerekomenduojamas, jei:</h3>
               <div className="grid gap-3">
                 {[
                   'burnoje yra aktyvi infekcija, negydomas uždegimas ar pažengusi periodonto liga',
@@ -567,20 +567,20 @@ export default function VisiDantysAnt4Implantu() {
                   'burnos higiena yra nepakankama ir jos nepavyksta pagerinti prieš gydymą',
                   'pacientas rūko, nekontroliuoja bruksizmo arba negali laikytis pooperacinių nurodymų',
                 ].map((t, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1"><CheckIcon /></span>
-                    <span className="text-slate-700">{t}</span>
+                    <span className="muted">{t}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Tokiais atvejais gydytojas pirmiausia gali rekomenduoti paruošiamąjį gydymą: infekcijų
                 suvaldymą, profesionalią burnos higieną, periodontologinį gydymą, kaulo priauginimą ar kitą
                 implantacijos planą. Kartais vietoje keturių implantų gali būti siūlomas didesnis implantų
                 skaičius arba etapinis dantų atkūrimas.
               </p>
-              <p className="text-slate-700 leading-relaxed mt-4">
+              <p className="muted leading-relaxed mt-4">
                 Svarbiausia tai, kad sprendimas nėra priimamas pagal vieną požymį. Galutinis tinkamumas
                 nustatomas tik po konsultacijos, 3D tyrimo ir individualios rizikų analizės. Toks atsargus
                 vertinimas padeda pasirinkti saugiausią kelią, išvengti nepagrįstų lūkesčių ir užtikrinti
@@ -593,10 +593,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* PROCEDURA */}
           <motion.section id="procedura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip atliekamas dantų atkūrimas 4 implantais?
               </h2>
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Bangų odontologijos klinikoje procedūra atliekama nuosekliai, remiantis diagnostikos duomenimis
                 ir individualia paciento situacija. Tikslus planavimas padeda parinkti implantų padėtį,
                 įvertinti protezavimo galimybes ir numatyti gijimo eigą.
@@ -605,9 +605,9 @@ export default function VisiDantysAnt4Implantu() {
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {processSteps.map((s) => (
                   <div key={s.n} className={innerCard}>
-                    <div className="text-4xl font-bold text-brand/20 mb-2">{s.n}</div>
-                    <h3 className="font-bold text-darkblue-700 mb-2">{s.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{s.text}</p>
+                    <div className="text-h2 font-black text-tide-text mb-2">{s.n}</div>
+                    <h3 className="font-bold text-ink mb-2">{s.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{s.text}</p>
                   </div>
                 ))}
               </div>
@@ -617,11 +617,11 @@ export default function VisiDantysAnt4Implantu() {
           {/* GIJIMAS */}
           <motion.section id="gijimas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip vyksta gijimas po dantų atkūrimo 4 implantais?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Gijimas po dantų atkūrimo 4 implantais yra svarbus gydymo etapas, nuo kurio priklauso
                   implantų prigijimas, protezo stabilumas ir ilgalaikis rezultatas. Nors laikinas fiksuotas
@@ -637,7 +637,7 @@ export default function VisiDantysAnt4Implantu() {
                 </p>
               </div>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">Gijimo etapai:</h3>
+              <h3 className="font-semibold text-ink mb-4">Gijimo etapai:</h3>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   ['Pirmos 24–72 val.', 'Galimas patinimas, jautrumas ir poreikis laikytis švelnesnio režimo.'],
@@ -646,13 +646,13 @@ export default function VisiDantysAnt4Implantu() {
                   ['3–6 mėn.', 'Vyksta osteointegracija – implantų suaugimas su žandikaulio kaulu.'],
                 ].map(([title, text], i) => (
                   <div key={i} className={innerCard}>
-                    <div className="font-bold text-darkblue-700 mb-1">{title}</div>
-                    <p className="text-sm text-slate-600 leading-relaxed">{text}</p>
+                    <div className="font-bold text-ink mb-1">{title}</div>
+                    <p className="text-sm muted leading-relaxed">{text}</p>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Gijimo laikotarpiu rekomenduojama vengti kieto maisto, didelio fizinio krūvio, rūkymo ir
                 savavališko vaistų vartojimo. Reguliarūs kontroliniai vizitai leidžia įvertinti, ar implantai
                 gyja pagal planą, ar laikinas protezas tinkamai paskirsto apkrovą ir kada galima planuoti
@@ -665,10 +665,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* MITAI */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Mitai apie dantų atkūrimą 4 implantais
               </h2>
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų atkūrimas 4 implantais vis dar apipintas įvairiais mitais, kurie pacientams gali kelti
                 abejonių ar nereikalingą nerimą. Šiuolaikinė implantologija remiasi tikslia diagnostika,
                 individualiu planavimu ir pažangiais gydymo metodais, todėl daugelis senų įsitikinimų apie
@@ -679,10 +679,10 @@ export default function VisiDantysAnt4Implantu() {
                 {myths.map((m, i) => (
                   <div key={i} className={innerCard}>
                     <div className="flex items-baseline gap-2 mb-2">
-                      <span className="text-sm font-extrabold text-brand">#{i + 1}</span>
-                      <h3 className="font-bold text-darkblue-700 leading-snug">{m.title}</h3>
+                      <span className="text-sm font-extrabold text-tide-text">#{i + 1}</span>
+                      <h3 className="font-bold text-ink leading-snug">{m.title}</h3>
                     </div>
-                    <p className="text-sm text-slate-600 leading-relaxed">{m.text}</p>
+                    <p className="text-sm muted leading-relaxed">{m.text}</p>
                   </div>
                 ))}
               </div>
@@ -692,17 +692,17 @@ export default function VisiDantysAnt4Implantu() {
           {/* DUK */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Dažniausiai užduodami klausimai
               </h2>
               <div className="space-y-3">
                 {faqs.map((f, i) => (
-                  <details key={i} className="group bg-white rounded-xl border border-slate-200 shadow-sm">
-                    <summary className="cursor-pointer list-none p-4 sm:p-5 flex items-start justify-between gap-4 font-semibold text-darkblue-700">
+                  <details key={i} className="group bg-white rounded-card border border-hairline-strong">
+                    <summary className="cursor-pointer list-none p-4 sm:p-5 flex items-start justify-between gap-4 font-semibold text-ink">
                       <span>{f.q}</span>
-                      <span className="text-brand transition-transform group-open:rotate-45 text-2xl leading-none shrink-0">+</span>
+                      <span className="text-tide-text transition-transform group-open:rotate-45 text-h3 font-bold leading-none shrink-0">+</span>
                     </summary>
-                    <div className="px-4 sm:px-5 pb-5 text-slate-700 leading-relaxed">{f.a}</div>
+                    <div className="px-4 sm:px-5 pb-5 muted leading-relaxed">{f.a}</div>
                   </details>
                 ))}
               </div>
@@ -712,10 +712,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* KODĖL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis dantų atkūrimą 4 implantais svarbu ne tik pati implantacijos procedūra, bet ir
                   visas gydymo procesas – nuo tikslios diagnostikos iki laikino protezo pritaikymo, gijimo
@@ -745,10 +745,10 @@ export default function VisiDantysAnt4Implantu() {
           {/* FINAL CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Registruokitės konsultacijai Bangų klinikoje
               </h2>
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-6 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-6 space-y-4">
                 <p>
                   Vizito metu bus įvertinta Jūsų burnos būklė, aptartos galimos gydymo alternatyvos ir
                   suplanuota tinkamiausia ALL-ON-4 implantacijos eiga. Ženkite pirmą žingsnį link atkurtos
@@ -757,7 +757,7 @@ export default function VisiDantysAnt4Implantu() {
               </div>
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -86,12 +86,12 @@ export default function DantuTraukimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų traukimas Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų traukimas yra odontologinė procedūra, atliekama tuomet, kai danties išsaugoti nebeįmanoma arba kai jis
                   kelia grėsmę bendrai burnos sveikatai. Nors šiuolaikinė odontologija visada siekia išsaugoti natūralius dantis,
@@ -109,7 +109,7 @@ export default function DantuTraukimas() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -117,29 +117,29 @@ export default function DantuTraukimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantų traukimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Dantų traukimo kaina priklauso nuo procedūros sudėtingumo, danties padėties, šaknų struktūros ir aplinkinių audinių būklės. Prieš atliekant procedūrą visuomet atliekama apžiūra, kurios metu įvertinama situacija ir parenkamas saugiausias bei tinkamiausias danties šalinimo metodas.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Dantų šalinimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Šaknies šalinimas', '60 – 80 €'],
                         ['Paprastas danties šalinimas', '80 – 100 €'],
                         ['Komplikuotas protinių dantų šalinimas', '120 – 150 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -147,7 +147,7 @@ export default function DantuTraukimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli dantų traukimo Klaipėdoje kaina aptariama individualios konsultacijos metu, atsižvelgiant į konkrečią klinikinę situaciją. Skaidri kainodara ir profesionalus požiūris leidžia pacientams jaustis užtikrintai ir priimti informuotą sprendimą.
                 </p>
               </div>
@@ -158,22 +158,22 @@ export default function DantuTraukimas() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -189,13 +189,13 @@ export default function DantuTraukimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -218,9 +218,9 @@ export default function DantuTraukimas() {
           {/* KAS YRA TRAUKIMAS */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra dantų traukimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra dantų traukimas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų traukimas – tai odontologinė procedūra, kurios metu dantis pašalinamas iš žandikaulio kaulo alveolės. Ši
                   procedūra taikoma tais atvejais, kai dantis yra stipriai pažeistas ėduonies, traumos ar infekcijos,
@@ -239,16 +239,16 @@ export default function DantuTraukimas() {
           {/* KADA REIKALINGA */}
           <motion.section id="kada-reikalingas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada reikalingas dantų traukimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada reikalingas dantų traukimas?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų traukimas atliekamas tik tuomet, kai nėra galimybės danties išsaugoti arba kai jo palikimas burnoje gali
                 sukelti rimtesnių sveikatos problemų. Prieš priimant sprendimą, visuomet įvertinamos galimos alternatyvos, tačiau
                 tam tikrais atvejais danties pašalinimas yra saugiausias ir efektyviausias sprendimas.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dantų traukimas gali būti reikalingas, kai:</h3>
+                <h3 className="font-semibold text-ink">Dantų traukimas gali būti reikalingas, kai:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -258,19 +258,19 @@ export default function DantuTraukimas() {
                     'reikia sudaryti vietos ortodontiniam gydymui',
                     'dantis kelia grėsmę bendrai burnos ir žandikaulio sveikatai'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  <span className="font-semibold text-darkblue-700">Pastaba:</span>{' '}
+              <div className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                <p className="text-sm muted leading-relaxed">
+                  <span className="font-semibold text-ink">Pastaba:</span>{' '}
                   Laiku atliktas dantų traukimas padeda išvengti sudėtingesnių komplikacijų ir sudaro sąlygas tolimesniam gydymui, pavyzdžiui,
                   protezavimui ar implantacijai.
                 </p>
@@ -281,24 +281,24 @@ export default function DantuTraukimas() {
           {/* TRAUKIMO RŪŠYS */}
           <motion.section id="rusys" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokios yra dantų traukimo rūšys?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokios yra dantų traukimo rūšys?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų traukimo būdas parenkamas individualiai, atsižvelgiant į danties padėtį, šaknų struktūrą ir aplinkinių audinių
                 būklę. Dažniausiai skiriami du pagrindiniai dantų traukimo tipai.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Paprastas dantų traukimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Paprastas dantų traukimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Paprastas dantų traukimas atliekamas tuomet, kai dantis yra visiškai išdygęs ir lengvai pasiekiamas. Procedūros metu odontologas, naudodamas specialius instrumentus, švelniai atlaisvina dantį ir jį pašalina. Šis metodas paprastai atliekamas greitai, o gijimas – sklandus.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Chirurginis dantų traukimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Chirurginis dantų traukimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Chirurginis dantų traukimas taikomas sudėtingesniais atvejais – kai dantis yra dalinai ar visiškai neišdygęs, įstrigęs, nulūžęs arba kai šaknys yra sudėtingos formos. Procedūros metu gali būti atliekamas nedidelis pjūvis dantenose ar dantis pašalinamas dalimis. Nepaisant sudėtingumo, naudojant šiuolaikinius metodus ir tinkamą nuskausminimą, procedūra atliekama saugiai ir kontroliuojamai.
                   </p>
                 </div>
@@ -309,9 +309,9 @@ export default function DantuTraukimas() {
           {/* VAIKAMS IR PAAUGLIAMS */}
           <motion.section id="vaikams" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Dantų traukimas vaikams ir paaugliams</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Dantų traukimas vaikams ir paaugliams</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų traukimas vaikams ar paaugliams dažniausiai atliekamas tik tuomet, kai tai yra būtina ir kai nėra galimybės išsaugoti danties. Tai gali būti pieninių dantų šalinimas, kai jie trukdo nuolatinių dantų dygimui, arba nuolatinių dantų traukimas esant dideliems pažeidimams ar ortodontinio gydymo poreikiui.
                 </p>
@@ -328,11 +328,11 @@ export default function DantuTraukimas() {
           {/* DELSIMAS */}
           <motion.section id="kodel-laiku" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas vyksta, jei dantis nepašalinamas laiku?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Atidėliojamas dantų traukimas gali lemti ne tik užsitęsusį skausmą, bet ir rimtesnes burnos sveikatos problemas. Pažeistas ar infekuotas dantis dažnai tampa nuolatiniu bakterijų židiniu, kuris ilgainiui gali paveikti aplinkinius audinius, dantenas ir žandikaulio kaulą.
                 </p>
@@ -352,42 +352,42 @@ export default function DantuTraukimas() {
           {/* KAIP ATLIEKAMA */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekamas dantų traukimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekamas dantų traukimas?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų traukimas Bangų odontologijos klinikoje atliekamas pagal aiškią ir saugią eigą, kad procedūra būtų kuo
                 komfortiškesnė pacientui ir nekeltų papildomo streso. Kiekvienas atvejis vertinamas individualiai, todėl procedūros eiga gali nežymiai skirtis priklausomai nuo danties padėties ir sudėtingumo.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Apžiūra ir pasiruošimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Apžiūra ir pasiruošimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Prieš atliekant dantų traukimą, odontologas kruopščiai įvertina danties ir visos burnos ertmės būklę. Atliekama klinikinė apžiūra, įvertinama danties padėtis, aplinkinių audinių būklė ir galimi rizikos veiksniai. Jei situacija reikalauja detalesnio įvertinimo, paskiriamas rentgeno tyrimas, kuris leidžia tiksliai nustatyti danties šaknų formą, jų padėtį žandikaulio kaulo atžvilgiu bei artumą gretimiems dantims ar nervams. Ši informacija yra būtina, norint parinkti saugiausią ir efektyviausią dantų traukimo metodą bei išvengti galimų komplikacijų.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Nuskausminimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Nuskausminimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Prieš pradedant procedūrą taikoma vietinė nejautra, kuri patikimai nuskausmina gydomą sritį. Tai užtikrina, kad dantų traukimo metu pacientas nejaus skausmo, o tik lengvą spaudimą ar judesį. Nuskausminimo metodas parenkamas individualiai, atsižvelgiant į paciento jautrumą, procedūros sudėtingumą ir bendrą savijautą. Esant poreikiui, gali būti taikomi papildomi nuskausminimo sprendimai, kad procedūra būtų kuo komfortiškesnė.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Danties pašalinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Danties pašalinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kai nuskausminimas pradeda veikti, odontologas atsargiai atlaisvina dantį iš alveolės ir jį pašalina. Procedūra atliekama švelniai, stengiantis kuo mažiau traumuoti aplinkinius audinius. Sudėtingesniais atvejais, pavyzdžiui, kai dantis yra tvirtai įsitvirtinęs ar dalinai neišdygęs, jis gali būti šalinamas dalimis. Toks metodas leidžia išlaikyti maksimalų saugumą ir užtikrinti kontroliuojamą procedūros eigą.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Žaizdos sutvarkymas ir rekomendacijos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Žaizdos sutvarkymas ir rekomendacijos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pašalinus dantį, žaizda kruopščiai išvaloma, siekiant sumažinti infekcijos riziką ir sudaryti sąlygas natūraliam gijimui. Prireikus uždedami siūlai ar specialios hemostatinės priemonės, kurios padeda sustabdyti kraujavimą ir pagreitina gijimo procesą. Procedūros pabaigoje pacientui pateikiamos aiškios ir suprantamos rekomendacijos, kaip elgtis po dantų traukimo, ko vengti pirmosiomis dienomis ir kada kreiptis pakartotinei apžiūrai.
                   </p>
                 </div>
@@ -398,11 +398,11 @@ export default function DantuTraukimas() {
           {/* SKAUSMAS */}
           <motion.section id="ar-skausminga" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ar dantų traukimas yra skausmingas?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Šiuolaikinėje odontologijoje dantų traukimas atliekamas taip, kad pacientas nepatirtų skausmo. Taikant veiksmingą vietinę nejautrą, procedūros metu skausmas nejaučiamas, o dauguma pacientų procedūrą apibūdina kaip trumpą ir lengviau pakeliamą, nei tikėjosi.
                 </p>
@@ -416,11 +416,11 @@ export default function DantuTraukimas() {
           {/* PRIEŠ TRAUKIMĄ */}
           <motion.section id="pries-traukima" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ką daryti, jei dantį skauda dar prieš traukimą?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Danties skausmas dažnai yra signalas, kad burnos ertmėje vyksta uždegiminiai procesai ar pažeidimai, kurių ignoruoti nereikėtų. Jeigu dantį skauda stipriai, nuolat ar skausmas stiprėja, svarbu nedelsti ir kreiptis į odontologą. Laiku atlikta apžiūra leidžia įvertinti situaciją ir nuspręsti, ar dantį galima gydyti, ar reikalingas dantų traukimas.
                 </p>
@@ -440,9 +440,9 @@ export default function DantuTraukimas() {
           {/* PO TRAUKIMO */}
           <motion.section id="po-traukimo" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ką svarbu žinoti po dantų traukimo?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ką svarbu žinoti po dantų traukimo?</h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4 mb-6">
+              <div className="muted leading-relaxed space-y-4 mb-6">
                 <p>
                   Po dantų traukimo organizmui reikalingas laikas gijimui, todėl pirmosios dienos po procedūros yra ypač svarbios. Tinkama priežiūra padeda sumažinti diskomfortą, užtikrina sklandų gijimą ir padeda išvengti galimų komplikacijų.
                 </p>
@@ -452,7 +452,7 @@ export default function DantuTraukimas() {
               </div>
 
               <div className={innerCard + ' mb-6'}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">Taip pat rekomenduojama:</h3>
+                <h3 className="font-semibold text-ink mb-4">Taip pat rekomenduojama:</h3>
                 <ul className="space-y-3">
                   {[
                     'pirmąją parą vengti karšto maisto ir gėrimų, rinktis minkštą, drungną maistą',
@@ -464,13 +464,13 @@ export default function DantuTraukimas() {
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Lengvas patinimas, jautrumas ar maudimas pirmosiomis dienomis yra normali organizmo reakcija. Šie pojūčiai paprastai palaipsniui silpnėja. Jeigu skausmas stiprėja, atsiranda intensyvus patinimas ar kiti neįprasti simptomai, svarbu nedelsti ir kreiptis į odontologą.
                 </p>
@@ -484,11 +484,11 @@ export default function DantuTraukimas() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis dantų traukimo paslaugas svarbu ne tik pati procedūra, bet ir tai, kaip ji atliekama – nuo sprendimo priėmimo iki priežiūros po procedūros. Bangų odontologijos klinikoje dantų traukimas atliekamas atsakingai, siekiant maksimaliai apsaugoti paciento komfortą ir burnos sveikatą.
                 </p>
@@ -505,11 +505,11 @@ export default function DantuTraukimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis dantų traukimui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu jaučiate danties skausmą, diskomfortą ar gavote rekomendaciją šalinti dantį, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta Jūsų burnos būklė, aptartos galimos gydymo alternatyvos ir, esant poreikiui, suplanuotas saugus dantų traukimas.
                 </p>
@@ -523,7 +523,7 @@ export default function DantuTraukimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

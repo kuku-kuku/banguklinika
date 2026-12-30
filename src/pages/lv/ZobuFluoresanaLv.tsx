@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -85,12 +85,12 @@ export default function ZobuFluoresanaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Zobu fluorēšana Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Zobu emalju katru dienu ietekmē mutes baktēriju radītās skābes, ēdiens, dzērieni un individuālie
                   mutes kopšanas paradumi. Skābju iedarbības laikā no emaljas var izdalīties daļa minerālvielu – šo
@@ -114,7 +114,7 @@ export default function ZobuFluoresanaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -122,13 +122,13 @@ export default function ZobuFluoresanaLv() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Zobu fluorēšanas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Zobu fluorēšanas cena ir atkarīga no apstrādājamo zobu skaita un izmantotā līdzekļa. Precīza
                       cena tiek noteikta pēc klīniskās situācijas izvērtēšanas.
                     </p>
@@ -136,14 +136,14 @@ export default function ZobuFluoresanaLv() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Zobu fluorēšana</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['1 zobs', '10 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -151,7 +151,7 @@ export default function ZobuFluoresanaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza zobu fluorēšanas cena Klaipēdā tiek apspriesta individuālas konsultācijas laikā, ņemot vērā
                   konkrēto klīnisko situāciju.
                 </p>
@@ -161,24 +161,24 @@ export default function ZobuFluoresanaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties
                     konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim Jūsu mutes stāvokli, atbildēsim
                     uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs tiecamies, lai katrs pacients justos droši – no pirmās
                     konsultācijas līdz gala rezultātam. Pierakstieties un speriet pirmo soli uz veselu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts izsmeļošs klīniskais izvērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -194,12 +194,12 @@ export default function ZobuFluoresanaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -219,9 +219,9 @@ export default function ZobuFluoresanaLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir zobu fluorēšana?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir zobu fluorēšana?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu fluorēšana ir procedūra, kuras laikā zobu virsmas tiek pārklātas ar fluoru saturošu līdzekli.
                   Klīnikā var tikt lietota fluora laka, gēls vai cits profesionālai lietošanai paredzēts materiāls.
@@ -250,15 +250,15 @@ export default function ZobuFluoresanaLv() {
           {/* KADA VERTA */}
           <motion.section id="kada-verta" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kad ir vērts izvēlēties zobu fluorēšanu?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kad ir vērts izvēlēties zobu fluorēšanu?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu fluorēšana var tikt rekomendēta pacientiem, kuriem konstatēts paaugstināts kariesa risks.
                 Lēmums tiek pieņemts ne tikai pēc vecuma, bet arī pēc individuālajiem mutes veselības faktoriem.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Zobu pārklāšanu ar fluora laku var apsvērt, kad:</h3>
+                <h3 className="font-semibold text-ink">Zobu pārklāšanu ar fluora laku var apsvērt, kad:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -271,15 +271,15 @@ export default function ZobuFluoresanaLv() {
                     'ir konstatēts paaugstināts zobu jutīgums',
                     'bērnam vai pieaugušajam ir konstatēts paaugstināts kariesa risks'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bērniem fluora laku var lietot gan piena, gan pastāvīgajiem zobiem. Procedūra ir īpaši aktuāla,
                   kad mutes higiēna ir nepietiekama, jau ir bijuši kariesa bojājumi vai ir grūti iztīrīt
@@ -301,18 +301,18 @@ export default function ZobuFluoresanaLv() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā notiek fluorēšanas procedūra klīnikā?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā notiek fluorēšanas procedūra klīnikā?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu fluorēšana ir īsa procedūra, taču pirms tās ir svarīgi izvērtēt mutes stāvokli un izvēlēties
                 piemērotu līdzekli.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu un emaljas stāvokļa izvērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Zobu un emaljas stāvokļa izvērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobārsts vai mutes higiēnists apskata zobus, smaganas, esošās restaurācijas un iespējamās
                     emaljas demineralizācijas vietas. Tiek izvērtēta mutes higiēna, iepriekšējie kariesa bojājumi,
                     jutīgums, siekalošanās un citi riska faktori.
@@ -320,9 +320,9 @@ export default function ZobuFluoresanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu virsmu sagatavošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Zobu virsmu sagatavošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobu virsmas tiek apskatītas un nepieciešamības gadījumā notīrītas un nosusinātas. Ja mutē
                     ir daudz aplikuma vai zobakmens, var tikt ieteikta profesionāla mutes higiēna. Atsevišķi
                     pulēt zobus pirms katras fluora aplikācijas nav obligāti.
@@ -330,27 +330,27 @@ export default function ZobuFluoresanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Fluora līdzekļa izvēle</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Fluora līdzekļa izvēle</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Fluora laka, gēls vai cits līdzeklis tiek izvēlēts atbilstoši pacienta vecumam, kariesa riskam,
                     zobu stāvoklim un procedūras mērķim. Tāpat tiek ņemts vērā konkrētā produkta sastāvs un iespējamās alerģijas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Fluora lakas uzklāšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Fluora lakas uzklāšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ar nelielu suku fluora laka plānā slānī tiek uzklāta uz izvēlētajām vai visām zobu virsmām.
                     Līdzeklis ātri pielīp pie emaljas un sāk pakāpeniski izdalīt fluorīdus.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Individuālas kopšanas rekomendācijas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Individuālas kopšanas rekomendācijas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pēc procedūras pacientam tiek izskaidrots, kad drīkst ēst, dzert un tīrīt zobus. Rekomendācijas
                     var atšķirties atkarībā no lietotā līdzekļa, tāpēc ir svarīgi vadīties pēc klīnikā sniegtajām
                     norādēm.
@@ -363,9 +363,9 @@ export default function ZobuFluoresanaLv() {
           {/* REZULTATAI */}
           <motion.section id="rezultatai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādus rezultātus var sagaidīt pēc fluorēšanas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādus rezultātus var sagaidīt pēc fluorēšanas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu fluorēšanas mērķis ir palīdzēt emaljai kļūt izturīgākai pret skābju iedarbību un mazināt
                   kariesa risku. Procedūra var veicināt agri, vēl dobumu neizveidojošo emaljas bojājumu kontroli,
@@ -394,11 +394,11 @@ export default function ZobuFluoresanaLv() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc ir vērts izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu fluorēšana būtu jāveic tikai pēc individuālā pacienta kariesa riska un mutes stāvokļa
                   izvērtēšanas. Bangų zobārstniecības klīnikā vispirms tiek noteikts, vai zobu pārklāšana ar fluora laku
@@ -425,11 +425,11 @@ export default function ZobuFluoresanaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties zobu fluorēšanai Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja vēlaties parūpēties par zobu emaljas izturību vai mazināt kariesa risku, aicinām pierakstīties
                   konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā tiks izvērtēts mutes stāvoklis un izvēlēts
@@ -442,7 +442,7 @@ export default function ZobuFluoresanaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

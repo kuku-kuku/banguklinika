@@ -26,9 +26,9 @@ const tocSections = [
 ]
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 const container = {
   hidden: { opacity: 0, y: 10 },
@@ -46,7 +46,7 @@ const item = {
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -140,21 +140,21 @@ export default function DantuImplantacija() {
 
           {/* HERO */}
           <motion.header
-            className="mb-12 rounded-[28px] border border-brand/10 bg-white overflow-hidden shadow-soft"
+            className="mb-12 rounded-image border border-hairline-strong bg-white overflow-hidden"
             variants={item}
           >
             <div className="grid lg:grid-cols-[5fr_7fr] gap-0 items-stretch">
               <div className="p-6 sm:p-8 lg:p-10">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-darkblue-700 mb-4">
+                <h1 className="text-h1 font-black text-ink mb-4">
                   Dantų implantacija
                 </h1>
-                <h2 className="text-base sm:text-lg font-semibold text-darkblue-600 mb-5 leading-snug">
+                <h2 className="text-base sm:text-lg font-semibold text-ink mb-5 leading-snug">
                   Dantų implantacija Klaipėdoje – pažangiausias prarastų dantų atkūrimo sprendimas
                 </h2>
-                <p className="text-base text-slate-600 leading-relaxed mb-6">
+                <p className="text-base muted leading-relaxed mb-6">
                   Pažangus ir ilgalaikis sprendimas prarastų dantų atkūrimui – nuo vieno danties iki viso žandikaulio atstatymo.
                 </p>
-                <div className="space-y-3 text-slate-700 mb-8">
+                <div className="space-y-3 muted mb-8">
                   {[
                     "Individualus gydymo planas pagal jūsų situaciją",
                     "Ilgaamžiai ir estetiški implantų sprendimai",
@@ -169,20 +169,20 @@ export default function DantuImplantacija() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                   <a
                     href="#implantai-kainos"
-                    className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-brand/20 text-darkblue-700 hover:bg-brand-50 transition"
+                    className="btn-line"
                   >
                     Žiūrėti kainas
                   </a>
                 </div>
               </div>
 
-              <div className="relative min-h-[320px] lg:min-h-full bg-brand-50/40">
+              <div className="relative min-h-[320px] lg:min-h-full bg-shell">
                 <img
                   src="/implantacija.webp"
                   alt="Dantų implantacija Klaipėdoje"
@@ -194,7 +194,7 @@ export default function DantuImplantacija() {
           </motion.header>
 
           {/* INTRO */}
-          <motion.section className="mb-12 space-y-4 text-slate-700 leading-relaxed" variants={item}>
+          <motion.section className="mb-12 space-y-4 muted leading-relaxed" variants={item}>
             <p>
               Prarasti dantys – tai ne tik estetinė problema. Jie daro tiesioginę įtaką kramtymo funkcijai, kalbai,
               sąkandžiui, veido proporcijoms ir bendrai gyvenimo kokybei. Ilgainiui netekus vieno ar kelių dantų, keičiasi
@@ -224,22 +224,22 @@ export default function DantuImplantacija() {
             className="mb-12 scroll-mt-36 2xl:scroll-mt-24"
             variants={item}
           >
-            <div className="rounded-3xl border border-sky-200/40 p-6 sm:p-8 lg:p-10" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-6 sm:p-8 lg:p-10" style={{ backgroundColor: SL }}>
               <div className="mb-8">
-                <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                   Dantų implantacijos kainos
                 </h2>
-                <p className="text-slate-600">
+                <p className="muted">
                   Galutinė dantų implantacijos kaina priklauso nuo reikalingų implantų skaičiaus, pasirinkto implanto tipo, žandikaulio kaulo būklės ir papildomų procedūrų poreikio. Prieš pradedant gydymą visuomet atliekama išsami konsultacija ir diagnostika.
                 </p>
               </div>
 
               {/* Vieno danties atkūrimo kaina — chirurginė dalis */}
               <div className="mb-10">
-                <h3 className="text-xl sm:text-2xl font-bold mb-1" style={{ color: P }}>
+                <h3 className="text-h3 font-bold mb-1" style={{ color: P }}>
                   Vieno danties atkūrimo kaina
                 </h3>
-                <p className="text-slate-600 text-sm mb-5">
+                <p className="muted text-sm mb-5">
                   {wrapName('Implanto įsukimas ir priedai (1 vnt., chirurginė dalis)')}
                 </p>
                 <div className="grid md:grid-cols-3 gap-5">
@@ -250,8 +250,8 @@ export default function DantuImplantacija() {
                   ].map((it, i) => (
                     <div
                       key={i}
-                      className="bg-white p-6 rounded-2xl border-2 shadow-sm hover:shadow-xl transition-all flex flex-col"
-                      style={{ borderColor: S }}
+                      className="bg-white p-6 rounded-card border transition-all flex flex-col"
+                      style={{ borderColor: 'var(--hairline-strong)' }}
                     >
                       <h4 className="text-base font-extrabold mb-3 leading-snug" style={{ color: P }}>
                         {it.name}
@@ -262,14 +262,14 @@ export default function DantuImplantacija() {
                     </div>
                   ))}
                 </div>
-                <p className="text-slate-500 text-xs mt-4 leading-relaxed">
+                <p className="muted text-xs mt-4 leading-relaxed">
                   * Chirurginių operacijų ir implantacijos metu gali prireikti dirbtinio kaulo ir/ar membranos (kaulo priauginimas), kaina priklauso nuo sunaudotų medžiagų kiekio. Chirurginių procedūrų kainos nurodytos su nuskausminimu, vienkartinėmis medžiagomis.
                 </p>
               </div>
 
               {/* Implanto vainikėlio protezavimas */}
               <div className="mb-10">
-                <h3 className="text-xl sm:text-2xl font-bold mb-5" style={{ color: P }}>
+                <h3 className="text-h3 font-bold mb-5" style={{ color: P }}>
                   Implanto vainikėlio protezavimas
                 </h3>
                 <div className="grid md:grid-cols-2 gap-5">
@@ -295,16 +295,16 @@ export default function DantuImplantacija() {
                   ].map((group, i) => (
                     <div
                       key={i}
-                      className="bg-white p-6 sm:p-7 rounded-2xl border-2 shadow-sm hover:shadow-xl transition-all"
-                      style={{ borderColor: S }}
+                      className="bg-white p-6 sm:p-7 rounded-card border transition-all"
+                      style={{ borderColor: 'var(--hairline-strong)' }}
                     >
                       <h4 className="text-lg font-extrabold mb-4" style={{ color: P }}>
                         {group.brand} implanto vainikėlio protezavimas
                       </h4>
-                      <div className="divide-y divide-slate-100">
+                      <div className="divide-y divide-hairline">
                         {group.items.map(([name, price], j) => (
                           <div key={j} className="flex justify-between items-center py-2.5 gap-3">
-                            <span className="text-slate-700 text-sm">{name}</span>
+                            <span className="muted text-sm">{name}</span>
                             <span className="font-bold text-sm shrink-0" style={{ color: P }}>{price}</span>
                           </div>
                         ))}
@@ -316,10 +316,10 @@ export default function DantuImplantacija() {
 
               {/* Kompleksiniai sprendimai */}
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold mb-1" style={{ color: P }}>
+                <h3 className="text-h3 font-bold mb-1" style={{ color: P }}>
                   Kompleksiniai implantacijos sprendimai
                 </h3>
-                <p className="text-slate-600 text-sm mb-5">
+                <p className="muted text-sm mb-5">
                   Į kiekvieną pasiūlymą įeina viskas, kas reikalinga rezultatui — nuo diagnostikos iki laikino protezo.
                 </p>
                 <div className="grid md:grid-cols-2 gap-5">
@@ -374,8 +374,8 @@ export default function DantuImplantacija() {
                   ].map((pkg, i) => (
                     <div
                       key={i}
-                      className="bg-white p-6 sm:p-7 rounded-2xl border-2 shadow-sm hover:shadow-xl transition-all flex flex-col"
-                      style={{ borderColor: S }}
+                      className="bg-white p-6 sm:p-7 rounded-card border transition-all flex flex-col"
+                      style={{ borderColor: 'var(--hairline-strong)' }}
                     >
                       <h4 className="text-base sm:text-lg font-extrabold mb-2 leading-snug" style={{ color: P }}>
                         {pkg.title}
@@ -383,9 +383,9 @@ export default function DantuImplantacija() {
                       <div className="text-3xl font-extrabold mb-3" style={{ color: P }}>
                         {pkg.price}
                       </div>
-                      <p className="text-sm text-slate-600 mb-4 leading-relaxed">{pkg.note}</p>
-                      <p className="text-sm font-semibold text-darkblue-700 mb-2">Į pasiūlymą įeina:</p>
-                      <ul className="space-y-2 text-sm text-slate-700 flex-1">
+                      <p className="text-sm muted mb-4 leading-relaxed">{pkg.note}</p>
+                      <p className="text-sm font-semibold text-ink mb-2">Į pasiūlymą įeina:</p>
+                      <ul className="space-y-2 text-sm muted flex-1">
                         {pkg.bullets.map((b, j) => (
                           <li key={j} className="flex items-start gap-2">
                             <span className="mt-1"><CheckIcon /></span>
@@ -396,20 +396,20 @@ export default function DantuImplantacija() {
                     </div>
                   ))}
                 </div>
-                <p className="text-slate-500 text-xs mt-4 leading-relaxed">
+                <p className="muted text-xs mt-4 leading-relaxed">
                   Po „All-on-4“ / „All-on-6“ implantacijos iš karto pritvirtinami laikini protezai, kad pacientas galėtų normaliai šypsotis ir kramtyti gijimo laikotarpiu. Laikini protezai paprastai nešiojami apie 3–6 mėnesius, kol implantai pilnai prigyja kaule. Nuolatiniai protezai dažniausiai dedami praėjus maždaug 4 mėnesiams po implantacijos (priklausomai nuo individualaus gijimo).
                 </p>
               </div>
 
-              <p className="text-slate-500 text-sm mt-8">
+              <p className="muted text-sm mt-8">
                 Tiksli implantacijos kaina aptariama individualios konsultacijos metu, įvertinus paciento burnos būklę, diagnostinius duomenis ir planuojamą gydymo eigą.
               </p>
             </div>
           </motion.section>
 
           <div className="space-y-4 mb-12">
-            <div className="bg-brand-50 rounded-2xl p-6 border border-brand border-slate-100 shadow-sm space-y-4 text-slate-700 leading-relaxed">
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700">Nuo ko priklauso galutinė implantacijos kaina?</h2>
+            <div className="bg-shell rounded-card p-6 border border-hairline-strong space-y-4 muted leading-relaxed">
+              <h2 className="text-h2 font-extrabold text-ink">Nuo ko priklauso galutinė implantacijos kaina?</h2>
               <p>
                 Galutinė dantų implantacijos kaina nėra vienoda visiems pacientams, nes ji priklauso nuo kelių individualių
                 veiksnių. Kainai įtakos turi reikalingų implantų skaičius, pasirinktas implanto tipas bei žandikaulio kaulo
@@ -423,8 +423,8 @@ export default function DantuImplantacija() {
                 implantacijos bei galutinės kainos planą.
               </p>
             </div>
-            <div className="bg-brand-50 rounded-2xl p-6 border border-brand shadow-sm space-y-4 text-slate-700 leading-relaxed">
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700">Investicija į ilgalaikį sprendimą</h2>
+            <div className="bg-shell rounded-card p-6 border border-hairline-strong space-y-4 muted leading-relaxed">
+              <h2 className="text-h2 font-extrabold text-ink">Investicija į ilgalaikį sprendimą</h2>
               <p>
                 Nors dantų implantacija yra didesnė investicija nei laikini sprendimai, ilgalaikėje perspektyvoje ji dažnai
                 tampa ekonomiškai naudingesnė. Implantai padeda išsaugoti žandikaulio kaulą, užtikrina stabilų kramtymą ir
@@ -436,27 +436,27 @@ export default function DantuImplantacija() {
 
           {/* CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-brand shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis dantų implantacijos konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu svarstote apie dantų atkūrimą implantais ir norite sužinoti, koks sprendimas būtų tinkamiausias Jūsų
                     situacijoje, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu patyrę implantologai
                     įvertins burnos būklę, atsakys į rūpimus klausimus ir padės suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad implantacija būtų aiškus, saugus ir pacientui suprantamas procesas,
                     vedantis prie ilgalaikio ir stabilaus rezultato. Registruokitės konsultacijai ir ženkite tvirtą žingsnį link
                     pilnavertės šypsenos.
                   </p>
 
-                  <div className="bg-brand-50/40 rounded-xl p-5 border border-brand/10 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         "atliekamas išsamus klinikinis įvertinimas",
                         "aptariami galimi gydymo metodai",
@@ -473,14 +473,14 @@ export default function DantuImplantacija() {
 
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
 
                 {/* Right: Donatas photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/donataskubilius.jpg"
                     alt="Donatas Kubilius – implantologas Bangų klinikoje"
@@ -501,13 +501,13 @@ export default function DantuImplantacija() {
           {/* KAS YRA */}
           <motion.section
             id="kas-yra-implantacija"
-            className="mb-12 bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand scroll-mt-36 2xl:scroll-mt-24"
+            className="mb-12 bg-shell p-6 sm:p-8 rounded-card border border-hairline-strong scroll-mt-36 2xl:scroll-mt-24"
             variants={item}
           >
-            <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+            <h2 className="text-h2 font-extrabold text-ink mb-4">
               Kas yra dantų implantacija?
             </h2>
-            <div className="space-y-4 text-slate-700 leading-relaxed">
+            <div className="space-y-4 muted leading-relaxed">
               <p>
                 Dantų implantacija – tai modernus odontologinis gydymo metodas, kurio metu atkuriamas prarastas dantis ar
                 dantys, imituojant natūralią danties struktūrą nuo pat šaknies. Skirtingai nei tradiciniai sprendimai, kurie
@@ -534,24 +534,24 @@ export default function DantuImplantacija() {
             className="mb-12 scroll-mt-36 2xl:scroll-mt-24"
             variants={item}
           >
-            <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+            <h2 className="text-h2 font-extrabold text-ink mb-6">
               Kaip vyksta dantų implantacija?
             </h2>
             <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
               {processSteps.map((step) => (
                 <div
                   key={step.step}
-                  className="bg-brand-50 rounded-2xl border border-brand border-slate-100 shadow-sm overflow-hidden"
+                  className="bg-shell rounded-card border border-hairline-strong overflow-hidden"
                 >
                   <div className="relative">
                     <img src={step.image} alt={step.title} className="w-full h-48 object-cover" />
-                    <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/95 text-darkblue-700 font-bold flex items-center justify-center shadow">
+                    <div className="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/95 text-ink font-bold flex items-center justify-center shadow">
                       {step.step}
                     </div>
                   </div>
                   <div className="p-5">
-                    <h3 className="font-semibold text-darkblue-700 mb-2">{step.title}</h3>
-                    <p className="text-sm text-slate-700 leading-relaxed">{step.text}</p>
+                    <h3 className="font-semibold text-ink mb-2">{step.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{step.text}</p>
                   </div>
                 </div>
               ))}
@@ -564,10 +564,10 @@ export default function DantuImplantacija() {
             className="mb-12 scroll-mt-36 2xl:scroll-mt-24"
             variants={item}
           >
-            <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+            <h2 className="text-h2 font-extrabold text-ink mb-6">
               Iš ko sudarytas dantų implantacijos sprendimas?
             </h2>
-            <p className="text-slate-700 mb-6 leading-relaxed">
+            <p className="muted mb-6 leading-relaxed">
               Dantų implantacija nėra vien tik implanto įsriegimas. Tai kompleksinis gydymas, sudarytas iš kelių tarpusavyje
               susijusių elementų:
             </p>
@@ -577,13 +577,13 @@ export default function DantuImplantacija() {
                 "Abutmentas (jungtis) – tarpinė dalis, jungianti implantą su protezu",
                 "Karūnėlė arba protezas – matoma danties dalis, atkurianti estetiką ir funkciją",
               ].map((text, i) => (
-                <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-brand-50 border border-brand border-slate-100 shadow-sm">
+                <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-shell border border-hairline-strong">
                   <span className="mt-1"><CheckIcon /></span>
-                  <span className="text-slate-700">{text}</span>
+                  <span className="muted">{text}</span>
                 </div>
               ))}
             </div>
-            <p className="text-slate-700 leading-relaxed mt-6">
+            <p className="muted leading-relaxed mt-6">
               Šių dalių visuma leidžia sukurti sprendimą, kuris vizualiai ir funkciškai kuo labiau primena natūralų dantį.
             </p>
           </motion.section>
@@ -594,11 +594,11 @@ export default function DantuImplantacija() {
             className="mb-12 scroll-mt-36 2xl:scroll-mt-24"
             variants={item}
           >
-            <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+            <div className="svc-section">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kuo implantacija skiriasi nuo kitų dantų atkūrimo metodų?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Lyginant su dantų tiltais ar išimamais protezais, implantacija turi esminių pranašumų. Protezuojant
                   tilteliu, dažnai tenka šlifuoti sveikus gretimus dantis, kurie tampa atrama dirbtiniam dančiui. Implantacijos
@@ -620,11 +620,11 @@ export default function DantuImplantacija() {
             variants={item}
           >
             <div className="space-y-6">
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <div className="svc-section">
+                <h2 className="text-h2 font-extrabold text-ink mb-6">
                   Ar implantacija – visiems tinkamas sprendimas?
                 </h2>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Dantų implantacija gali būti taikoma daugeliui pacientų, tačiau prieš gydymą visuomet atliekamas išsamus
                     įvertinimas. Svarbiausi veiksniai – bendroji burnos būklė, žandikaulio kaulo kiekis ir paciento sveikatos
@@ -634,21 +634,21 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Implantacija gali būti taikoma:
                 </h3>
 
-                <div className="grid sm:grid-cols-2 gap-3 ">
+                <div className="grid sm:grid-cols-2 gap-3">
                   {[
                     "netekus vieno danties",
                     "netekus kelių dantų",
                     "netekus visų dantų viename ar abiejuose žandikauliuose",
                     "pacientams, nepatenkintiems išimamais protezais",
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-white border border-brand shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-3 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
@@ -662,11 +662,11 @@ export default function DantuImplantacija() {
             className="mb-12 scroll-mt-36 2xl:scroll-mt-24"
             variants={item}
           >
-            <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8 mb-8">
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+            <div className="svc-section mb-8">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kodėl prarastą dantį svarbu atstatyti kuo greičiau?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Prarasto danties atkūrimas neturėtų būti atidedamas ilgam laikui. Nors iš pradžių gali atrodyti, kad vieno
                   danties netekimas nesukelia didelių nepatogumų, ilgainiui burnoje prasideda sudėtingi ir dažnai nepastebimi
@@ -676,35 +676,35 @@ export default function DantuImplantacija() {
             </div>
 
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Gretimų dantų slinkimas ir sąkandžio pokyčiai</h3>
-                <p className="text-slate-700 leading-relaxed text-sm">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Gretimų dantų slinkimas ir sąkandžio pokyčiai</h3>
+                <p className="muted leading-relaxed text-sm">
                   Netekus danties, atsiradusi tuščia vieta burnoje niekada nelieka „neutrali". Gretimi dantys palaipsniui
                   pradeda slinkti į susidariusį tarpą, o priešpriešiniai dantys gali išilgėti. Dėl šių pokyčių keičiasi
                   sąkandis, atsiranda netolygios kramtymo apkrovos, didėja kitų dantų dilimo ar lūžių rizika. Laikui bėgant
                   tai gali sukelti žandikaulio sąnario diskomfortą, galvos ar kaklo skausmus.
                 </p>
               </div>
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Žandikaulio kaulo nykimas</h3>
-                <p className="text-slate-700 leading-relaxed text-sm">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Žandikaulio kaulo nykimas</h3>
+                <p className="muted leading-relaxed text-sm">
                   Natūralaus danties šaknis stimuliuoja žandikaulio kaulą kramtymo metu. Netekus danties, ši stimuliacija
                   išnyksta, todėl kaulas toje vietoje pradeda nykti. Kaulo rezorbcija vyksta palaipsniui, tačiau ji yra
                   neišvengiama, jei dantis neatstatomas. Kuo ilgiau laukiama, tuo labiau sumažėja kaulo tūris, o tai gali
                   apsunkinti ar net apriboti galimybes ateityje atlikti implantaciją be papildomų procedūrų.
                 </p>
               </div>
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Kramtymo funkcijos ir virškinimo problemos</h3>
-                <p className="text-slate-700 leading-relaxed text-sm">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Kramtymo funkcijos ir virškinimo problemos</h3>
+                <p className="muted leading-relaxed text-sm">
                   Trūkstant dantų, kramtymo funkcija tampa neefektyvi. Maistas nėra tinkamai susmulkinamas, todėl didesnė
                   apkrova tenka virškinimo sistemai. Ilgainiui tai gali sukelti ne tik diskomfortą valgant, bet ir virškinimo
                   sutrikimus. Be to, žmonės dažnai pradeda vengti kietesnio maisto, o tai daro įtaką mitybos kokybei.
                 </p>
               </div>
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Burnos higienos ir dantenų problemos</h3>
-                <p className="text-slate-700 leading-relaxed text-sm">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Burnos higienos ir dantenų problemos</h3>
+                <p className="muted leading-relaxed text-sm">
                   Tarpai tarp dantų tampa vieta, kurioje lengviau kaupiasi maisto likučiai ir bakterijos. Tai apsunkina
                   kasdienę burnos higieną ir didina dantenų uždegimo, karieso ar nemalonaus burnos kvapo riziką. Net ir
                   kruopščiai prižiūrint dantis, neužpildyta danties vieta gali tapti nuolatiniu problemų židiniu.
@@ -712,17 +712,17 @@ export default function DantuImplantacija() {
               </div>
             </div>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand">
-                <h3 className="font-bold text-darkblue-700 mb-2">Veido estetikos ir pasitikėjimo savimi pokyčiai</h3>
-                <p className="text-slate-700 leading-relaxed text-sm">
+              <div className="bg-shell p-6 rounded-card border border-hairline-strong">
+                <h3 className="font-bold text-ink mb-2">Veido estetikos ir pasitikėjimo savimi pokyčiai</h3>
+                <p className="muted leading-relaxed text-sm">
                   Ilgainiui dėl kaulo nykimo ir sąkandžio pakitimų gali keistis veido kontūrai – atsirasti įkritę skruostai,
                   gilesnės raukšlės, veidas gali atrodyti senesnis. Be to, dantų netekimas dažnai turi ir psichologinį
                   poveikį: žmonės pradeda vengti šypsotis, jaustis nejaukiai bendraudami ar fotografuodamiesi.
                 </p>
               </div>
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand">
-                <h3 className="font-bold text-darkblue-700 mb-2">Ankstyvas atkūrimas – mažiau sudėtingas gydymas</h3>
-                <p className="text-slate-700 leading-relaxed text-sm">
+              <div className="bg-shell p-6 rounded-card border border-hairline-strong">
+                <h3 className="font-bold text-ink mb-2">Ankstyvas atkūrimas – mažiau sudėtingas gydymas</h3>
+                <p className="muted leading-relaxed text-sm">
                   Kuo greičiau atkuriamas prarastas dantis, tuo paprastesnis ir prognozuojamesnis tampa gydymas. Laiku
                   atlikta implantacija leidžia išvengti papildomų procedūrų, tokių kaip kaulo priauginimas, ir sutrumpina
                   visą gydymo procesą. Tai ne tik palengvina gydymą, bet ir padeda pasiekti geresnį ilgalaikį rezultatą.
@@ -738,11 +738,11 @@ export default function DantuImplantacija() {
             variants={item}
           >
             <div className="space-y-6">
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <div className="svc-section">
+                <h2 className="text-h2 font-extrabold text-ink mb-6">
                   Kam reikalinga dantų implantacija?
                 </h2>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Dantų implantacija yra vienas universaliausių ir plačiausiai pritaikomų sprendimų šiuolaikinėje odontologijoje.
                     Ji gali būti taikoma labai skirtingose situacijose – nuo vieno prarasto danties atkūrimo iki sudėtingų atvejų,
@@ -752,11 +752,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Kada reikalinga dantų implantacija?
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-4">
+                <p className="muted leading-relaxed mb-4">
                   Implantacija rekomenduojama tada, kai:
                 </p>
 
@@ -768,25 +768,25 @@ export default function DantuImplantacija() {
                     "seniai netekti dantys sukėlė sąkandžio ar kramtymo problemas",
                     "išimami protezai kelia diskomfortą ar nestabilumą",
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-white border border-brand shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-3 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
 
-                <p className="text-slate-700 leading-relaxed">
+                <p className="muted leading-relaxed">
                   Svarbu pabrėžti, kad implantacija gali būti planuojama tiek iškart po danties netekimo, tiek praėjus ilgesniam
                   laikui. Tačiau ankstyvas sprendimas dažnai leidžia išvengti papildomų procedūrų ir sutrumpina visą gydymo
                   procesą.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Dėl ko pacientai renkasi implantaciją?
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-4">
+                <p className="muted leading-relaxed mb-4">
                   Pacientai implantaciją renkasi dėl jos funkcinių, estetinių ir ilgalaikių privalumų. Pagrindinės priežastys:
                 </p>
 
@@ -798,9 +798,9 @@ export default function DantuImplantacija() {
                     "Gretimų dantų apsauga – nereikia šlifuoti sveikų dantų, kaip tiltų atveju.",
                     "Ilgaamžiškumas – tinkamai prižiūrimi implantai gali tarnauti dešimtmečius.",
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-white border border-brand shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-3 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
@@ -815,16 +815,16 @@ export default function DantuImplantacija() {
             variants={item}
           >
             {/* Poster image block */}
-            <div className="rounded-[28px] border border-brand bg-brand-50 overflow-hidden shadow-soft mb-8">
+            <div className="rounded-image border border-hairline-strong bg-shell overflow-hidden mb-8">
               <div className="grid lg:grid-cols-2 gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand mb-4">
+                  <p className="text-sm font-semibold text-tide-text mb-4">
                     Pažangus metodas
                   </p>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-darkblue-700 mb-5">
+                  <h2 className="text-h2 font-extrabold text-ink mb-5">
                     ALL-ON-4 implantacija – visi dantys per vieną dieną
                   </h2>
-                  <div className="space-y-4 text-slate-700 leading-relaxed">
+                  <div className="space-y-4 muted leading-relaxed">
                     <p>
                       ALL-ON-4 implantacija yra vienas pažangiausių šiuolaikinės odontologijos sprendimų pacientams, netekusiems
                       visų ar beveik visų dantų viename žandikaulyje. Šis metodas leidžia atkurti visą dantų lanką per vieną
@@ -839,13 +839,13 @@ export default function DantuImplantacija() {
                   <div className="mt-6">
                     <Link
                       to="/ypatingi-pasiulymai/pilnas-zandikaulio-atstatymas"
-                      className="btn-primary rounded-full px-7 py-3 font-semibold text-base inline-block"
+                      className="btn-ink"
                     >
                       Sužinoti daugiau apie ALL-ON-4
                     </Link>
                   </div>
                 </div>
-                <div className="relative aspect-[4/5] bg-brand-50">
+                <div className="relative aspect-[4/5] bg-shell">
                   <img
                     src="/1.jpg"
                     alt="ALL-ON-4 implantacija"
@@ -857,9 +857,9 @@ export default function DantuImplantacija() {
             </div>
 
             {/* Detailed ALL-ON-4 content */}
-            <div className="space-y-6 text-slate-700 leading-relaxed">
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">Kas yra ALL-ON-4 metodas?</h3>
+            <div className="space-y-6 muted leading-relaxed">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">Kas yra ALL-ON-4 metodas?</h3>
                 <p>
                   ALL-ON-4 – tai implantacijos technika, kai visas vieno žandikaulio dantų lankas atkuriamas naudojant
                   keturis implantus. Du implantai sriegiami vertikaliai priekinėje žandikaulio dalyje, o kiti du – pasviru
@@ -873,7 +873,7 @@ export default function DantuImplantacija() {
               </div>
 
               <div>
-                <h3 className="font-semibold text-darkblue-700">Vienas žandikaulis per vieną dieną – ką tai reiškia pacientui?</h3>
+                <h3 className="font-semibold text-ink">Vienas žandikaulis per vieną dieną – ką tai reiškia pacientui?</h3>
                 <p className="mt-4">Praktiškai ALL-ON-4 reiškia:</p>
                 <div className="grid sm:grid-cols-2 gap-3 mt-4">
                   {[
@@ -882,16 +882,16 @@ export default function DantuImplantacija() {
                     "nereikia nešioti išimamų protezų gijimo laikotarpiu",
                     "pacientas iš klinikos išeina su dantimis",
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-brand-50 border border-brand border-slate-100 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-3 rounded-card bg-shell border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div>
-                <h3 className="font-semibold text-darkblue-700">Kam ALL-ON-4 implantacija yra tinkamiausia?</h3>
+                <h3 className="font-semibold text-ink">Kam ALL-ON-4 implantacija yra tinkamiausia?</h3>
                 <p className="mt-4">ALL-ON-4 metodas dažniausiai rekomenduojamas:</p>
                 <div className="grid sm:grid-cols-2 gap-3 mt-4">
                   {[
@@ -901,16 +901,16 @@ export default function DantuImplantacija() {
                     "pacientams, kuriems nustatytas žandikaulio kaulo sumažėjimas",
                     "tiems, kurie nori greito ir fiksuoto sprendimo, o ne ilgo gydymo",
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-brand-50 border border-brand border-slate-100 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-3 rounded-card bg-shell border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">Kodėl ALL-ON-4 dažnai leidžia išvengti kaulo priauginimo?</h3>
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">Kodėl ALL-ON-4 dažnai leidžia išvengti kaulo priauginimo?</h3>
                 <p>
                   Tradicinėje implantacijoje dažnai prireikia papildomų procedūrų, jei žandikaulio kaulo kiekis yra
                   nepakankamas. ALL-ON-4 metodas išnaudoja tas žandikaulio sritis, kur kaulo paprastai išlieka daugiau, ir
@@ -922,8 +922,8 @@ export default function DantuImplantacija() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">Laikini ir galutiniai dantys – kaip vyksta procesas?</h3>
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">Laikini ir galutiniai dantys – kaip vyksta procesas?</h3>
                 <p>
                   Pirmąją dieną pacientui pritvirtinami laikini, bet fiksuoti dantys, kurie yra estetiški, stabilūs ir
                   funkcionalūs. Jie leidžia komfortiškai gyventi gijimo laikotarpiu, kol implantai pilnai suauga su kaulu.
@@ -943,11 +943,11 @@ export default function DantuImplantacija() {
             variants={item}
           >
             <div className="space-y-6">
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <div className="svc-section">
+                <h2 className="text-h2 font-extrabold text-ink mb-6">
                   ALL-ON-4 privalumai, lyginant su kitais dantų atkūrimo sprendimais
                 </h2>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Renkantis dantų atkūrimo metodą, pacientams dažnai kyla klausimas, kuo ALL-ON-4 skiriasi nuo kitų galimų
                     sprendimų ir kodėl šis metodas laikomas vienu pažangiausių. Norint priimti pagrįstą sprendimą, svarbu
@@ -956,11 +956,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   ALL-ON-4 ir išimami protezai
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Išimami protezai dažnai pasirenkami kaip laikinas ar pigesnis sprendimas, tačiau jie turi nemažai trūkumų.
                     Tokie protezai gali judėti, spausti dantenas, trukdyti kalbai ar valgymui. Be to, jie nesustabdo žandikaulio
@@ -974,11 +974,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   ALL-ON-4 ir klasikinė implantacija su daug implantų
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Tradicinė viso žandikaulio implantacija dažnai reikalauja didelio implantų skaičiaus, papildomų chirurginių
                     procedūrų ir ilgesnio gydymo laiko. Tokiais atvejais gali būti reikalingas kaulo priauginimas, sinusų pakėlimas
@@ -992,11 +992,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Laikas – vienas didžiausių ALL-ON-4 privalumų
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Vienas iš esminių skirtumų tarp ALL-ON-4 ir kitų metodų yra gydymo trukmė. Klasikinės implantacijos atveju
                     pacientas gali laukti kelis mėnesius ar net ilgiau, kol bus galima džiaugtis galutiniais dantimis.
@@ -1009,11 +1009,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Ilgalaikė vertė
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Nors pradinė ALL-ON-4 investicija gali atrodyti didesnė, ilgalaikėje perspektyvoje tai dažnai tampa ekonomiškai
                     naudingesniu sprendimu. Mažesnis implantų skaičius, trumpesnis gydymo laikas ir retesnės korekcijos leidžia
@@ -1035,11 +1035,11 @@ export default function DantuImplantacija() {
             variants={item}
           >
             <div className="space-y-6">
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <div className="svc-section">
+                <h2 className="text-h2 font-extrabold text-ink mb-6">
                   Ar dantų implantacija yra saugi? O gal skausminga?
                 </h2>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Dantų implantacija dažnai kelia nemažai klausimų ir nerimo, ypač pacientams, kurie su chirurginėmis
                     procedūromis susiduria pirmą kartą. Vieni dažniausių nuogąstavimų – ar procedūra bus skausminga ir ar
@@ -1049,11 +1049,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Implantacijos saugumas
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Dantų implantacija yra viena labiausiai ištirtų ir patikimų procedūrų šiuolaikinėje odontologijoje.
                     Pasaulyje ji atliekama jau kelis dešimtmečius, o naudojami implantai gaminami laikantis griežtų medicininių
@@ -1070,9 +1070,9 @@ export default function DantuImplantacija() {
                       "patyrusių specialistų darbas",
                       "šiuolaikinės chirurginės technologijos",
                     ].map((text, i) => (
-                      <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-white border border-brand shadow-sm">
+                      <div key={i} className="flex items-start gap-3 p-3 rounded-card bg-white border border-hairline-strong">
                         <span className="mt-1"><CheckIcon /></span>
-                        <span className="text-slate-700">{text}</span>
+                        <span className="muted">{text}</span>
                       </div>
                     ))}
                   </div>
@@ -1084,11 +1084,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Ar implantacija yra skausminga?
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Implantų įsriegimas atliekamas taikant vietinę nejautrą, todėl procedūros metu pacientas nejaučia skausmo.
                     Dauguma pacientų procedūrą apibūdina kaip trumpą ir gerokai mažiau nemalonią, nei jie tikėjosi iš anksto.
@@ -1101,11 +1101,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Pojūčiai po procedūros
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Pasibaigus nuskausminimo poveikiui, gali pasireikšti nedidelis diskomfortas, patinimas ar tempimo pojūtis –
                     tai normali organizmo reakcija po chirurginės intervencijos. Šie simptomai dažniausiai būna laikini ir
@@ -1119,11 +1119,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Rizikos ir kaip jos valdomos
                 </h3>
-                <p className="text-slate-700 leading-relaxed">
+                <p className="muted leading-relaxed">
                   Kaip ir bet kuri medicininė procedūra, implantacija turi tam tikrų rizikų, tačiau jos yra retos ir dažniausiai
                   susijusios su nepakankama burnos higiena, rūkymu ar bendromis sveikatos būklėmis. Būtent todėl prieš gydymą
                   atliekamas išsamus įvertinimas, leidžiantis sumažinti galimas rizikas iki minimumo.
@@ -1139,11 +1139,11 @@ export default function DantuImplantacija() {
             variants={item}
           >
             <div className="space-y-6">
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <div className="svc-section">
+                <h2 className="text-h2 font-extrabold text-ink mb-6">
                   Kiek laiko tarnauja dantų implantai?
                 </h2>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Vienas dažniausių klausimų, kurį užduoda pacientai svarstydami apie implantaciją, yra susijęs su
                     ilgaamžiškumu – kiek laiko tarnaus dantų implantai ir ar tai tikrai ilgalaikis sprendimas. Šiuolaikinė
@@ -1153,25 +1153,25 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Ilgaamžiškumo pagrindas – implantas ir kaulas
                 </h3>
-                <p className="text-slate-700 leading-relaxed">
+                <p className="muted leading-relaxed">
                   Dantų implantų ilgaamžiškumą lemia osteointegracija – procesas, kurio metu implantas suauga su žandikaulio
                   kaulu. Kai implantas pilnai integruojasi, jis tampa stabilia ir tvirta atrama, galinčia atlaikyti kasdienes
                   kramtymo apkrovas. Šis procesas yra vienas svarbiausių veiksnių, lemiančių ilgalaikę sėkmę.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Kas turi įtakos implantų tarnavimo laikui?
                 </h3>
-                <p className="text-slate-700 leading-relaxed mb-4">
+                <p className="muted leading-relaxed mb-4">
                   Nors pats implantas yra labai patvarus, jo tarnavimo trukmę veikia keletas svarbių veiksnių:
                 </p>
-                <ul className="list-disc pl-5 space-y-2 text-slate-700 text-sm">
+                <ul className="list-disc pl-5 space-y-2 muted text-sm">
                   <li>Burnos higiena: kasdienė priežiūra ir profesionali higiena padeda išvengti uždegiminių procesų aplink implantą.</li>
                   <li>Reguliarūs profilaktiniai vizitai: periodinės patikros leidžia laiku pastebėti pokyčius ir užkirsti kelią galimoms komplikacijoms.</li>
                   <li>Bendroji sveikata: tam tikros ligos ar žalingi įpročiai gali turėti įtakos gijimui ir ilgalaikei implantų būklei.</li>
@@ -1179,11 +1179,11 @@ export default function DantuImplantacija() {
                 </ul>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Karūnėlės ir protezai – ar juos reikia keisti?
                 </h3>
-                <div className="space-y-4 text-slate-700 leading-relaxed">
+                <div className="space-y-4 muted leading-relaxed">
                   <p>
                     Svarbu atskirti patį implantą nuo ant jo tvirtinamos karūnėlės ar protezo. Pats implantas dažniausiai tarnauja
                     labai ilgai, o ant jo tvirtinami protezai laikui bėgant gali būti atnaujinami dėl natūralaus nusidėvėjimo ar
@@ -1196,11 +1196,11 @@ export default function DantuImplantacija() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-brand bg-brand-50 p-6 sm:p-8">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+              <div className="svc-section">
+                <h3 className="font-semibold text-ink mb-4">
                   Implantai kaip ilgalaikė investicija
                 </h3>
-                <p className="text-slate-700 leading-relaxed">
+                <p className="muted leading-relaxed">
                   Nors implantacija gali atrodyti kaip didesnė pradinė investicija, vertinant ilgalaikį rezultatą ji dažnai
                   tampa ekonomiškai naudingesniu sprendimu nei alternatyvos, reikalaujančios dažnesnio atnaujinimo ar korekcijų.
                   Ilgaamžiai, stabilūs ir funkcionalūs implantai leidžia pacientams džiaugtis pilnaverte šypsena, komfortu ir
@@ -1217,66 +1217,66 @@ export default function DantuImplantacija() {
             variants={item}
           >
             <div>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ką svarbu žinoti po dantų implantacijos?
               </h2>
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Sėkminga dantų implantacija nesibaigia implanto įsriegimu. Labai svarbus etapas yra laikotarpis po procedūros,
                 kurio metu vyksta gijimas ir implantas suauga su žandikaulio kaulu. Tinkama priežiūra ir gydytojo rekomendacijų
                 laikymasis padeda užtikrinti sklandų gijimą ir ilgalaikį implantų stabilumą.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Pirmosios dienos po implantacijos</h3>
-                <p className="text-slate-700 text-sm leading-relaxed">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Pirmosios dienos po implantacijos</h3>
+                <p className="muted text-sm leading-relaxed">
                   Pirmosiomis dienomis po procedūros gali pasireikšti nedidelis patinimas, tempimo pojūtis ar jautrumas
                   implantacijos srityje. Tai normali organizmo reakcija į chirurginę intervenciją. Dažniausiai šie simptomai
                   palaipsniui mažėja per kelias dienas.
                 </p>
-                <p className="text-slate-700 text-sm leading-relaxed mt-3">
+                <p className="muted text-sm leading-relaxed mt-3">
                   Po implantacijos rekomenduojama: vengti intensyvaus fizinio krūvio, pirmąją parą laikytis minkštesnio maisto,
                   nevartoti labai karšto maisto ar gėrimų bei nerūkyti ir nevartoti alkoholio.
                 </p>
               </div>
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Burnos higiena gijimo laikotarpiu</h3>
-                <p className="text-slate-700 text-sm leading-relaxed">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Burnos higiena gijimo laikotarpiu</h3>
+                <p className="muted text-sm leading-relaxed">
                   Tinkama burnos higiena yra viena svarbiausių sąlygų sėkmingam implantų prigijimui. Nors implantacijos vieta
                   gali būti jautri, burnos priežiūros visiškai nutraukti negalima.
                 </p>
-                <p className="text-slate-700 text-sm leading-relaxed mt-3">
+                <p className="muted text-sm leading-relaxed mt-3">
                   Gijimo laikotarpiu svarbu švelniai valyti dantis minkštu šepetėliu, naudoti gydytojo rekomenduotas burnos
                   priežiūros priemones ir laikytis individualių higienos rekomendacijų.
                 </p>
               </div>
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Mityba po implantacijos</h3>
-                <p className="text-slate-700 text-sm leading-relaxed">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Mityba po implantacijos</h3>
+                <p className="muted text-sm leading-relaxed">
                   Pirmosiomis dienomis rekomenduojama rinktis minkštą, lengvai kramtomą maistą. Vėliau, gijimui progresuojant,
                   galima palaipsniui grįžti prie įprastos mitybos, tačiau svarbu vengti pernelyg kieto ar lipnaus maisto
                   implantacijos srityje.
                 </p>
-                <p className="text-slate-700 text-sm leading-relaxed mt-3">
+                <p className="muted text-sm leading-relaxed mt-3">
                   Tinkama mityba padeda ne tik išvengti mechaninio dirginimo, bet ir užtikrina organizmui reikalingas medžiagas
                   gijimo procesui.
                 </p>
               </div>
-              <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-                <h3 className="font-bold text-darkblue-700 mb-2">Kontroliniai vizitai – būtini ilgalaikiam rezultatui</h3>
-                <p className="text-slate-700 text-sm leading-relaxed">
+              <div className="bg-shell p-6 rounded-card">
+                <h3 className="font-bold text-ink mb-2">Kontroliniai vizitai – būtini ilgalaikiam rezultatui</h3>
+                <p className="muted text-sm leading-relaxed">
                   Po implantacijos suplanuojami kontroliniai vizitai, kurių metu gydytojas stebi gijimo eigą, implantų
                   stabilumą ir aplinkinių audinių būklę. Šie vizitai leidžia laiku pastebėti bet kokius pakitimus ir užtikrinti,
                   kad gijimas vyksta sklandžiai.
                 </p>
-                <p className="text-slate-700 text-sm leading-relaxed mt-3">
+                <p className="muted text-sm leading-relaxed mt-3">
                   Kontrolė yra ypač svarbi osteointegracijos laikotarpiu, kai implantas suauga su kaulu.
                 </p>
               </div>
             </div>
-            <div className="bg-brand-50 p-6 rounded-2xl border border-brand border-slate-100 shadow-sm">
-              <h3 className="text-lg font-semibold text-darkblue-700 mb-2">Ilgalaikė priežiūra</h3>
-              <p className="text-slate-700 text-sm leading-relaxed">
+            <div className="bg-shell p-6 rounded-card">
+              <h3 className="text-lg font-semibold text-ink mb-2">Ilgalaikė priežiūra</h3>
+              <p className="muted text-sm leading-relaxed">
                 Net ir sėkmingai prigijus implantams, būtina rūpintis jų priežiūra ilgalaikėje perspektyvoje. Reguliari burnos
                 higiena, profesionalios higienos procedūros ir profilaktiniai vizitai leidžia išlaikyti implantų stabilumą ir
                 estetiką daugelį metų.
@@ -1290,11 +1290,11 @@ export default function DantuImplantacija() {
             className="mb-12 scroll-mt-36 2xl:scroll-mt-24"
             variants={item}
           >
-            <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+            <h2 className="text-h2 font-extrabold text-ink mb-6">
               Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
             </h2>
-            <div className="bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand">
-              <p className="text-slate-700 leading-relaxed mb-6">
+            <div className="bg-shell p-6 sm:p-8 rounded-card border border-hairline-strong">
+              <p className="muted leading-relaxed mb-6">
                 Renkantis, kur atlikti dantų atkūrimą implantais, svarbu ne tik procedūros kaina ar greitis, bet ir tai, kas stovės
                 už galutinio rezultato. Bangų odontologijos klinikoje Klaipėdoje dantų implantacija atliekama remiantis šiuolaikiniais
                 gydymo standartais, tikslia diagnostika ir individualiu požiūriu į kiekvieną pacientą.
@@ -1318,12 +1318,12 @@ export default function DantuImplantacija() {
                     text: "Pacientai vertina aiškų paaiškinimą, skaidrią kainodarą ir profesionalų, ramų požiūrį viso gydymo metu.",
                   },
                 ].map((c, i) => (
-                  <div key={i} className="bg-brand-50 p-5 rounded-xl border border-brand border-slate-100 shadow-sm">
+                  <div key={i} className="bg-shell p-5 rounded-card border border-hairline-strong">
                     <div className="flex items-start gap-3">
                       <span className="mt-1"><CheckIcon /></span>
                       <div>
-                        <p className="font-semibold text-darkblue-700">{c.title}</p>
-                        <p className="text-sm text-slate-600 leading-relaxed mt-1">{c.text}</p>
+                        <p className="font-semibold text-ink">{c.title}</p>
+                        <p className="text-sm muted leading-relaxed mt-1">{c.text}</p>
                       </div>
                     </div>
                   </div>

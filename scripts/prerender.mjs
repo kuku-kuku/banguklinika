@@ -674,6 +674,22 @@ function buildRouteChunkMap(ltRoutes, lvRoutes) {
   return map;
 }
 
+/* Straipsnių adresai manifeste aprašyti šablonu (`straipsniai/:slug`), todėl
+   tikslaus atitikmens neradus ieškoma pagal šabloną. Be užuominos straipsnis
+   būtų perpiešiamas iš naujo ir trumpam dingtų iš ekrano. */
+function hintForRoute(map, route) {
+  const clean = normalizeRoute(route);
+  const exact = map.get(clean);
+  if (exact) return exact;
+  const parts = clean.split("/").filter(Boolean);
+  for (const [pattern, hint] of map) {
+    const pp = pattern.split("/").filter(Boolean);
+    if (!pattern.includes(":") || pp.length !== parts.length) continue;
+    if (pp.every((s, i) => s.startsWith(":") || s === parts[i])) return hint;
+  }
+  return undefined;
+}
+
 function injectRouteHints(html, hint, route) {
   if (!hint || !hint.file) return html;
   /* __ROUTE_PATH__ records which URL this file was generated for. Routes that
@@ -772,7 +788,7 @@ async function run() {
       let output = template;
       output = output.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
       output = injectHead(output, page, getAlternates(page.route));
-      output = injectRouteHints(output, routeChunks.get(route), route);
+      output = injectRouteHints(output, hintForRoute(routeChunks, route), route);
 
       writeFileForRoute(page.route, output);
       console.log("[prerender] ✓", route);

@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 // src/components/BackToTop.tsx
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
@@ -24,6 +25,7 @@ function isMobileUA() {
 }
 
 export default function BackToTop() {
+  const { pathname } = useLocation()
   const [visible, setVisible] = useState(false)
   const [mounted, setMounted] = useState(false)
   const prefersReduced = useReducedMotion()
@@ -128,6 +130,8 @@ export default function BackToTop() {
     })
   }
 
+  const label = pathname.startsWith('/lv') ? 'Uz augšu' : 'Grįžti į viršų'
+
   if (!mounted) return null
 
   return createPortal(
@@ -141,14 +145,14 @@ export default function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: prefersReduced ? 0 : 0.2 }}
-          aria-label="Grįžti į viršų"
-          title="Grįžti į viršų"
+          aria-label={label}
+          title={label}
           className="
             btn-backtotop fixed right-4 md:right-6 z-[2147483647]
             inline-flex items-center justify-center
             h-11 w-11 rounded-full
-            bg-white border border-slate-200 shadow-lg hover:shadow-xl
-            text-[#10394F]
+            bg-white border border-hairline-strong shadow-lift
+            text-ink
           "
         >
           <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true">

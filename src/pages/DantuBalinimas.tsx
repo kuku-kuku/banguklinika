@@ -19,18 +19,18 @@ const item = {
 
 // UI helper klasės
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -38,7 +38,7 @@ function CheckIcon() {
 
 function StarIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
     </svg>
   )
@@ -46,7 +46,7 @@ function StarIcon() {
 
 function SparklesIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
     </svg>
   )
@@ -102,12 +102,12 @@ export default function DantuBalinimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų balinimas Klaipėdoje
             </h1>
 
             <div className={`mb-8`}>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p>
                   Dantų spalva laikui bėgant gali pakisti dėl įvairių priežasčių – mitybos įpročių, rūkymo, amžiaus ar tam tikrų vaistų poveikio. Net ir kruopšti kasdienė burnos priežiūra ne visuomet leidžia atkurti natūralų dantų baltumą, todėl profesionalus dantų balinimas tampa vienu efektyviausių estetinių sprendimų.
                 </p>
@@ -118,50 +118,50 @@ export default function DantuBalinimas() {
             </div>
 
             <div className="flex justify-start">
-              <Link to="/kontaktai" className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/kontaktai" className="btn-ink">
                 Registruotis vizitui
               </Link>
             </div>
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantų balinimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Dantų balinimo kaina priklauso nuo pasirinkto balinimo metodo, procedūros apimties ir individualių paciento poreikių. Prieš atliekant balinimą visuomet rekomenduojama konsultacija, kurios metu įvertinama dantų būklė ir parenkamas tinkamiausias sprendimas, leidžiantis pasiekti saugų ir ilgalaikį rezultatą.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Balinimas klinikoje</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Ofisinis dantų balinimas BEYOND® sistema', 'nuo 250 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Balinimas namuose ir papildoma</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Balinimo kapų atspaudai', 'nuo 30 €'],
                         ['Balinimo kapos su geliu (2 vnt. + gelis)', 'nuo 200 €'],
                         ['Danties papuošalo tvirtinimas', 'nuo 50 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -169,7 +169,7 @@ export default function DantuBalinimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli dantų balinimo kaina aptariama individualios konsultacijos metu, atsižvelgiant į pasirinktą metodą, dantų būklę ir norimą rezultatą. Skaidri kainodara leidžia pacientams priimti užtikrintą sprendimą dėl dantų balinimo Klaipėdoje.
                 </p>
               </div>
@@ -180,22 +180,22 @@ export default function DantuBalinimas() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -211,13 +211,13 @@ export default function DantuBalinimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Rūta_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -240,11 +240,11 @@ export default function DantuBalinimas() {
           {/* KAS YRA BALINIMAS */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas yra dantų balinimas?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų balinimas – tai estetinė odontologinė procedūra, kurios metu specialiomis priemonėmis šalinami dantų emalyje susikaupę pigmentai, sukeliantys dantų patamsėjimą ar pageltimą. Skirtingai nei paviršinis apnašų šalinimas, balinimo metu veikiama giluminė danties struktūra, todėl rezultatas yra ryškesnis ir ilgiau išliekantis.
                 </p>
@@ -263,10 +263,10 @@ export default function DantuBalinimas() {
             <div className={whiteCard}>
               <div className="flex flex-col md:flex-row gap-8 items-start">
                 <div className="flex-1">
-                  <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Dantų balinimas BEYOND® sistema
                   </h2>
-                  <div className="space-y-4 text-slate-700 leading-relaxed">
+                  <div className="space-y-4 muted leading-relaxed">
                     <p>
                       Ofisinis dantų balinimas BEYOND® sistema atliekamas odontologo kabinete ir laikomas vienu pažangiausių profesionalaus balinimo metodų. Procedūros metu naudojamas specialus balinamasis gelis ir BEYOND® ACCELERATOR halogeninė lempa, kuri aktyvuoja balinimo procesą, kartu užtikrindama maksimalų saugumą dantų emaliui.
                     </p>
@@ -285,11 +285,11 @@ export default function DantuBalinimas() {
           {/* KODĖL RINKTIS BEYOND */}
           <motion.section id="beyond-privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kodėl verta rinktis BEYOND® dantų balinimą?
               </h2>
 
-              <p className="text-slate-700 mb-6 leading-relaxed">
+              <p className="muted mb-6 leading-relaxed">
                 BEYOND® sistema pasaulyje pripažįstama kaip viena iš lyderiaujančių dantų estetikos srityje. Šis balinimo metodas pasirenkamas dėl patikimumo, prognozuojamo rezultato ir komforto procedūros metu.
               </p>
 
@@ -302,15 +302,15 @@ export default function DantuBalinimas() {
                   "Procedūra paprasta ir neskausminga (apie 45 min.)",
                   "Ilgalaikis efektas – rezultatai dažnai išlieka iki 2 metų"
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1"><CheckIcon /></span>
-                    <span className="text-slate-700 text-sm">{text}</span>
+                    <span className="muted text-sm">{text}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                <p className="text-slate-700 text-sm">
+              <div className="bg-shell p-4 rounded-card border border-hairline-strong">
+                <p className="muted text-sm">
                   <strong>Svarbu:</strong> Po BEYOND® dantų balinimo labai svarbu laikytis specialisto rekomendacijų. Pirmąsias 24 valandas po procedūros rekomenduojama vengti kavos, tabako, dažančių gėrimų ir maisto, taip pat spalvotų dantų pastų ar burnos skalavimo skysčių. Tai padeda išsaugoti pasiektą rezultatą ir užtikrina tolygesnį dantų atspalvį.
                 </p>
               </div>
@@ -320,11 +320,11 @@ export default function DantuBalinimas() {
           {/* BALINIMAS KAPOMIS */}
           <motion.section id="namie" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Dantų balinimas kapomis namuose
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pacientams, kurie nori balinti dantis palaipsniui ir lankstesniu būdu, Bangų odontologijos klinikoje siūlomas dantų balinimas kapomis namuose. Šis metodas leidžia pasiekti tolygų rezultatą per ilgesnį laiką, balinimą atliekant patogiai namų aplinkoje.
                 </p>
@@ -333,8 +333,8 @@ export default function DantuBalinimas() {
                 </p>
 
                 <div className={innerCard + ' my-4'}>
-                  <h3 className="font-semibold text-darkblue-700 mb-2">Šis balinimo būdas dažnai pasirenkamas pacientų, kurie:</h3>
-                  <ul className="list-disc pl-5 space-y-1 text-slate-700">
+                  <h3 className="font-semibold text-ink mb-2">Šis balinimo būdas dažnai pasirenkamas pacientų, kurie:</h3>
+                  <ul className="list-disc pl-5 space-y-1 muted">
                     <li>nori palaipsnio ir kontroliuojamo rezultato</li>
                     <li>turi jautresnius dantis</li>
                     <li>siekia išlaikyti ar sustiprinti jau atlikto ofisinio balinimo efektą</li>
@@ -351,11 +351,11 @@ export default function DantuBalinimas() {
           {/* SAUGUMAS */}
           <motion.section id="ar-saugu" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ar dantų balinimas yra saugus?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Šiuolaikinis profesionalus dantų balinimas, atliekamas odontologo priežiūroje, yra laikomas saugia procedūra, kai laikomasi nustatytų protokolų ir individualiai parenkamas metodas. Bangų odontologijos klinikoje naudojamos patikimos, kliniškai patikrintos balinimo sistemos, tokios kaip BEYOND®, kurios sukurtos taip, kad maksimaliai apsaugotų dantų emalį.
                 </p>
@@ -372,34 +372,34 @@ export default function DantuBalinimas() {
           {/* EIGA (STEPS) */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kaip vyksta dantų balinimo procedūra klinikoje?
               </h2>
 
-              <p className="text-slate-700 mb-6 leading-relaxed">
+              <p className="muted mb-6 leading-relaxed">
                 Siekiant saugaus ir prognozuojamo rezultato, dantų balinimas Bangų odontologijos klinikoje atliekamas pagal aiškią ir pacientui suprantamą eigą. Prieš pasirenkant konkretų balinimo metodą, visada įvertinama individuali burnos būklė.
               </p>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">1. Konsultacija ir įvertinimas</h3>
-                  <p className="text-sm text-slate-600">Odontologas apžiūri dantis, įvertina emalio būklę, restauracijas ir tinkamumą. Aptariami lūkesčiai.</p>
+                  <h3 className="font-bold text-ink mb-2">1. Konsultacija ir įvertinimas</h3>
+                  <p className="text-sm muted">Odontologas apžiūri dantis, įvertina emalio būklę, restauracijas ir tinkamumą. Aptariami lūkesčiai.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">2. Pasiruošimas balinimui</h3>
-                  <p className="text-sm text-slate-600">Jei reikia, atliekama profesionali higiena apnašų pašalinimui ir tolygiam efektui.</p>
+                  <h3 className="font-bold text-ink mb-2">2. Pasiruošimas balinimui</h3>
+                  <p className="text-sm muted">Jei reikia, atliekama profesionali higiena apnašų pašalinimui ir tolygiam efektui.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">3. Balinimo procedūra</h3>
-                  <p className="text-sm text-slate-600">Atliekama ofisinė BEYOND® procedūra arba perduodamos kapos su instrukcijomis.</p>
+                  <h3 className="font-bold text-ink mb-2">3. Balinimo procedūra</h3>
+                  <p className="text-sm muted">Atliekama ofisinė BEYOND® procedūra arba perduodamos kapos su instrukcijomis.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">4. Rekomendacijos po balinimo</h3>
-                  <p className="text-sm text-slate-600">Suteikiamos instrukcijos, kaip prižiūrėti dantis, kad rezultatas būtų ilgaamžis.</p>
+                  <h3 className="font-bold text-ink mb-2">4. Rekomendacijos po balinimo</h3>
+                  <p className="text-sm muted">Suteikiamos instrukcijos, kaip prižiūrėti dantis, kad rezultatas būtų ilgaamžis.</p>
                 </div>
               </div>
 
-              <p className="text-slate-700 mt-6 leading-relaxed">
+              <p className="muted mt-6 leading-relaxed">
                 Toks nuoseklus procesas leidžia užtikrinti, kad dantų balinimas Klaipėdoje būtų ne tik efektyvus, bet ir saugus bei pritaikytas kiekvienam pacientui.
               </p>
             </div>
@@ -408,11 +408,11 @@ export default function DantuBalinimas() {
           {/* PO BALINIMO */}
           <motion.section id="po-balinimo" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Ką svarbu žinoti po dantų balinimo?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Po profesionalaus dantų balinimo dantys tampa pastebimai šviesesni, tačiau pirmosiomis dienomis po procedūros emalis gali būti jautresnis išoriniams veiksniams. Tai normali ir laikina reakcija, kuri dažniausiai praeina per trumpą laiką. Siekiant išsaugoti pasiektą balinimo rezultatą ir sumažinti galimą jautrumą, svarbu laikytis odontologo pateiktų rekomendacijų.
                 </p>
@@ -432,11 +432,11 @@ export default function DantuBalinimas() {
           {/* REZULTATO TRUKMĖ */}
           <motion.section id="rezultatas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kiek laiko išlieka dantų balinimo rezultatas?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų balinimo rezultato išliekamumas priklauso nuo kelių veiksnių, todėl kiekvieno paciento patirtis gali skirtis. Vidutiniškai profesionalaus balinimo rezultatas išlieka nuo vienerių iki dvejų metų, tačiau tinkama priežiūra gali šį laikotarpį pailginti.
                 </p>
@@ -456,16 +456,16 @@ export default function DantuBalinimas() {
           {/* KAM NETINKA */}
           <motion.section id="kam-netinka" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kam dantų balinimas netinka?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Nors dantų balinimas yra saugi ir efektyvi estetinė procedūra, ji ne visada tinka kiekvienam pacientui. Prieš atliekant balinimą Bangų odontologijos klinikoje visuomet įvertinama individuali burnos būklė, kad procedūra būtų ne tik veiksminga, bet ir saugi.
                 </p>
 
-                <div className="bg-red-50 p-6 rounded-2xl border border-red-200 shadow-soft">
+                <div className="bg-red-50 p-6 rounded-card border border-red-200">
                   <h3 className="font-semibold text-red-800 mb-2">Dantų balinimas gali būti nerekomenduojamas arba atidedamas, jei:</h3>
                   <ul className="list-disc pl-5 space-y-2 text-red-900/80">
                     <li>nustatytas aktyvus kariesas ar kitos uždelstos gydyti dantų ligos</li>
@@ -486,30 +486,30 @@ export default function DantuBalinimas() {
           {/* MITAI */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Dažniausi mitai apie dantų balinimą
               </h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #1: po balinimo dantys tampa silpnesni</h3>
-                  <p className="text-slate-600 text-sm">Balinimas nekeičia danties tvirtumo ar atsparumo. Tinkamai atlikta procedūra nesilpnina dantų, o naudojamos papildomos priežiūros priemonės gali net padėti sustiprinti emalio paviršių.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #1: po balinimo dantys tampa silpnesni</h3>
+                  <p className="muted text-sm">Balinimas nekeičia danties tvirtumo ar atsparumo. Tinkamai atlikta procedūra nesilpnina dantų, o naudojamos papildomos priežiūros priemonės gali net padėti sustiprinti emalio paviršių.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #2: dantų balinimas pažeidžia dantų emalį</h3>
-                  <p className="text-slate-600 text-sm">Profesionalus dantų balinimas, atliekamas odontologo priežiūroje, nepažeidžia dantų emalio. Šiuolaikinės balinimo sistemos, tokios kaip BEYOND®, sukurtos taip, kad veiktų pigmentus, bet išsaugotų natūralią emalio struktūrą.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #2: dantų balinimas pažeidžia dantų emalį</h3>
+                  <p className="muted text-sm">Profesionalus dantų balinimas, atliekamas odontologo priežiūroje, nepažeidžia dantų emalio. Šiuolaikinės balinimo sistemos, tokios kaip BEYOND®, sukurtos taip, kad veiktų pigmentus, bet išsaugotų natūralią emalio struktūrą.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #3: dantų balinimas visada yra skausmingas</h3>
-                  <p className="text-slate-600 text-sm">Dauguma pacientų dantų balinimą apibūdina kaip komfortišką procedūrą. Šiuolaikiniai metodai leidžia sumažinti diskomfortą, o jei jautrumas ir pasireiškia, jis dažniausiai būna trumpalaikis.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #3: dantų balinimas visada yra skausmingas</h3>
+                  <p className="muted text-sm">Dauguma pacientų dantų balinimą apibūdina kaip komfortišką procedūrą. Šiuolaikiniai metodai leidžia sumažinti diskomfortą, o jei jautrumas ir pasireiškia, jis dažniausiai būna trumpalaikis.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #4: visų žmonių dantys išbąla vienodai</h3>
-                  <p className="text-slate-600 text-sm">Rezultatas yra individualus ir priklauso nuo pradinės spalvos, emalio struktūros bei pigmentacijos kilmės. Prieš procedūrą visuomet aptariami realūs lūkesčiai.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #4: visų žmonių dantys išbąla vienodai</h3>
+                  <p className="muted text-sm">Rezultatas yra individualus ir priklauso nuo pradinės spalvos, emalio struktūros bei pigmentacijos kilmės. Prieš procedūrą visuomet aptariami realūs lūkesčiai.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #5: balinimas veikia plombas ir vainikėlius</h3>
-                  <p className="text-slate-600 text-sm">Balinimo priemonės veikia tik natūralų danties audinį – plombos, vainikėliai ar laminatės nebąla. Todėl svarbu įvertinti restauracijas prieš balinimą.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #5: balinimas veikia plombas ir vainikėlius</h3>
+                  <p className="muted text-sm">Balinimo priemonės veikia tik natūralų danties audinį – plombos, vainikėliai ar laminatės nebąla. Todėl svarbu įvertinti restauracijas prieš balinimą.</p>
                 </div>
               </div>
             </div>
@@ -518,10 +518,10 @@ export default function DantuBalinimas() {
           {/* KODĖL MES */}
           <motion.section className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis dantų balinimo paslaugas svarbu ne tik pats rezultatas, bet ir procedūros saugumas, naudojamos technologijos bei specialistų patirtis. Bangų odontologijos klinikoje dantų balinimas atliekamas taikant modernius ir patikimus metodus, užtikrinančius estetišką, tačiau dantų emaliui saugų rezultatą.
                 </p>
@@ -538,15 +538,15 @@ export default function DantuBalinimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis dantų balinimui Bangų klinikoje
               </h2>
-              <p className="text-slate-700 mb-8 max-w-3xl leading-relaxed">
+              <p className="muted mb-8 max-w-3xl leading-relaxed">
                 Jeigu ieškote patikimos ir profesionalios odontologijos klinikos, kurioje atliekamas saugus ir efektyvus dantų balinimas Klaipėdoje, kviečiame apsilankyti Bangų odontologijos klinikoje. Mūsų pacientai vertina ne tik matomą estetinį pokytį, bet ir aiškias konsultacijas, dėmesingą požiūrį bei ilgalaikį rezultatą, kurį patvirtina jų atsiliepimai.
                 <br /><br />
                 Bangų odontologijos klinikoje Jūsų laukia modernios balinimo technologijos, patyrę specialistai ir individualūs sprendimai, pritaikyti kiekvienam pacientui. Registruokitės konsultacijai ir ženkite pirmą žingsnį link šviesesnės, pasitikėjimą suteikiančios šypsenos.
               </p>
-              <Link to="/kontaktai" className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/kontaktai" className="btn-ink">
                 Registruotis vizitui
               </Link>
             </div>

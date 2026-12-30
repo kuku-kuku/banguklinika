@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -89,12 +89,12 @@ export default function ZoklakaulaAugmentacijaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Žokļa kaula augmentācija Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Zobu implantācija ir viens no uzticamākajiem veidiem, kā atjaunot zaudētos zobus, taču veiksmīgai
                   implantācijai nepieciešams pietiekams žokļa kaula apjoms. Ja kauls ir pārāk šaurs, pārāk zems vai
@@ -113,7 +113,7 @@ export default function ZoklakaulaAugmentacijaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -121,13 +121,13 @@ export default function ZoklakaulaAugmentacijaLv() {
 
             {/* CENAS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Žokļa kaula augmentācijas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Žokļa kaula augmentācijas cena ir atkarīga no trūkstošā kaula apjoma, izmantotās metodes un procedūras
                       apjoma. Pirms ārstēšanas vienmēr tiek veikta diagnostika, kuras laikā tiek izvērtēta situācija un izvēlēts
                       piemērotākais kaula augmentācijas risinājums.
@@ -136,14 +136,14 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Kaula augmentācija</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Žokļa kaula augmentācija', 'no 450 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -151,7 +151,7 @@ export default function ZoklakaulaAugmentacijaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza žokļa kaula augmentācijas cena Klaipēdā tiek apspriesta individuālas konsultācijas laikā, ņemot vērā
                   konkrēto klīnisko situāciju. Caurspīdīga cenu politika un profesionāla pieeja ļauj pacientiem justies
                   pārliecinātiem un pieņemt informētu lēmumu.
@@ -164,22 +164,22 @@ export default function ZoklakaulaAugmentacijaLv() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim Jūsu mutes stāvokli, atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs tiecamies, lai katrs pacients justos pārliecināti – no pirmās konsultācijas līdz galīgajam rezultātam. Pierakstieties un speriet pirmo soli uz veselīgu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais izvērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -195,13 +195,13 @@ export default function ZoklakaulaAugmentacijaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -223,9 +223,9 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* KAS IR */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir žokļa kaula augmentācija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir žokļa kaula augmentācija?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Žokļa kaula augmentācija, dēvēta arī par kaula palielināšanu, ir ķirurģiska procedūra, kuras
                   laikā tiek atjaunots vai palielināts žokļa kaula apjoms. Tā visbiežāk tiek veikta tad, kad
@@ -254,9 +254,9 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* IEMESLS */}
           <motion.section id="priezastis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kāpēc žokļa kauls izzūd?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kāpēc žokļa kauls izzūd?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Žokļa kauls ir dzīvs audi, kas reaģē uz košļāšanas slodzi. Kamēr mutē ir dabīgais
                   zobs, tā sakne nodod košļāšanas slodzi kaulam un palīdz uzturēt tā apjomu. Zaudējot zobu,
@@ -286,16 +286,16 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* KAD NEPIECIEŠAMA */}
           <motion.section id="kada-reikalingas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kad nepieciešama kaula augmentācija pirms implantācijas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kad nepieciešama kaula augmentācija pirms implantācijas?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Kaula augmentācija pirms implantācijas var būt nepieciešama tad, kad 3D izmeklējums vai klīniskais
                 izvērtējums parāda, ka implantam nepietiek kaula augstuma, platuma vai blīvuma. Šādā gadījumā vispirms
                 jāatjauno balsts, kas ļautu droši un precīzi ieplānot implantu.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Kaula augmentācija var tikt ieteikta, kad:</h3>
+                <h3 className="font-semibold text-ink">Kaula augmentācija var tikt ieteikta, kad:</h3>
                 <div className="grid gap-3">
                   {[
                     'zobs bija zaudēts sen un kauls šajā vietā ir izzudis',
@@ -306,17 +306,17 @@ export default function ZoklakaulaAugmentacijaLv() {
                     'nepieciešams atjaunot smaganu un kaula kontūru turpmākajai protezēšanai',
                     '3D izmeklējums parāda, ka implantam trūkst stabila balsta',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Ne visos gadījumos kaula augmentācija ir vienīgais ceļš. Reizēm var izvēlēties citu
                   implantu, mainīt tā novietojumu vai izvēlēties alternatīvu zobu atjaunošanas plānu. Tāpēc ļoti svarīgi,
@@ -334,9 +334,9 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* KĀ TIEK NOTEIKTS */}
           <motion.section id="nustatymas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā tiek noteikts, vai kaula augmentācija ir nepieciešama?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā tiek noteikts, vai kaula augmentācija ir nepieciešama?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vienas apskates bieži nepietiek, lai izvērtētu, vai pacientam nepieciešama kaula augmentācija.
                   No ārpuses smaganas var izskatīties pietiekama apjoma, taču zem tām esošais kauls var būt
@@ -366,9 +366,9 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* METODES */}
           <motion.section id="metodai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādi ir žokļa kaula augmentācijas veidi?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādi ir žokļa kaula augmentācijas veidi?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Žokļa kaula augmentācijas veids tiek izvēlēts individuāli, izvērtējot kaula trūkuma vietu,
                 apjomu, nākamo implantu novietojumu un vispārējo mutes stāvokli. Vieniem pacientiem pietiek ar nelielu kaula
                 apjoma atjaunošanu, citiem var būt nepieciešama sarežģītāka sagatavošanās implantācijai.
@@ -376,8 +376,8 @@ export default function ZoklakaulaAugmentacijaLv() {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Kaula augmentācija viena vai vairāku zobu zonā</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Kaula augmentācija viena vai vairāku zobu zonā</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tas ir viens no biežākajiem kaula augmentācijas veidiem, kad nepieciešams palielināt kaula platumu vai augstumu
                     konkrētā vietā. Šī metode tiek izmantota tad, kad plānotajam implantam trūkst stabila
                     balsta, taču kaula defekts nav ļoti liela apjoma.
@@ -385,8 +385,8 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Alveolas saglabāšana pēc zoba izraušanas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Alveolas saglabāšana pēc zoba izraušanas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kad zobs tiek izrauts un nākotnē tiek plānota implantācija, var tikt veikta alveolas
                     saglabāšana. Pēc zoba izraušanas tā vietā tiek ievietots kaula aizvietotāja materiāls, kas palīdz
                     samazināt kaula apjoma zudumu dzīšanas laikā un atvieglot vēlāku implantācijas plānošanu.
@@ -394,8 +394,8 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Deguna blakusdobuma pacelšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Deguna blakusdobuma pacelšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Augšžokļa dzerokļu zonā dažreiz trūkst kaula augstuma tuvu esošā
                     augšžokļa deguna blakusdobuma dēļ. Šādā gadījumā var tikt veikta deguna blakusdobuma pacelšana – procedūra, kuras
                     laikā tiek radīts vairāk vietas kaula aizvietotājam un radīti apstākļi drošai implanta ievietošanai.
@@ -403,8 +403,8 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Kaula augmentācija kopā ar implantāciju</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Kaula augmentācija kopā ar implantāciju</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ja kaula trūkums ir neliels un var nodrošināt implanta primāro stabilitāti, kaula augmentāciju
                     var veikt tās pašas procedūras laikā kā implantāciju. Tas ļauj saīsināt
                     ārstēšanas gaitu, taču šāds risinājums nav piemērots visos gadījumos.
@@ -412,8 +412,8 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Lielāka apjoma kaula atjaunošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Lielāka apjoma kaula atjaunošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kad kaula trūkums ir izteiktāks, var būt nepieciešama plašāka apjoma kaula atjaunošana.
                     Šādos gadījumos ārstēšana visbiežāk tiek plānota pa posmiem: vispirms tiek atjaunots kaula apjoms,
                     tiek sagaidīta dzīšana, un implantācija tiek veikta vēlāk.
@@ -426,9 +426,9 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* MATERIĀLI */}
           <motion.section id="medziagos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādi materiāli tiek izmantoti kaula augmentācijai?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādi materiāli tiek izmantoti kaula augmentācijai?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Kaula augmentācijai var tikt izmantoti dažādi materiāli. Piemērotākā izvēle ir atkarīga
                   no kaula trūkuma apjoma, vietas, pacienta veselības stāvokļa, plānotās implantācijas un
@@ -468,9 +468,9 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* PROCESS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā tiek veikta žokļa kaula augmentācijas procedūra?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā tiek veikta žokļa kaula augmentācijas procedūra?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Žokļa kaula augmentācijas procedūra Bangų zobārstniecības klīnikā tiek plānota secīgi,
                 balstoties uz diagnostikas datiem un individuālu pacienta situāciju. Precīza plānošana ļauj
                 procedūru veikt drošāk un paredzēt turpmākos implantācijas posmus.
@@ -478,9 +478,9 @@ export default function ZoklakaulaAugmentacijaLv() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Konsultācija un diagnostika</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Konsultācija un diagnostika</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tiek izvērtēts pacienta mutes stāvoklis, trūkstošo zobu vieta, smaganas, sakodiens un vispārējā ārstēšanas
                     nepieciešamība. Nepieciešamības gadījumā tiek veikti radioloģiskie izmeklējumi, kas palīdz precīzi noteikt kaula
                     trūkuma apjomu.
@@ -488,9 +488,9 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">3D izmeklējuma izvērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">3D izmeklējuma izvērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Datortomogrāfijas vai cita 3D izmeklējuma dati ļauj izvērtēt kaula augstumu, platumu,
                     nervu, deguna blakusdobumu un citu anatomisko struktūru novietojumu. Šis posms ir īpaši svarīgs, plānojot drošu
                     implantāciju.
@@ -498,9 +498,9 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ārstēšanas plāna sastādīšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Ārstēšanas plāna sastādīšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientam tiek izskaidrots, vai nepieciešama kaula augmentācija, kāda metode ir piemērotākā un vai
                     implantāciju varēs veikt vienlaikus. Tiek apspriesta arī kaula augmentācijas cena, kas atkarīga
                     no procedūras apjoma, izmantotajiem materiāliem un papildu ārstēšanas posmiem.
@@ -508,9 +508,9 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Procedūras veikšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Procedūras veikšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kaula augmentācija tiek veikta ar vietējo anestēziju, tāpēc procedūras laikā pacientam
                     nevajadzētu sajust sāpes. Ārsts sagatavo zonu, pielāgo izvēlēto kaula aizvietotāju vai citu
                     materiālu, nepieciešamības gadījumā izmanto membrānu un sašuj audus.
@@ -518,9 +518,9 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dzīšanas periods</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Dzīšanas periods</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientam tiek sniegti skaidri ieteikumi par uzturu, mutes higiēnu, fizisko slodzi,
                     medikamentu lietošanu un kontroles vizītēm. Dzīšanas laikā svarīgi ievērot ārsta norādījumus, nesmēķēt
                     un uzraudzīt pašsajūtu.
@@ -528,9 +528,9 @@ export default function ZoklakaulaAugmentacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">06</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Implantācijas plānošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">06</div>
+                  <h3 className="font-bold text-ink mb-2">Implantācijas plānošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kad palielinātais kauls sadzīst un ir piemērots implantam, tiek plānots nākamais ārstēšanas posms. Dažos
                     gadījumos implantāciju var veikt kopā ar kaula augmentāciju, taču, ja
                     defekts ir lielāks, visbiežāk tiek gaidīti vairāki mēneši.
@@ -543,32 +543,32 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* BUJ */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Biežāk uzdotie jautājumi par žokļa kaula augmentāciju</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Biežāk uzdotie jautājumi par žokļa kaula augmentāciju</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai kaula augmentācija vienmēr ir nepieciešama pirms implantācijas?</h3>
-                  <p className="text-slate-600 text-sm">Ne vienmēr. Kaula augmentācija ir nepieciešama tikai tad, kad esošā kaula apjoma nepietiek drošai implanta ievietošanai. Ja kaula apjoms ir pietiekams, implantāciju var veikt bez papildu augmentācijas.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai kaula augmentācija vienmēr ir nepieciešama pirms implantācijas?</h3>
+                  <p className="muted text-sm">Ne vienmēr. Kaula augmentācija ir nepieciešama tikai tad, kad esošā kaula apjoma nepietiek drošai implanta ievietošanai. Ja kaula apjoms ir pietiekams, implantāciju var veikt bez papildu augmentācijas.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai kaula augmentāciju var veikt kopā ar implantāciju?</h3>
-                  <p className="text-slate-600 text-sm">Dažos gadījumos jā. Ja kaula trūkums ir neliels un var nodrošināt implanta primāro stabilitāti, kaula augmentāciju var veikt vienlaikus ar implantāciju. Ja kaula trūkums ir lielāks, vispirms tiek veikta augmentācija, un implantācija tiek plānota pēc dzīšanas.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai kaula augmentāciju var veikt kopā ar implantāciju?</h3>
+                  <p className="muted text-sm">Dažos gadījumos jā. Ja kaula trūkums ir neliels un var nodrošināt implanta primāro stabilitāti, kaula augmentāciju var veikt vienlaikus ar implantāciju. Ja kaula trūkums ir lielāks, vispirms tiek veikta augmentācija, un implantācija tiek plānota pēc dzīšanas.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai žokļa kaula augmentācija ir sāpīga?</h3>
-                  <p className="text-slate-600 text-sm">Procedūra tiek veikta ar vietējo anestēziju, tāpēc tās laikā sāpēm nevajadzētu būt. Pēc procedūras var būt pietūkums, smelgšana, jutīgums vai zilumi. Tā visbiežāk ir normāla dzīšanas daļa, kas tiek kontrolēta ar ārsta ieteikumiem un izrakstītajiem medikamentiem.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai žokļa kaula augmentācija ir sāpīga?</h3>
+                  <p className="muted text-sm">Procedūra tiek veikta ar vietējo anestēziju, tāpēc tās laikā sāpēm nevajadzētu būt. Pēc procedūras var būt pietūkums, smelgšana, jutīgums vai zilumi. Tā visbiežāk ir normāla dzīšanas daļa, kas tiek kontrolēta ar ārsta ieteikumiem un izrakstītajiem medikamentiem.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Cik ilgi dzīst kauls pēc augmentācijas?</h3>
-                  <p className="text-slate-600 text-sm">Dzīšanas ilgums ir atkarīgs no procedūras apjoma, vietas, pacienta veselības, mutes higiēnas un izvēlētās metodes. Mazāki defekti var dzīt ātrāk, savukārt lielāka apjoma kaula augmentācijai var būt nepieciešami vairāki mēneši, līdz varēs plānot implantāciju.</p>
+                  <h3 className="font-bold text-ink mb-2">Cik ilgi dzīst kauls pēc augmentācijas?</h3>
+                  <p className="muted text-sm">Dzīšanas ilgums ir atkarīgs no procedūras apjoma, vietas, pacienta veselības, mutes higiēnas un izvēlētās metodes. Mazāki defekti var dzīt ātrāk, savukārt lielāka apjoma kaula augmentācijai var būt nepieciešami vairāki mēneši, līdz varēs plānot implantāciju.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kādas ir iespējamās kaula augmentācijas komplikācijas?</h3>
-                  <p className="text-slate-600 text-sm">Kā pēc jebkuras ķirurģiskas procedūras, iespējamās kaula augmentācijas komplikācijas var būt infekcija, ieilgusi pietūkuma saglabāšanās, asiņošana, sāpes, brūces dzīšanas traucējumi vai nepietiekama kaula integrācija. Komplikāciju risku mazina precīza diagnostika, atbilstoša procedūras plānošana, ārsta ieteikumu ievērošana un laba mutes higiēna.</p>
+                  <h3 className="font-bold text-ink mb-2">Kādas ir iespējamās kaula augmentācijas komplikācijas?</h3>
+                  <p className="muted text-sm">Kā pēc jebkuras ķirurģiskas procedūras, iespējamās kaula augmentācijas komplikācijas var būt infekcija, ieilgusi pietūkuma saglabāšanās, asiņošana, sāpes, brūces dzīšanas traucējumi vai nepietiekama kaula integrācija. Komplikāciju risku mazina precīza diagnostika, atbilstoša procedūras plānošana, ārsta ieteikumu ievērošana un laba mutes higiēna.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">No kā ir atkarīga žokļa kaula augmentācijas cena?</h3>
-                  <p className="text-slate-600 text-sm">Žokļa kaula augmentācijas cena ir atkarīga no kaula trūkuma apjoma, izvēlētās metodes, izmantotajiem materiāliem, procedūras sarežģītības un tā, vai tā tiek veikta kopā ar implantāciju. Precīza cena tiek noteikta konsultācijas laikā, izvērtējot pacienta mutes stāvokli un sastādot individuālu ārstēšanas plānu.</p>
+                  <h3 className="font-bold text-ink mb-2">No kā ir atkarīga žokļa kaula augmentācijas cena?</h3>
+                  <p className="muted text-sm">Žokļa kaula augmentācijas cena ir atkarīga no kaula trūkuma apjoma, izvēlētās metodes, izmantotajiem materiāliem, procedūras sarežģītības un tā, vai tā tiek veikta kopā ar implantāciju. Precīza cena tiek noteikta konsultācijas laikā, izvērtējot pacienta mutes stāvokli un sastādot individuālu ārstēšanas plānu.</p>
                 </div>
               </div>
             </div>
@@ -577,11 +577,11 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* KĀPĒC IZVĒLĒTIES */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc vērts izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties žokļa kaula augmentāciju, svarīga ir ne tikai pati ķirurģiskā procedūra, bet arī viss
                   sagatavošanās implantācijai process – no precīzas diagnostikas līdz dzīšanas kontrolei un turpmākajam
@@ -607,11 +607,11 @@ export default function ZoklakaulaAugmentacijaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties žokļa kaula augmentācijai Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja Jums tika ieteikta kaula augmentācija pirms implantācijas vai vēlaties uzzināt, vai Jūsu
                   žokļa kaula pietiek drošai implantācijai, aicinām pierakstīties konsultācijai Bangų zobārstniecības
@@ -629,7 +629,7 @@ export default function ZoklakaulaAugmentacijaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

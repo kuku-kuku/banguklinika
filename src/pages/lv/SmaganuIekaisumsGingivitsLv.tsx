@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -87,12 +87,12 @@ export default function SmaganuIekaisumsGingivitsLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Smaganu iekaisums – gingivīts Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Asiņojošas, pietvīkušas vai pietūkušas smaganas nav veselas mutes stāvokļa pazīme. Šādas
                   izmaiņas var liecināt par gingivītu – smaganu iekaisumu, kas visbiežāk saistīts ar bakteriālā
@@ -111,7 +111,7 @@ export default function SmaganuIekaisumsGingivitsLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -119,13 +119,13 @@ export default function SmaganuIekaisumsGingivitsLv() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Smaganu iekaisuma ārstēšanas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Smaganu iekaisuma ārstēšanas cena ir atkarīga no iekaisuma intensitātes, zobakmens daudzuma un
                       ārstēšanas apjoma. Precīza cena tiek noteikta pēc klīniskās situācijas novērtēšanas.
                     </p>
@@ -133,14 +133,14 @@ export default function SmaganuIekaisumsGingivitsLv() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Smaganu iekaisuma ārstēšana</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Gingivīta ārstēšana', '40 – 80 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -148,7 +148,7 @@ export default function SmaganuIekaisumsGingivitsLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza smaganu iekaisuma ārstēšanas cena Klaipēdā tiek apspriesta individuālās konsultācijas laikā,
                   ņemot vērā konkrēto klīnisko situāciju.
                 </p>
@@ -158,24 +158,24 @@ export default function SmaganuIekaisumsGingivitsLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties
                     konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā novērtēsim Jūsu mutes stāvokli, atbildēsim
                     uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā tiecamies, lai katrs pacients justos droši – no pirmās
                     konsultācijas līdz galarezultātam. Pierakstieties un speriet pirmo soli pretim veselam smaidam.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais novērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -191,12 +191,12 @@ export default function SmaganuIekaisumsGingivitsLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -216,9 +216,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir gingivīts?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir gingivīts?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Gingivīts ir smaganu iekaisums, kas visbiežāk sākas dēļ pie smaganu malas uzkrājušās bakteriālās
                   bioplēves. Zobu aplikums ir pie virsmas piestiprinājusies plēvīte, kurā ir daudz mikroorganismu.
@@ -245,8 +245,8 @@ export default function SmaganuIekaisumsGingivitsLv() {
                 </p>
               </div>
 
-              <h3 className="font-semibold text-darkblue-700 mt-6 mb-3">Kas palielina gingivīta risku?</h3>
-              <p className="text-slate-700 leading-relaxed">
+              <h3 className="font-semibold text-ink mt-6 mb-3">Kas palielina gingivīta risku?</h3>
+              <p className="muted leading-relaxed">
                 Smaganu reakciju un aplikuma uzkrāšanos var pastiprināt smēķēšana, mutes sausums, nekontrolēts
                 cukura diabēts, hormonālās izmaiņas, atsevišķas zāles, zobu saspiestība, ortodontiskās aparatūras vai
                 neprecīzas plombu un protēžu malas. Tomēr biežākais gingivīta cēlonis paliek nepietiekami noņemtais
@@ -258,15 +258,15 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* SIMPTOMAI */}
           <motion.section id="simptomai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādi simptomi var liecināt par smaganu iekaisumu?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādi simptomi var liecināt par smaganu iekaisumu?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Gingivīta simptomi var būt nelieli, tāpēc slimība dažreiz tiek pamanīta tikai profilaktiskās apskates
                 vai profesionālās mutes higiēnas laikā. Sāpju neesamība nenozīmē, ka smaganas ir veselas.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Biežākās smaganu iekaisuma pazīmes:</h3>
+                <h3 className="font-semibold text-ink">Biežākās smaganu iekaisuma pazīmes:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -279,15 +279,15 @@ export default function SmaganuIekaisumsGingivitsLv() {
                     'nepatīkama garša mutē',
                     'redzams aplikums vai zobakmens pie smaganu malas'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Veselām smaganām nebūtu regulāri jāasiņo. Vienreizēju asiņošanu var izraisīt mehānisks
                   savainojums, bet bieži atkārtota asiņošana parasti liecina par iekaisumu vai nepareizu tīrīšanas
@@ -312,9 +312,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* GYDYMAS */}
           <motion.section id="gydymas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā tiek ārstēts smaganu iekaisums?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā tiek ārstēts smaganu iekaisums?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Gingivīta ārstēšana sākas ar tā cēloņa noteikšanu. Visbiežāk svarīgākais ir noņemt bakteriālo
                 aplikumu un zobakmeni, uzlabot ikdienas mutes higiēnu un kontrolēt faktorus, kas veicina
                 aplikuma uzkrāšanos.
@@ -322,9 +322,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Smaganu un mutes stāvokļa novērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Smaganu un mutes stāvokļa novērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tiek apskatītas smaganas, zobi, starpzobi un esošās restaurācijas. Tiek novērtēta smaganu krāsa,
                     pietūkums, asiņošana, aplikuma un zobakmens daudzums. Tāpat tiek apspriesti pacienta higiēnas
                     paradumi, smēķēšana, lietotās zāles un vispārējās slimības. Ja nepieciešams, tiek izmērītas
@@ -334,9 +334,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Aplikuma un zobakmens noņemšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Aplikuma un zobakmens noņemšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Profesionālās mutes higiēnas laikā tiek noņemts mīkstais aplikums, virs smaganām izveidojies
                     zobakmens un virsmas pigmentācija. Zobu virsmas tiek notīrītas un, kad nepieciešams, pulētas,
                     lai pacientam būtu vieglāk uzturēt pareizu higiēnu mājās. Ja tiek konstatēts dziļāks periodonta
@@ -346,9 +346,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Individuālo mutes higiēnas paradumu koriģēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Individuālo mutes higiēnas paradumu koriģēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientam tiek parādīts, kā pareizi tīrīt zobus pie smaganu malas un starpzobus. Līdzekļi tiek
                     izvēlēti atbilstoši zobu novietojumam, starpzobu izmēram, esošajiem implantiem, protēzēm vai
                     ortodontiskajām aparatūrām. Zobus svarīgi tīrīt divas reizes dienā, tomēr tikai suka nav
@@ -359,9 +359,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Iekaisumu uzturošo faktoru kontrole</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Iekaisumu uzturošo faktoru kontrole</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tiek novērtēts, vai aplikuma uzkrāšanos neveicina neprecīzas plombu malas, slikti pielāgotas
                     protēzes, zobu saspiestība, breketes vai mutes sausums. Ja nepieciešams, tiek plānota
                     restaurāciju koriģēšana vai cita papildu ārstēšana. Mutes skalošanas šķidrums vai antiseptiskie
@@ -372,9 +372,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Smaganu stāvokļa kontroles novērtējums</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Smaganu stāvokļa kontroles novērtējums</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pēc ārstēšanas tiek novērtēts, vai samazinājusies asiņošana, pietūkums un aplikuma daudzums. Ja
                     simptomi saglabājas, neskatoties uz labu higiēnu, var būt nepieciešama papildu izmeklēšana
                     saistībā ar periodontītu, zāļu ietekmi, sistēmiskām slimībām vai retākiem smaganu stāvokļiem.
@@ -382,7 +382,7 @@ export default function SmaganuIekaisumsGingivitsLv() {
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Ārstēšanas ilgums ir atkarīgs no iekaisuma intensitātes, zobakmens daudzuma, pacienta higiēnas
                 paradumiem un citiem riska faktoriem. Viena universāla termiņa, kurā smaganām pilnībā jāizveseļojas,
                 nav.
@@ -393,9 +393,9 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* PRIEŽIŪRA */}
           <motion.section id="prieziura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā kopt smaganas pēc ārstēšanas un izvairīties no iekaisuma atkārtošanās?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā kopt smaganas pēc ārstēšanas un izvairīties no iekaisuma atkārtošanās?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Smaganu iekaisuma ārstēšana nebeidzas ar profesionālu aplikuma noņemšanu. Ja ikdienas higiēna
                   saglabājas nepietiekama, bakteriālā bioplēve atkal sāk uzkrāties un gingivīts var atkārtoties.
@@ -424,36 +424,36 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* MITAI */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Biežākie mīti par gingivītu</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Biežākie mīti par gingivītu</h2>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Asiņojošas smaganas nedrīkst tīrīt</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Asiņojošas smaganas nedrīkst tīrīt</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Nepatiesi. Visbiežāk asiņošanu izraisa aplikuma uzturēts iekaisums. Pārtraucot tīrīt zobus un
                     starpzobus, aplikuma daudzums pieaug. Tīrīt vajag maigi, taču rūpīgi.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gingivīts vienmēr izraisa sāpes</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Gingivīts vienmēr izraisa sāpes</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gingivīts bieži ir bez sāpēm. Pirmās pazīmes parasti ir asiņošana, pietvīkums, pietūkums vai
                     nepatīkama mutes smaka.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Mutes skalošanas šķidrums var izārstēt gingivītu</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Mutes skalošanas šķidrums var izārstēt gingivītu</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Skalošanas līdzeklis var būt papildu ārstēšanas daļa, taču tas nenoņem pie zobiem pielipušo
                     bioplēvi un zobakmeni. Galvenā ārstēšana ir mehāniska aplikuma noņemšana.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gingivīts vienmēr pāraug par periodontītu</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Gingivīts vienmēr pāraug par periodontītu</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Neārstēts gingivīts var radīt apstākļus periodontīta attīstībai, taču progresēšana nav vienāda
                     visiem pacientiem. To ietekmē aplikuma kontrole, smēķēšana, vispārējā veselība un individuālā
                     nosliece.
@@ -466,44 +466,44 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* FAQ */}
           <motion.section id="faq" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Biežāk uzdotie jautājumi par smaganu iekaisumu</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Biežāk uzdotie jautājumi par smaganu iekaisumu</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Vai gingivīts ir izārstējams?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Vai gingivīts ir izārstējams?</h3>
+                  <p className="muted leading-relaxed">
                     Aplikuma izraisīts gingivīts visbiežāk ir atgriezenisks. Noņemot aplikumu un zobakmeni, kā arī
                     uzlabojot ikdienas higiēnu, smaganu stāvoklis var būtiski uzlaboties.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Vai smaganu iekaisums var pāriet pats no sevis?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Vai smaganu iekaisums var pāriet pats no sevis?</h3>
+                  <p className="muted leading-relaxed">
                     Ja aplikums un zobakmens netiek noņemti, iekaisums visbiežāk saglabājas. Īslaicīga asiņošanas
                     samazināšanās nebūt nenozīmē, ka smaganas ir izveseļojušās.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Vai gingivīts var pāraugt par periodontītu?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Vai gingivīts var pāraugt par periodontītu?</h3>
+                  <p className="muted leading-relaxed">
                     Jā, neārstēts iekaisums daļai pacientu var progresēt līdz periodontītam. Tā laikā tiek bojāti
                     zobu turošie audi un kauls, tāpēc agrīna diagnostika ir svarīga.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Vai gingivīts ir tas pats, kas zoba saknes iekaisums?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Vai gingivīts ir tas pats, kas zoba saknes iekaisums?</h3>
+                  <p className="muted leading-relaxed">
                     Nē. Gingivīts skar smaganas, savukārt zoba saknes iekaisums visbiežāk saistīts ar infekciju
                     zoba pulpā, sakņu kanālos vai ap saknes galu. Šo stāvokļu ārstēšana atšķiras.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kad smaganu iekaisuma dēļ jāgriežas steidzami?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Kad smaganu iekaisuma dēļ jāgriežas steidzami?</h3>
+                  <p className="muted leading-relaxed">
                     Steidzama palīdzība nepieciešama, ja parādās stipras sāpes, strutas, izteikts lokāls vai sejas
                     pietūkums, drudzis, vispārējs vājums, apgrūtināta rīšana, elpošana vai mutes atvēršana. Šādi
                     simptomi nav raksturīgi parastam gingivītam.
@@ -516,11 +516,11 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc vērts izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Ārstējot smaganu iekaisumu, svarīgi ne tikai mazināt asiņošanu, pietūkumu vai citus simptomus, bet
                   arī noteikt cēloņus, kas uztur iekaisuma procesu. Bangų zobārstniecības klīnikā Klaipēdā
@@ -547,11 +547,11 @@ export default function SmaganuIekaisumsGingivitsLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties smaganu iekaisuma ārstēšanai Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja pamanījāt smaganu asiņošanu, pietūkumu vai citas iekaisuma pazīmes, aicinām pierakstīties
                   konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā tiks novērtēts Jūsu smaganu stāvoklis un
@@ -564,7 +564,7 @@ export default function SmaganuIekaisumsGingivitsLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

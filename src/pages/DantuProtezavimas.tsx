@@ -26,14 +26,14 @@ const item = {
 const sectionWrap = 'mb-10 scroll-mt-36 2xl:scroll-mt-24'
 
 // ─── Design tokens (matching AI mockup palette) ───────────────────────────────
-const P  = '#002045'           // primary navy
-const S  = '#006b5f'           // secondary teal
-const SL = '#ecf5fb'           // surface-container-low  (very light blue)
-const SM = '#e6eff5'           // surface-container      (light blue-gray)
-const SH = '#dbe4ea'           // surface-container-high (slightly darker)
-const ST = '#62fae3'           // secondary-fixed        (light teal accent)
-const SD = '#3cddc7'           // secondary-fixed-dim    (medium teal)
-const GRAD = `linear-gradient(135deg, #1A365D 0%, #006B5F 100%)`
+const P  = 'var(--ink)'           // primary navy
+const S  = 'var(--tide-text)'           // secondary teal
+const SL = 'var(--shell)'           // surface-container-low  (very light blue)
+const SM = 'var(--shell)'           // surface-container      (light blue-gray)
+const SH = 'var(--hairline-strong)'           // surface-container-high (slightly darker)
+const ST = 'var(--tide-bright)'           // secondary-fixed        (light teal accent)
+const SD = 'var(--tide-bright)'           // secondary-fixed-dim    (medium teal)
+const GRAD = 'var(--ink)'
 
 // ─── Icon helpers ─────────────────────────────────────────────────────────────
 function CheckIcon({ className = 'w-5 h-5' }: { className?: string }) {
@@ -119,29 +119,29 @@ export default function DantuProtezavimas() {
               HERO
           ══════════════════════════════════════════════════════════════════ */}
           <motion.header
-            className="mb-10 rounded-[28px] border border-sky-200/40 bg-white overflow-hidden shadow-soft"
+            className="mb-10 rounded-image border border-hairline-strong bg-white overflow-hidden"
             variants={item}
           >
             <div className="grid lg:grid-cols-[5fr_7fr] gap-0 items-stretch">
               {/* Left: text */}
               <div className="p-6 sm:p-8 lg:p-10">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4" style={{ color: P }}>
+                <h1 className="text-h1 font-black mb-4" style={{ color: P }}>
                   <span style={{ color: S }}>Dantų protezavimas</span>{' '}
                   Klaipėdoje
                 </h1>
-                <p className="text-base text-slate-600 leading-relaxed mb-6">
+                <p className="text-base muted leading-relaxed mb-6">
                   Dantų netekimas ar stiprus jų pažeidimas gali turėti įtakos ne tik šypsenos estetikai, bet ir kramtymo funkcijai, kalbai bei bendrai savijautai. Šiuolaikinė odontologija leidžia efektyviai atkurti dantis, tačiau pacientams dažnai svarbus ir kainos aspektas. Būtent todėl Bangų odontologijos klinikoje siekiama suderinti aukštą gydymo kokybę, pažangias technologijas ir racionalią kainodarą.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis konsultacijai
                   </Link>
                   <a
                     href="#kainos"
-                    className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-sky-200 text-slate-700 hover:bg-sky-50 transition"
+                    className="btn-line"
                   >
                     Žiūrėti kainas
                   </a>
@@ -161,10 +161,10 @@ export default function DantuProtezavimas() {
 
           <motion.div
             variants={item}
-            className="mb-10 rounded-3xl border border-sky-200/40 p-7 sm:p-8"
+            className="mb-10 rounded-image border border-hairline-strong p-7 sm:p-8"
             style={{ backgroundColor: SL }}
           >
-            <p className="text-lg text-slate-600 leading-relaxed">
+            <p className="text-lg muted leading-relaxed">
               Bangų odontologijos klinikoje Klaipėdoje atliekamas pigus dantų protezavimas, neatsisakant profesionalumo ar estetikos. Naudojamos modernios skaitmeninės technologijos, tokios kaip 3D CEREC sistema, leidžia optimizuoti gydymo procesą, sumažinti laiko sąnaudas ir pasiūlyti pacientams patrauklius, ilgalaikius sprendimus. Kiekvienam pacientui parenkamas individualus protezavimo planas, atsižvelgiant į poreikius, burnos būklę ir lūkesčius.
             </p>
           </motion.div>
@@ -173,14 +173,14 @@ export default function DantuProtezavimas() {
               KAINOS
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="kainos" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
             {/* header row */}
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
               <div>
-                <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                   Dantų protezavimo kainos
                 </h2>
-                <p className="text-slate-600">
+                <p className="muted">
                   Dantų protezavimo kaina priklauso nuo pasirinkto sprendimo, naudojamų medžiagų, protezavimo technologijos ir individualios paciento burnos būklės. Bangų odontologijos klinikoje kiekvienam pacientui sudaromas individualus protezavimo planas, todėl galutinė kaina nustatoma tik po konsultacijos ir diagnostikos.
                 </p>
               </div>
@@ -192,8 +192,8 @@ export default function DantuProtezavimas() {
                 ['Konsultacija', '30 €'],
                 ['Gydymo plano sudarymas', '50 €'],
               ].map(([name, price], i) => (
-                <div key={i} className="flex justify-between items-center bg-white rounded-2xl px-5 py-3 border" style={{ borderColor: S }}>
-                  <span className="text-slate-700 text-sm font-medium">{name}</span>
+                <div key={i} className="flex justify-between items-center bg-white rounded-card px-5 py-3 border" style={{ borderColor: 'var(--hairline-strong)' }}>
+                  <span className="muted text-sm font-medium">{name}</span>
                   <span className="font-extrabold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                 </div>
               ))}
@@ -203,9 +203,9 @@ export default function DantuProtezavimas() {
             <div className="grid md:grid-cols-2 gap-5">
 
               {/* Protezavimas ant dantų */}
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Protezavimas ant dantų</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Laikinas plastmasinis vainikėlis (kabinete)',    '65 €'],
                     ['Laikinas plastmasinis vainikėlis (laboratorijoje)', '90 €'],
@@ -221,7 +221,7 @@ export default function DantuProtezavimas() {
                     ['Nuolatinio vainikėlio cementavimas (ne gydymo metu)', '50 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{wrapName(name as string)}</span>
+                      <span className="muted text-sm">{wrapName(name as string)}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
@@ -229,9 +229,9 @@ export default function DantuProtezavimas() {
               </div>
 
               {/* Protezavimas ant implantų */}
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Protezavimas ant implantų</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Laikinas vainikėlis ant implanto (su laikinos atramos kaina)', '200 €'],
                     ['Atspaudai / skenavimas nuo implantų',           '150 €'],
@@ -242,7 +242,7 @@ export default function DantuProtezavimas() {
                     ['Individuali atrama',                            '200 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{wrapName(name as string)}</span>
+                      <span className="muted text-sm">{wrapName(name as string)}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
@@ -250,9 +250,9 @@ export default function DantuProtezavimas() {
               </div>
 
               {/* Plokštelės, laminatės, kapai */}
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Plokštelės, laminatės, kapai</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Kosmetinė plokštelė (plastmasinė, kieta)',      '210 €'],
                     ['Kosmetinė plokštelė (termoplastinė, minkšta)',  '320 €'],
@@ -269,7 +269,7 @@ export default function DantuProtezavimas() {
                     ['Kieta kapa nuo bruksizmo',                      '150 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{wrapName(name as string)}</span>
+                      <span className="muted text-sm">{wrapName(name as string)}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
@@ -277,9 +277,9 @@ export default function DantuProtezavimas() {
               </div>
 
               {/* Papildomos procedūros */}
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Papildomos procedūros</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Diagnostiniai modeliai',                        '20 €'],
                     ['Danties pavaškavimas (1 vnt.)',                  '20 €'],
@@ -292,7 +292,7 @@ export default function DantuProtezavimas() {
                     ['Sudėtinis KKĮ',                                 '90 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{wrapName(name as string)}</span>
+                      <span className="muted text-sm">{wrapName(name as string)}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
@@ -301,7 +301,7 @@ export default function DantuProtezavimas() {
 
             </div>
 
-            <p className="text-slate-500 text-sm mt-6">
+            <p className="muted text-sm mt-6">
               Tiksli dantų protezavimo kaina aptariama individualios konsultacijos metu, įvertinus
               paciento burnos būklę, pasirinktą technologiją ir gydymo apimtį. Skaidri kainodara ir pažangios technologijos leidžia Bangų odontologijos klinikoje pasiūlyti finansiškai prieinamus protezavimo sprendimus, neatsisakant kokybės, estetikos ir ilgaamžiškumo.
             </p>
@@ -312,27 +312,27 @@ export default function DantuProtezavimas() {
               CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
 
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis dantų protezavimo konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu svarstote apie dantų protezavimą arba ieškote sprendimo, kaip atkurti prarastus ar stipriai pažeistus dantis, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Konsultacijos metu įvertinama Jūsų burnos būklė, aptariami galimi gydymo variantai ir parenkamas individualus sprendimas, atsižvelgiant į Jūsų poreikius bei lūkesčius.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad dantų protezavimas būtų aiškus, saugus ir komfortiškas procesas. Modernios technologijos, patyrę specialistai ir skaidri kainodara leidžia pasiūlyti racionalius sprendimus tiek funkcijos, tiek estetikos požiūriu. Čia Jūsų laukia profesionalus požiūris ir aiškūs atsakymai į visus rūpimus klausimus.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Registruokitės dantų protezavimo konsultacijai ir ženkite pirmą žingsnį link patikimo bei estetiško sprendimo. Pigus dantų protezavimas Klaipėdoje gali būti suderintas su aukšta kokybe ir ilgalaikiu rezultatu, kai gydymas planuojamas atsakingai ir individualiai.
                   </p>
 
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -349,14 +349,14 @@ export default function DantuProtezavimas() {
 
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
 
                 {/* Right: doctor photo with fade */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Donatas Bitinas – protezuojantis gydytojas Bangų klinikoje"
@@ -381,11 +381,11 @@ export default function DantuProtezavimas() {
               PRIEŠ / PO
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="pries-po" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl overflow-hidden border border-sky-200/40" style={{ backgroundColor: SL }}>
+            <div className="rounded-image overflow-hidden border border-hairline-strong" style={{ backgroundColor: SL }}>
               <div className="p-7 sm:p-10 lg:p-12">
                 {/* title + accent line */}
                 <div className="text-center mb-10">
-                  <h2 className="text-3xl font-extrabold tracking-tight mb-3" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold mb-3" style={{ color: P }}>
                     Prieš ir po dantų protezavimo
                   </h2>
                   <div className="h-1.5 w-20 mx-auto rounded-full" style={{ backgroundColor: S }} />
@@ -404,7 +404,7 @@ export default function DantuProtezavimas() {
 
                   {/* features */}
                   <div className="space-y-7 md:pl-4 lg:pl-8">
-                    <h3 className="text-2xl font-bold" style={{ color: P }}>Grąžiname pasitikėjimą savimi</h3>
+                    <h3 className="text-h3 font-bold" style={{ color: P }}>Grąžiname pasitikėjimą savimi</h3>
                     <div className="space-y-6">
                       {[
                         {
@@ -425,14 +425,14 @@ export default function DantuProtezavimas() {
                       ].map(({ icon, title, desc }, i) => (
                         <div key={i} className="flex gap-4">
                           <div
-                            className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center shadow-sm"
+                            className="flex-shrink-0 w-12 h-12 rounded-card flex items-center justify-center"
                             style={{ backgroundColor: 'white', color: S }}
                           >
                             {icon}
                           </div>
                           <div>
                             <h4 className="font-bold mb-1" style={{ color: P }}>{title}</h4>
-                            <p className="text-slate-600 text-sm">{desc}</p>
+                            <p className="muted text-sm">{desc}</p>
                           </div>
                         </div>
                       ))}
@@ -447,14 +447,14 @@ export default function DantuProtezavimas() {
               KAS YRA DANTŲ PROTEZAVIMAS
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 overflow-hidden" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong overflow-hidden" style={{ backgroundColor: SL }}>
               <div className="grid lg:grid-cols-[1fr_480px]">
                 {/* Text */}
                 <div className="p-7 sm:p-10 lg:p-12 space-y-6">
-                  <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                     Kas yra dantų protezavimas?
                   </h2>
-                  <div className="text-slate-600 leading-relaxed text-lg space-y-5">
+                  <div className="muted leading-relaxed text-lg space-y-5">
                     <p>
                       Dantų protezavimas – tai odontologinė procedūra, kurios metu atkuriami prarasti ar stipriai pažeisti dantys, pasitelkiant įvairius sprendimus. Protezavimo tikslas – sugrąžinti pilnavertę kramtymo funkciją, estetinį vaizdą ir komfortą kasdienėje veikloje.
                     </p>
@@ -482,14 +482,14 @@ export default function DantuProtezavimas() {
               KADA REIKALINGAS
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="kada-reikalingas" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 overflow-hidden" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong overflow-hidden" style={{ backgroundColor: SL }}>
               <div className="grid lg:grid-cols-[1fr_480px]">
                 {/* Text */}
                 <div className="p-7 sm:p-10 lg:p-12 space-y-7">
-                  <h2 className="text-3xl font-extrabold tracking-tight leading-tight" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                     Kada reikalingas dantų protezavimas?
                   </h2>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Dantų protezavimas rekomenduojamas tais atvejais, kai natūralių dantų struktūra nebegali pilnai atlikti savo funkcijos arba kai dantų trūkumas daro įtaką kasdieniam komfortui. Laiku pasirinktas protezavimo sprendimas padeda išvengti tolimesnių burnos sveikatos problemų ir sudėtingesnio gydymo ateityje.
                   </p>
                   <ul className="grid sm:grid-cols-2 gap-3">
@@ -500,18 +500,18 @@ export default function DantuProtezavimas() {
                       'atsirado estetinės problemos, mažinančios pasitikėjimą šypsena',
                       'pasikeitė sąkandis ar juntamas diskomfortas žandikaulio srityje',
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-3 bg-white/60 rounded-2xl px-4 py-3 border border-sky-200/40">
+                      <li key={i} className="flex items-start gap-3 bg-white/60 rounded-card px-4 py-3 border border-hairline-strong">
                         <span
                           className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-white"
                           style={{ backgroundColor: S }}
                         >
                           <CheckIcon className="w-3.5 h-3.5" />
                         </span>
-                        <span className="text-slate-700 text-sm leading-relaxed">{text}</span>
+                        <span className="muted text-sm leading-relaxed">{text}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Tokiais atvejais individualiai suplanuotas ir racionaliai parinktas sprendimas leidžia užtikrinti, kad dantų protezavimas Klaipėdoje būtų ne tik prieinamas, bet ir efektyvus ilgalaikėje perspektyvoje.
                   </p>
                 </div>
@@ -543,7 +543,7 @@ export default function DantuProtezavimas() {
 
                 {/* image */}
                 <div className="order-2 lg:order-1">
-                  <div className="bg-white p-2 rounded-[2rem] shadow-lg">
+                  <div className="bg-white p-2 rounded-image">
                     <img
                       src="/protezavimas-cerec.png"
                       alt="3D CEREC technologija dantų protezavimui"
@@ -555,30 +555,30 @@ export default function DantuProtezavimas() {
                 {/* text */}
                 <div className="order-1 lg:order-2 space-y-7">
                   <h2
-                    className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight"
+                    className="text-h2 font-extrabold"
                     style={{ color: P }}
                   >
                     3D CEREC technologija –{' '}
                     <span style={{ color: S }}>dantis per vieną vizitą</span>
                   </h2>
-                  <p className="text-lg leading-relaxed text-slate-600">
+                  <p className="text-lg leading-relaxed muted">
                     Bangų odontologijos klinikoje dantų protezavimui plačiai taikoma pažangi 3D CEREC technologija, leidžianti pasiekti itin tikslų ir greitą rezultatą. Skaitmeninio skenavimo metu sukuriamas preciziškas dantų modelis, kuris leidžia individualiai pritaikyti kiekvieną restauraciją pagal paciento anatomiją.
                   </p>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div
-                      className="bg-white p-5 rounded-2xl border"
-                      style={{ borderColor: `${S}25` }}
+                      className="bg-white p-5 rounded-card border"
+                      style={{ borderColor: "var(--hairline-strong)" }}
                     >
                       <p className="text-3xl font-extrabold mb-1" style={{ color: S }}>1 val.</p>
-                      <p className="text-sm text-slate-500">Vidutinė procedūros trukmė</p>
+                      <p className="text-sm muted">Vidutinė procedūros trukmė</p>
                     </div>
                     <div
-                      className="bg-white p-5 rounded-2xl border"
-                      style={{ borderColor: `${S}25` }}
+                      className="bg-white p-5 rounded-card border"
+                      style={{ borderColor: "var(--hairline-strong)" }}
                     >
                       <p className="text-3xl font-extrabold mb-1" style={{ color: S }}>100%</p>
-                      <p className="text-sm text-slate-500">Be metalo elementų</p>
+                      <p className="text-sm muted">Be metalo elementų</p>
                     </div>
                   </div>
 
@@ -589,7 +589,7 @@ export default function DantuProtezavimas() {
                       'pagaminti danties protezą vietoje, vos per kelias valandas',
                       'iš karto atlikti galutinį protezavimą, be laikinų vainikėlių',
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-slate-700 leading-relaxed">
+                      <li key={i} className="flex items-start gap-3 text-sm muted leading-relaxed">
                         <span
                           className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-white"
                           style={{ backgroundColor: S }}
@@ -601,7 +601,7 @@ export default function DantuProtezavimas() {
                     ))}
                   </ul>
 
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Ši technologija ne tik sutrumpina gydymo laiką, bet ir leidžia optimizuoti procesą, todėl pacientams gali būti pasiūlytas kokybiškas dantų protezavimas, neprarandant estetikos ar ilgaamžiškumo. CEREC 3D sprendimai ypač vertinami dėl komforto, tikslumo ir galimybės greitai sugrąžinti pilnavertę šypseną.
                   </p>
                 </div>
@@ -613,31 +613,31 @@ export default function DantuProtezavimas() {
               MEDŽIAGOS
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="medziagos" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
             <h2
-              className="text-3xl font-extrabold tracking-tight mb-6"
+              className="text-h2 font-extrabold mb-6"
               style={{ color: P }}
             >
               Iš kokių medžiagų gaminami protezai?
             </h2>
 
-            <p className="text-slate-600 leading-relaxed mb-10 max-w-3xl">
+            <p className="muted leading-relaxed mb-10 max-w-3xl">
               Dantų protezavimo sėkmė priklauso ne tik nuo technologijų, bet ir nuo pasirinktų medžiagų. Bangų odontologijos klinikoje naudojamos pasaulyje pripažintos, patikimos ir estetiškos medžiagos, leidžiančios pasiūlyti sprendimus, atitinkančius tiek funkcinius, tiek estetinius paciento lūkesčius. Tinkamai parinkta medžiaga padeda užtikrinti komfortą, ilgaamžiškumą ir natūralų vaizdą.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
               {/* Cirkonis */}
               <div
-                className="bg-white p-10 rounded-3xl border shadow-sm hover:shadow-xl transition-shadow"
-                style={{ borderColor: `${P}15` }}
+                className="bg-white p-10 rounded-image border transition-shadow"
+                style={{ borderColor: "var(--hairline-strong)" }}
               >
                 <h3
-                  className="text-2xl font-extrabold mb-5 flex items-center gap-3"
+                  className="text-h3 font-bold mb-5 flex items-center gap-3"
                   style={{ color: P }}
                 >
                   <span
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: `${P}0d` }}
+                    className="w-10 h-10 rounded-card flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: "var(--shell)" }}
                   >
                     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: P }}>
                       <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
@@ -645,10 +645,10 @@ export default function DantuProtezavimas() {
                   </span>
                   Cirkonio oksido keramika
                 </h3>
-                <p className="text-slate-600 mb-5 leading-relaxed">
+                <p className="muted mb-5 leading-relaxed">
                   Cirkonio keramika – viena pažangiausių ir patikimiausių medžiagų šiuolaikiniame dantų protezavime. Ji gaminama iš suspaustų kristalų, todėl pasižymi itin dideliu tvirtumu ir atsparumu nusidėvėjimui. Dėl šių savybių cirkonio keramika tinka tiek priekinių, tiek šoninių dantų atkūrimui.
                 </p>
-                <ul className="space-y-3 text-sm text-slate-700">
+                <ul className="space-y-3 text-sm muted">
                   {[
                     'labai tikslus pritaikymas, užtikrinantis komfortą nuo pirmos dienos',
                     'atsparumas apnašoms, spalvos ir formos pokyčiams',
@@ -662,23 +662,23 @@ export default function DantuProtezavimas() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-slate-600 text-sm leading-relaxed mt-5">
+                <p className="muted text-sm leading-relaxed mt-5">
                   Dėl ilgaamžiškumo ir minimalios priežiūros poreikio cirkonio keramika leidžia pasiekti optimalų kainos ir kokybės santykį, todėl dažnai pasirenkama ieškant patikimo ir pigaus dantų protezavimo sprendimo ilgalaikėje perspektyvoje.
                 </p>
               </div>
 
               {/* E-MAX */}
               <div
-                className="bg-white p-10 rounded-3xl border shadow-sm hover:shadow-xl transition-shadow"
-                style={{ borderColor: `${P}15` }}
+                className="bg-white p-10 rounded-image border transition-shadow"
+                style={{ borderColor: "var(--hairline-strong)" }}
               >
                 <h3
-                  className="text-2xl font-extrabold mb-5 flex items-center gap-3"
+                  className="text-h3 font-bold mb-5 flex items-center gap-3"
                   style={{ color: S }}
                 >
                   <span
-                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: `${S}0d` }}
+                    className="w-10 h-10 rounded-card flex items-center justify-center flex-shrink-0"
+                    style={{ backgroundColor: "var(--shell)" }}
                   >
                     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: S }}>
                       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
@@ -686,10 +686,10 @@ export default function DantuProtezavimas() {
                   </span>
                   {wrapName('Bemetalė keramika – E-MAX (Ivoclar Vivadent)')}
                 </h3>
-                <p className="text-slate-600 mb-5 leading-relaxed">
+                <p className="muted mb-5 leading-relaxed">
                   Bemetalė keramika E-MAX ypač vertinama dėl išskirtinės estetikos. Ši porceliano pagrindu sukurta medžiaga pasižymi puikiu šviesos pralaidumu, todėl protezuoti dantys atrodo itin natūraliai. Dėl šios priežasties E-MAX dažniausiai rekomenduojama priekinių, matomiausių dantų atkūrimui.
                 </p>
-                <ul className="space-y-3 text-sm text-slate-700">
+                <ul className="space-y-3 text-sm muted">
                   {[
                     'išlaikomas natūralus spalvos skaidrumas ir blizgesys',
                     'dantys neįgauna matinio atspalvio laikui bėgant',
@@ -703,7 +703,7 @@ export default function DantuProtezavimas() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-slate-600 text-sm leading-relaxed mt-5">
+                <p className="muted text-sm leading-relaxed mt-5">
                   Tinkamai parinkus indikacijas, bemetalė keramika leidžia suderinti aukštą estetiką ir racionalią kainą, todėl gali būti įtraukta į individualų, pacientui pritaikytą protezavimo planą.
                 </p>
               </div>
@@ -715,22 +715,22 @@ export default function DantuProtezavimas() {
               PROTEZAVIMAS ANT IMPLANTŲ
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="implantai" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="flex flex-col md:flex-row gap-10 items-center">
                 {/* text */}
                 <div className="flex-1 space-y-5">
-                  <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                     Protezavimas ant implantų
                   </h2>
-                  <p className="text-slate-600 text-lg leading-relaxed">
+                  <p className="muted text-lg leading-relaxed">
                     Protezavimas ant implantų laikomas vienu pažangiausių dantų atkūrimo būdų, kai prarastų dantų vietoje įtvirtinamos dirbtinės šaknys – implantai, ant kurių vėliau tvirtinami individualiai pagaminti protezai. Šis metodas leidžia atkurti ne tik dantų estetiką, bet ir natūralų kramtymo pojūtį bei stabilumą.
                   </p>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Bangų odontologijos klinikoje protezavimas ant implantų atliekamas naudojant patikimas ir pasaulyje pripažintas sistemas – Straumann® ir Neodent® implantus. Ant implantų tvirtinami protezai gaminami taip, kad būtų vizualiai ir funkciniu požiūriu beveik neatskiriami nuo natūralių dantų. Tai sprendimas, tinkantis tiek vieno danties atkūrimui, tiek kelių ar visų dantų protezavimui.
                   </p>
                   <div
-                    className="p-5 rounded-2xl border-l-4"
-                    style={{ backgroundColor: `${P}0a`, borderLeftColor: P }}
+                    className="p-5 rounded-card border-l-4"
+                    style={{ backgroundColor: "var(--shell)", borderLeftColor: P }}
                   >
                     <p className="font-bold text-sm" style={{ color: P }}>
                       Implantais paremtas protezavimas padeda išvengti gretimų dantų šlifavimo, užtikrina gerą sukandimo stabilumą ir lėtina žandikaulio kaulo nykimą. Nors tai ilgalaikis sprendimas, individualus planavimas ir technologijų taikymas leidžia suderinti aukštą kokybę ir racionalias išlaidas, todėl pacientams gali būti pasiūlytas kokybiškas dantų protezavimas, atitinkantis jų poreikius.
@@ -758,15 +758,15 @@ export default function DantuProtezavimas() {
               PROCESAS
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
             <h2
-              className="text-3xl font-extrabold tracking-tight mb-10"
+              className="text-h2 font-extrabold mb-10"
               style={{ color: P }}
             >
               Kaip vyksta dantų protezavimas klinikoje?
             </h2>
 
-            <p className="text-slate-600 leading-relaxed mb-8 max-w-3xl">
+            <p className="muted leading-relaxed mb-8 max-w-3xl">
               Dantų protezavimas Bangų odontologijos klinikoje atliekamas pagal aiškų ir pacientui suprantamą planą. Visas procesas pradedamas nuo išsamios konsultacijos, kurios metu įvertinama burnos būklė, aptariami paciento lūkesčiai ir parenkamas tinkamiausias protezavimo sprendimas.
             </p>
 
@@ -802,20 +802,20 @@ export default function DantuProtezavimas() {
                 },
               ].map(({ img, title, short, desc }, i) => (
                 <div key={i} className="group">
-                  <div className="overflow-hidden rounded-2xl mb-5">
+                  <div className="overflow-hidden rounded-card mb-5">
                     <img
                       src={img}
                       alt={title}
                       className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <p className="text-sm text-slate-600 sm:hidden">{short}</p>
-                  <p className="text-sm text-slate-600 hidden sm:block">{desc}</p>
+                  <p className="text-sm muted sm:hidden">{short}</p>
+                  <p className="text-sm muted hidden sm:block">{desc}</p>
                 </div>
               ))}
             </div>
 
-            <p className="text-slate-600 leading-relaxed mt-8">
+            <p className="muted leading-relaxed mt-8">
               Toks nuoseklus procesas leidžia užtikrinti, kad protezavimas būtų saugus,
               komfortiškas ir orientuotas į ilgalaikį rezultatą.
             </p>
@@ -826,17 +826,17 @@ export default function DantuProtezavimas() {
               TARNAVIMO LAIKAS
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="tarnaves" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SM }}>
-              <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SM }}>
+              <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                 Kiek laiko tarnauja dantų protezai?
               </h2>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Dantų protezų tarnavimo laikas priklauso nuo kelių svarbių veiksnių – pasirinktų medžiagų, protezavimo technologijos, paciento burnos higienos įpročių ir reguliarios priežiūros. Šiuolaikinė odontologija leidžia sukurti ilgaamžius ir patikimus protezus, kurie, tinkamai prižiūrimi, gali tarnauti daugelį metų.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Didelę reikšmę turi naudojamos medžiagos. Cirkonio oksido keramikos protezai pasižymi itin dideliu tvirtumu ir atsparumu nusidėvėjimui, todėl dažnai tarnauja ilgiau nei tradiciniai sprendimai. Bemetalė keramika E-MAX išsiskiria puikiomis estetinėmis savybėmis ir stabilia spalva, todėl tinkamai parinkta ir prižiūrima taip pat išlaiko gerą būklę ilgą laiką.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Tinkamai suplanuotas ir profesionaliai atliktas protezavimas leidžia pasiekti optimalų kainos ir kokybės santykį. Net ir pasirinkus racionalius sprendimus, dantų protezavimas gali būti ilgaamžis ir patikimas, jei laikomasi specialisto rekomendacijų ir skiriama pakankamai dėmesio priežiūrai.
               </p>
             </div>
@@ -846,23 +846,23 @@ export default function DantuProtezavimas() {
               PO PROTEZAVIMO
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="po-protezavimo" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SL }}>
-              <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SL }}>
+              <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                 Ką svarbu žinoti po protezavimo?
               </h2>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Po dantų protezavimo organizmui reikalingas trumpas adaptacijos laikotarpis. Nors modernūs protezai pritaikomi itin tiksliai, pirmosiomis dienomis gali būti jaučiamas nežymus neįprastas pojūtis ar lengvas diskomfortas – tai natūrali organizmo reakcija, kuri paprastai greitai praeina. Dauguma pacientų prie naujų protezų prisitaiko per kelias dienas ar savaites.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Pirmuoju laikotarpiu rekomenduojama stebėti savo pojūčius kramtant ir kalbant. Jei jaučiamas spaudimas, dirginimas ar pakitęs sąkandis, svarbu apie tai informuoti odontologą – dažnai pakanka nedidelės korekcijos, kad protezai taptų visiškai komfortiški. Reguliarios kontrolės leidžia užtikrinti, jog protezai priglunda tiksliai ir nekelia ilgalaikio diskomforto.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Kasdienė burnos higiena po protezavimo yra itin svarbi. Protezus, kaip ir natūralius dantis, būtina kruopščiai valyti, naudojant tinkamas priemones. Tai padeda išvengti apnašų kaupimosi, dantenų sudirginimo ir užtikrina ilgesnį protezų tarnavimo laiką. Taip pat rekomenduojama laikytis individualių burnos higienos specialisto pateiktų patarimų.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Pirmosiomis dienomis po procedūros patariama vengti labai kieto ar lipnaus maisto, kuris galėtų sukelti papildomą apkrovą. Vėliau, prisitaikius prie protezų, galima palaipsniui grįžti prie įprastos mitybos. Reguliarūs profilaktiniai vizitai leidžia stebėti protezų būklę ir laiku užkirsti kelią galimiems pakitimams.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Laikantis šių rekomendacijų, protezavimas tampa ne tik estetišku, bet ir ilgalaikiu sprendimu, leidžiančiu kasdien jaustis užtikrintai ir patogiai.
               </p>
             </div>
@@ -872,15 +872,15 @@ export default function DantuProtezavimas() {
               MITAI
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
             <h2
-              className="text-3xl font-extrabold tracking-tight mb-10"
+              className="text-h2 font-extrabold mb-10"
               style={{ color: P }}
             >
               Dažniausi mitai apie dantų protezavimą
             </h2>
 
-            <p className="text-slate-600 leading-relaxed mb-8 max-w-3xl">
+            <p className="muted leading-relaxed mb-8 max-w-3xl">
               Dantų protezavimas vis dar apipintas įvairiais mitais, kurie neretai atbaido pacientus nuo laiku priimamų sprendimų. Šiuolaikinė odontologija per pastaruosius metus smarkiai pažengė, todėl daugelis senų įsitikinimų šiandien nebeatitinka realybės.
             </p>
 
@@ -905,24 +905,24 @@ export default function DantuProtezavimas() {
               ].map(({ title, text }, i) => (
                 <div
                   key={i}
-                  className="bg-white p-7 rounded-2xl flex gap-5 shadow-sm"
-                  style={{ border: `1px solid ${P}10` }}
+                  className="bg-white p-7 rounded-card flex gap-5"
+                  style={{ border: "1px solid var(--hairline-strong)" }}
                 >
                   <span
-                    className="flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm mt-0.5"
+                    className="flex-shrink-0 w-9 h-9 rounded-card flex items-center justify-center font-extrabold text-sm mt-0.5"
                     style={{ backgroundColor: SL, color: P }}
                   >
                     #{i + 1}
                   </span>
                   <div>
                     <h4 className="font-bold mb-2 text-lg" style={{ color: P }}>{title}</h4>
-                    <p className="text-sm text-slate-600">{text}</p>
+                    <p className="text-sm muted">{text}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <p className="text-slate-600 leading-relaxed mt-8">
+            <p className="muted leading-relaxed mt-8">
               Mitų paneigimas padeda pacientams priimti sprendimus remiantis faktais, o ne baimėmis, ir drąsiau žengti žingsnį link pilnavertės šypsenos atkūrimo.
             </p>
             </div>
@@ -932,8 +932,8 @@ export default function DantuProtezavimas() {
               KODĖL RINKTIS
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 shadow-soft p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
-              <h2 className="text-3xl font-extrabold tracking-tight mb-8" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <h2 className="text-h2 font-extrabold mb-8" style={{ color: P }}>
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
@@ -950,7 +950,7 @@ export default function DantuProtezavimas() {
                       <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: S }}>
                         #{i + 1}
                       </span>
-                      <p className="text-slate-600 text-lg leading-relaxed">{text}</p>
+                      <p className="muted text-lg leading-relaxed">{text}</p>
                     </div>
                   ))}
                 </div>
@@ -975,7 +975,7 @@ export default function DantuProtezavimas() {
                       <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: S }}>
                         #{i + 3}
                       </span>
-                      <p className="text-slate-600 text-lg leading-relaxed">{text}</p>
+                      <p className="muted text-lg leading-relaxed">{text}</p>
                     </div>
                   ))}
                 </div>
@@ -988,13 +988,13 @@ export default function DantuProtezavimas() {
             <div className="flex flex-wrap gap-3 mt-5">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
               <a
                 href="#kainos"
-                className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-sky-200 text-slate-700 hover:bg-sky-50 transition"
+                className="btn-line"
               >
                 Žiūrėti kainas
               </a>

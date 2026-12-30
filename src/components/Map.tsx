@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext'
 import { useState } from 'react'
 import { CLINIC } from '../data/clinic'
 
@@ -21,13 +22,14 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 )}`
 
 export default function Map() {
+  const isLv = useLang() === 'lv'
   const [loaded, setLoaded] = useState(false)
 
   return (
     <div className="relative h-[360px] w-full overflow-hidden rounded-image bg-shell">
       {loaded ? (
         <iframe
-          title="Žemėlapis"
+          title={isLv ? 'Karte' : 'Žemėlapis'}
           src={CLINIC.mapEmbed}
           className="h-full w-full border-0"
           loading="lazy"
@@ -56,15 +58,15 @@ export default function Map() {
 
           <div className="relative flex flex-wrap gap-3">
             <button type="button" onClick={() => setLoaded(true)} className="btn-ink">
-              Rodyti žemėlapį
+              {isLv ? 'Rādīt karti' : 'Rodyti žemėlapį'}
             </button>
             <a href={mapsHref} target="_blank" rel="noreferrer" className="btn-line">
-              Atidaryti Google Maps
+              {isLv ? 'Atvērt Google Maps' : 'Atidaryti Google Maps'}
             </a>
           </div>
 
           <p className="muted relative text-micro">
-            Žemėlapis įkeliamas iš Google tik jį atvėrus.
+            {isLv ? 'Karte tiek ielādēta no Google tikai pēc atvēršanas.' : 'Žemėlapis įkeliamas iš Google tik jį atvėrus.'}
           </p>
         </div>
       )}

@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -81,12 +81,12 @@ export default function RentgenologiniaiTyrimai() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Rentgenologiniai tyrimai Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų ir žandikaulių ligos dažnai vystosi nepastebimai, o ankstyvose stadijose jų požymiai gali būti
                   nematomi plika akimi. Dėl šios priežasties rentgenologinė diagnostika yra viena svarbiausių
@@ -106,7 +106,7 @@ export default function RentgenologiniaiTyrimai() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -114,13 +114,13 @@ export default function RentgenologiniaiTyrimai() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Rentgenologinių tyrimų kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Rentgenologinio tyrimo kaina priklauso nuo pasirinkto tyrimo tipo ir jo apimties. Tinkamiausią tyrimą
                       parenka gydytojas, atsižvelgdamas į klinikinį poreikį – ar tai būtų dantų skausmo priežasties nustatymas,
                       implantacijos planavimas ar ortodontinio gydymo vertinimas.
@@ -129,15 +129,15 @@ export default function RentgenologiniaiTyrimai() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Rentgenologiniai tyrimai</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Panoraminė rentgeno nuotrauka', '30 €'],
                         ['Kompiuterinė tomografo nuotrauka (3D)', '60 – 100 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -145,7 +145,7 @@ export default function RentgenologiniaiTyrimai() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli rentgenologinio tyrimo Klaipėdoje kaina aptariama konsultacijos metu, atsižvelgiant į konkretų
                   klinikinį poreikį. Skaidri kainodara ir profesionalus požiūris leidžia pacientams jaustis užtikrintai ir
                   priimti informuotą sprendimą.
@@ -158,22 +158,22 @@ export default function RentgenologiniaiTyrimai() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -189,13 +189,13 @@ export default function RentgenologiniaiTyrimai() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -218,9 +218,9 @@ export default function RentgenologiniaiTyrimai() {
           {/* KAS YRA RENTGENOLOGINIAI TYRIMAI */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra rentgenologiniai tyrimai odontologijoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra rentgenologiniai tyrimai odontologijoje?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Rentgenologiniai tyrimai odontologijoje – tai modernūs diagnostikos metodai, leidžiantys gydytojui
                   pamatyti struktūras, kurios nėra matomos įprastos apžiūros metu. Tai vienas svarbiausių diagnostikos
@@ -228,7 +228,7 @@ export default function RentgenologiniaiTyrimai() {
                 </p>
 
                 <div className="space-y-3 my-2">
-                  <p className="font-semibold text-darkblue-700">Rentgenologinio tyrimo metu gaunama informacija apie:</p>
+                  <p className="font-semibold text-ink">Rentgenologinio tyrimo metu gaunama informacija apie:</p>
                   <div className="grid gap-3">
                     {[
                       'dantų šaknų struktūrą ir anatomiją',
@@ -237,11 +237,11 @@ export default function RentgenologiniaiTyrimai() {
                       'uždegiminius procesus prie šaknų ar kaulo audiniuose',
                       'cistas, darinius, retinuotus ar neišdygusius dantis'
                     ].map((text, i) => (
-                      <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                      <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                         <span className="mt-1">
                           <CheckIcon />
                         </span>
-                        <span className="text-slate-700">{text}</span>
+                        <span className="muted">{text}</span>
                       </div>
                     ))}
                   </div>
@@ -268,16 +268,16 @@ export default function RentgenologiniaiTyrimai() {
           {/* INDIKACIJOS */}
           <motion.section id="indikacijos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada reikalingi rentgenologiniai tyrimai?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada reikalingi rentgenologiniai tyrimai?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Rentgenologiniai tyrimai skiriami tada, kai gydytojui būtina tiksliai įvertinti vidines burnos
                 struktūras, kurių neįmanoma nustatyti vizualinės apžiūros metu. Dažnai jie atliekami ne tik esant
                 simptomams, bet ir planuojant gydymą iš anksto.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dažniausios indikacijos:</h3>
+                <h3 className="font-semibold text-ink">Dažniausios indikacijos:</h3>
                 <div className="grid gap-3">
                   {[
                     'dantų skausmas, jautrumas ar spaudimo pojūtis',
@@ -288,23 +288,23 @@ export default function RentgenologiniaiTyrimai() {
                     'traumos, smūgiai ar žandikaulio pažeidimai',
                     'retinuoti, papildomi ar neišdygę dantys',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Labai svarbu tai, kad daugelis dantų patologijų ilgą laiką vystosi be simptomų. Pavyzdžiui,
                 uždegimas prie šaknies gali progresuoti tyliai, kol jau paveikia kaulo audinį.
               </p>
 
               <div className="space-y-3">
-                <h3 className="font-semibold text-darkblue-700">Laiku atliktas rentgenologinis tyrimas leidžia:</h3>
+                <h3 className="font-semibold text-ink">Laiku atliktas rentgenologinis tyrimas leidžia:</h3>
                 <div className="grid gap-3">
                   {[
                     'anksti nustatyti patologijas',
@@ -313,17 +313,17 @@ export default function RentgenologiniaiTyrimai() {
                     'tiksliai suplanuoti implantaciją',
                     'sumažinti komplikacijų riziką',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Dėl šių priežasčių rentgenologinė diagnostika laikoma neatsiejama tiek gydymo, tiek profilaktikos
                 dalimi.
               </p>
@@ -333,9 +333,9 @@ export default function RentgenologiniaiTyrimai() {
           {/* PASLAUGŲ TIPAI */}
           <motion.section id="paslaugu-tipai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokie rentgenologiniai tyrimai atliekami Bangų odontologijos klinikoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokie rentgenologiniai tyrimai atliekami Bangų odontologijos klinikoje?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Bangų odontologijos klinikoje atliekamas platus rentgenologinių tyrimų spektras, leidžiantis tiksliai
                 įvertinti skirtingas klinikines situacijas. Tyrimo metodas parenkamas individualiai, atsižvelgiant į
                 paciento būklę ir planuojamą gydymą.
@@ -343,8 +343,8 @@ export default function RentgenologiniaiTyrimai() {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Dentalinės rentgeno nuotraukos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Dentalinės rentgeno nuotraukos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tai tikslinis vieno ar kelių dantų vaizdas, leidžiantis įvertinti šaknų kanalus, ėduonies
                     pažeidimus, uždegiminius procesus ir kaulo pokyčius aplink konkretų dantį. Šis tyrimas ypač
                     svarbus endodontiniam gydymui.
@@ -352,8 +352,8 @@ export default function RentgenologiniaiTyrimai() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Panoraminės rentgeno nuotraukos (ortopantomogramos)</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Panoraminės rentgeno nuotraukos (ortopantomogramos)</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tai bendras viso žandikaulio vaizdas, kuriame matomi visi dantys, šaknys ir aplinkinės
                     struktūros. Tyrimas dažnai naudojamas implantacijos, protezavimo ar chirurginių procedūrų
                     planavimui.
@@ -361,23 +361,23 @@ export default function RentgenologiniaiTyrimai() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">3D kompiuterinė tomografija (CBCT)</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">3D kompiuterinė tomografija (CBCT)</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tai trimatis vaizdas, leidžiantis itin tiksliai įvertinti kaulo tūrį, tankį, nervų kanalų padėtį
                     bei kitus anatominius ypatumus. Tai vienas svarbiausių tyrimų implantologijoje.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Cefalometriniai tyrimai</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Cefalometriniai tyrimai</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Naudojami ortodontijoje, vertinant žandikaulių santykį, augimo kryptį ir dantų pozicijas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Intraoralinis skenavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Intraoralinis skenavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Skaitmeninis dantų modeliavimas, leidžiantis sukurti itin tikslų 3D burnos vaizdą be tradicinių
                     atspaudų. Naudojamas protezavimui ir ortodontiniam gydymui.
                   </p>
@@ -389,9 +389,9 @@ export default function RentgenologiniaiTyrimai() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekami rentgenologiniai tyrimai?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekami rentgenologiniai tyrimai?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Rentgenologiniai tyrimai Bangų odontologijos klinikoje atliekami pagal aiškią ir nuoseklią eigą,
                 užtikrinant diagnostikos tikslumą ir paciento komfortą. Kiekvienas atvejis vertinamas individualiai,
                 todėl tyrimo eiga gali nežymiai skirtis priklausomai nuo pasirinkto metodo.
@@ -399,45 +399,45 @@ export default function RentgenologiniaiTyrimai() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Paciento informavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Paciento informavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientas supažindinamas su tyrimu, jo tikslu ir eiga. Paaiškinama, kokia informacija bus gauta
                     ir kaip ji bus naudojama gydymo planavimui.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Apsaugos priemonės</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Apsaugos priemonės</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Uždedamos apsauginės priemonės, tokios kaip švininė prijuostė, siekiant maksimaliai sumažinti
                     spinduliuotės poveikį. Šiuolaikinė įranga naudoja itin mažą apšvitą, todėl tyrimas yra saugus.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Tyrimo parinkimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Tyrimo parinkimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Parenkamas tinkamiausias metodas – dentalinė, panoraminė ar 3D nuotrauka – pagal klinikinę
                     situaciją ir diagnostinį poreikį.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Vaizdo fiksavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Vaizdo fiksavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atliekamas greitas skaitmeninis vaizdo fiksavimas, trunkantis vos kelias sekundes. Svarbu
                     išlikti nejudant, kad vaizdas būtų tikslus.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Rezultatų vertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Rezultatų vertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gauti duomenys perduodami gydytojui, kuris juos įvertina ir įtraukia į gydymo planą. Tyrimas
                     atliekamas tik esant medicininei indikacijai, todėl yra pagrįstas ir saugus.
                   </p>
@@ -449,11 +449,11 @@ export default function RentgenologiniaiTyrimai() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką rentgenologiniams tyrimams?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Tiksli diagnostika yra sėkmingo odontologinio gydymo pagrindas, todėl rentgenologinis tyrimas turi
                   būti atliekamas ne tik techniškai kokybiškai, bet ir profesionaliai interpretuojant gautus
@@ -484,11 +484,11 @@ export default function RentgenologiniaiTyrimai() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis rentgenologiniam tyrimui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu Jums reikalingas rentgenologinis tyrimas – ar tai būtų dantų skausmo priežasties nustatymas,
                   implantacijos planavimas ar ortodontinio gydymo vertinimas – kviečiame registruotis konsultacijai Bangų
@@ -506,7 +506,7 @@ export default function RentgenologiniaiTyrimai() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

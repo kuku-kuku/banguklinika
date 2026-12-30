@@ -43,7 +43,7 @@ export function openCookieSettings() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-2xl font-bold text-darkblue-700">{title}</h2>
+      <h2 className="text-h2 font-extrabold text-ink">{title}</h2>
       {children}
     </section>
   )
@@ -64,10 +64,10 @@ export default function SlapukuPolitika() {
       />
 
       <div className="container-narrow py-16 sm:py-24">
-        <div className="max-w-3xl space-y-12 text-slate-600 leading-relaxed">
+        <div className="max-w-3xl space-y-12 muted leading-relaxed">
           <header className="space-y-4">
-            <h1 className="text-4xl sm:text-5xl font-bold text-darkblue-700 tracking-tight">Slapukų politika</h1>
-            <p className="text-sm text-slate-500">Atnaujinta 2026 m. gruodžio 30 d.</p>
+            <h1 className="text-h1 font-black text-ink tracking-tight">Slapukų politika</h1>
+            <p className="text-sm muted">Atnaujinta 2026 m. gruodžio 30 d.</p>
             <p>
               Čia paaiškiname, kokius slapukus naudoja Bangų odontologijos klinikos svetainė banguklinika.lt, kam jie skirti ir kaip
               galite valdyti savo pasirinkimą.
@@ -89,14 +89,14 @@ export default function SlapukuPolitika() {
             <div className="space-y-10 pt-3">
               {GROUPS.map((g) => (
                 <div key={g.title}>
-                  <h3 className="text-lg font-semibold text-darkblue-700">{g.title}</h3>
+                  <h3 className="text-lg font-semibold text-ink">{g.title}</h3>
                   <p className="mt-1">{g.description}</p>
                   <ul className="mt-4 space-y-3">
                     {g.cookies.map((c) => (
-                      <li key={c.name} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-                        <p className="font-mono text-sm font-semibold text-darkblue-700 break-words">{c.name}</p>
+                      <li key={c.name} className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                        <p className="font-mono text-sm font-semibold text-ink break-words">{c.name}</p>
                         <p className="mt-1">{c.purpose}</p>
-                        <p className="mt-2 text-sm text-slate-500">
+                        <p className="mt-2 text-sm muted">
                           Teikėjas: {c.provider}. Galioja: {c.duration}.
                         </p>
                       </li>
@@ -114,11 +114,11 @@ export default function SlapukuPolitika() {
             </p>
             <p>
               „Google“ ir „Meta“ duomenis gali tvarkyti ir už Europos ekonominės erdvės ribų. Daugiau informacijos:{' '}
-              <a className="text-brand underline" href="https://policies.google.com/privacy?hl=lt" target="_blank" rel="noopener noreferrer">
+              <a className="text-tide-text underline" href="https://policies.google.com/privacy?hl=lt" target="_blank" rel="noopener noreferrer">
                 „Google“ privatumo politika
               </a>
               ,{' '}
-              <a className="text-brand underline" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">
+              <a className="text-tide-text underline" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">
                 „Meta“ privatumo politika
               </a>
               .
@@ -130,7 +130,7 @@ export default function SlapukuPolitika() {
               Sutikimą galite bet kada pakeisti arba atšaukti. Slapukus taip pat galite ištrinti arba blokuoti savo
               naršyklės nustatymuose.
             </p>
-            <button type="button" onClick={openCookieSettings} className="btn btn-primary rounded-full">
+            <button type="button" onClick={openCookieSettings} className="btn-ink">
               Keisti slapukų nustatymus
             </button>
           </Section>
@@ -138,8 +138,8 @@ export default function SlapukuPolitika() {
           <Section title="Kontaktai">
             <p>
               Jei turite klausimų dėl slapukų, susisiekite su mumis: {CLINIC.name}, {CLINIC.address}, el. paštas{' '}
-              <a className="text-brand underline" href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a>, tel.{' '}
-              <a className="text-brand underline" href={`tel:${CLINIC.phone}`}>{CLINIC.phone}</a>.
+              <a className="text-tide-text underline" href={`mailto:${CLINIC.email}`}>{CLINIC.email}</a>, tel.{' '}
+              <a className="text-tide-text underline" href={`tel:${CLINIC.phone}`}>{CLINIC.phone}</a>.
             </p>
           </Section>
         </div>

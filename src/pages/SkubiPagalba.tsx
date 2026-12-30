@@ -18,12 +18,12 @@ const item = {
 
 // UI helper klasės
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -76,12 +76,12 @@ export default function SkubiPagalba() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Skubi odontologinė pagalba Klaipėdoje
             </h1>
 
             <div className={`mb-8`}>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Staigus danties skausmas ar netikėtai atsiradusi burnos problema gali stipriai sutrikdyti kasdienį gyvenimą.
                   Tokiais atvejais svarbiausia yra kuo greičiau kreiptis į odontologą, kuris gali nustatyti skausmo priežastį ir
@@ -103,7 +103,7 @@ export default function SkubiPagalba() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -117,11 +117,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kada reikalinga skubi odontologinė pagalba?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Skubi odontologinė pagalba reikalinga tuomet, kai burnos ertmėje atsiranda staigių simptomų, kurių negalima
                   ignoruoti. Dažniausiai pacientai kreipiasi dėl stipraus danties skausmo, patinimo, infekcijos ar traumos.
@@ -144,11 +144,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Nuo ko priklauso skubios odontologinės pagalbos kaina?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Skubios odontologinės pagalbos kaina gali skirtis priklausomai nuo kelių svarbių veiksnių. Pirmiausia ji
                   priklauso nuo problemos sudėtingumo ir reikalingo gydymo tipo. Pavyzdžiui, paprastas danties plombavimas gali
@@ -176,22 +176,22 @@ export default function SkubiPagalba() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -207,13 +207,13 @@ export default function SkubiPagalba() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Odeta-light.jpg"
                     alt="Odeta Balsienė – odontologė Bangų klinikoje"
@@ -240,11 +240,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Dažniausios situacijos, kai reikalinga skubi pagalba
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Skubi odontologinė pagalba dažniausiai reikalinga tuomet, kai atsiranda netikėti simptomai ar burnos ertmės
                 pažeidimai, kurių negalima atidėti. Tokiose situacijose svarbu kuo greičiau kreiptis į odontologą, nes ankstyvas
                 gydymas dažnai padeda išvengti rimtesnių komplikacijų.
@@ -278,8 +278,8 @@ export default function SkubiPagalba() {
                   },
                 ].map((s, i) => (
                   <div key={i} className={innerCard}>
-                    <h3 className="font-bold text-darkblue-700 mb-2">{s.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{s.text}</p>
+                    <h3 className="font-bold text-ink mb-2">{s.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{s.text}</p>
                   </div>
                 ))}
               </div>
@@ -293,11 +293,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl nereikėtų atidėlioti vizito pas odontologą?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Daugelis žmonių linkę atidėti vizitą pas odontologą, tikėdamiesi, kad skausmas praeis savaime. Tačiau
                   dažniausiai tai tik laikinas palengvėjimas, o pati problema išlieka ir gali progresuoti.
@@ -327,11 +327,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip vyksta skubios pagalbos vizitas?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Skubios odontologinės pagalbos vizitas pirmiausia skirtas greitai nustatyti problemos priežastį ir sumažinti
                 paciento patiriamą skausmą. Bangų odontologijos klinikoje kiekviena situacija vertinama individualiai, todėl
                 gydytojai stengiasi kuo greičiau suteikti reikalingą pagalbą ir parinkti tinkamiausią gydymo sprendimą.
@@ -339,33 +339,33 @@ export default function SkubiPagalba() {
 
               <div className="grid gap-6 md:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Pirminė apžiūra ir diagnostika</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Pirminė apžiūra ir diagnostika</h3>
+                  <p className="text-sm muted">
                     Odontologas atlieka burnos ertmės apžiūrą ir įvertina simptomus. Jei reikia, atliekamas rentgeno tyrimas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Skausmo malšinimas</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Skausmo malšinimas</h3>
+                  <p className="text-sm muted">
                     Pirmiausia imamasi priemonių skausmui sumažinti – vietinė nejautra ar kitos procedūros.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Problemos sprendimas</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Problemos sprendimas</h3>
+                  <p className="text-sm muted">
                     Atliekama reikalinga procedūra arba laikinas gydymas, kuris stabilizuoja būklę iki planinio gydymo.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Tolimesnio gydymo planas</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Tolimesnio gydymo planas</h3>
+                  <p className="text-sm muted">
                     Sudaromas tolimesnio gydymo planas, padedantis išspręsti problemą galutinai ir užtikrinti ilgalaikę burnos sveikatą.
                   </p>
                 </div>
@@ -380,11 +380,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip sumažinti dantų skausmą iki vizito pas odontologą?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Staigus dantų skausmas gali būti labai nemalonus, todėl daugelis pacientų ieško būdų, kaip palengvinti būklę
                   iki apsilankymo pas odontologą. Nors namų priemonės negali išspręsti pagrindinės problemos priežasties, jos gali
@@ -398,16 +398,16 @@ export default function SkubiPagalba() {
                     'Jei atsirado patinimas, laikyti šaltą kompresą išorinėje žando pusėje.',
                     'Naudoti gydytojo rekomenduotus skausmą malšinančius vaistus.',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    <span className="font-semibold text-darkblue-700">Svarbu:</span>{' '}
+                <div className="mt-4 rounded-card border border-hairline-strong bg-white p-4">
+                  <p className="text-sm muted leading-relaxed">
+                    <span className="font-semibold text-ink">Svarbu:</span>{' '}
                     Tai tik laikinieji sprendimai. Kuo anksčiau nustatoma dantų skausmo priežastis, tuo paprastesnis ir greitesnis
                     gali būti gydymas.
                   </p>
@@ -423,11 +423,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ką daryti patyrus danties traumą?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Danties trauma gali įvykti dėl įvairių priežasčių – sporto, nelaimingo atsitikimo ar stipraus smūgio. Tokiose
                   situacijose labai svarbu greitai ir teisingai reaguoti, nes nuo to dažnai priklauso, ar pavyks išsaugoti
@@ -461,11 +461,11 @@ export default function SkubiPagalba() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis odontologijos kliniką skubiai pagalbai, svarbiausia yra profesionalumas, patirtis ir greita reakcija.
                   Bangų odontologijos klinikoje pacientams teikiama kvalifikuota pagalba, orientuota į greitą problemos sprendimą
@@ -489,11 +489,11 @@ export default function SkubiPagalba() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis skubiai odontologinei pagalbai Bangų klinikoje
               </h2>
 
-              <p className="text-slate-700 max-w-3xl leading-relaxed mb-8">
+              <p className="muted max-w-3xl leading-relaxed mb-8">
                 Jei jaučiate stiprų danties skausmą, pastebėjote patinimą ar patyrėte danties traumą, svarbu nedelsti ir kuo
                 greičiau kreiptis į specialistus. Laiku suteikta skubi odontologinė pagalba gali padėti sumažinti skausmą,
                 sustabdyti uždegimą ir išsaugoti natūralius dantis.
@@ -506,7 +506,7 @@ export default function SkubiPagalba() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

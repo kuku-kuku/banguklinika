@@ -17,7 +17,7 @@ function RelatedCard({ to, label }: { to: string; label: string }) {
   return (
     <Link
       to={to}
-      className="group relative flex h-full min-h-[92px] items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[#043F42]/12 bg-white px-5 py-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0ABBB5]/50 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0ABBB5]"
+      className="group relative flex h-full min-h-[92px] items-center justify-between gap-3 overflow-hidden rounded-card border border-hairline-strong bg-white px-5 py-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-tide focus:outline-none focus-visible:ring-2 focus-visible:ring-tide-text"
     >
       <img
         src="/Asset 53@2x.png"
@@ -26,10 +26,10 @@ function RelatedCard({ to, label }: { to: string; label: string }) {
         draggable={false}
         className="pointer-events-none absolute -bottom-6 -right-6 h-24 w-24 select-none opacity-[0.08] transition-opacity duration-300 group-hover:opacity-[0.16]"
       />
-      <span className="relative z-10 text-[15px] font-semibold leading-snug text-[#043F42] transition-colors duration-200 group-hover:text-[#0ABBB5]">
+      <span className="relative z-10 text-[15px] font-semibold leading-snug text-ink transition-colors duration-200 group-hover:text-tide-text">
         {label}
       </span>
-      <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F4F5F4] text-[#043F42] transition-all duration-300 group-hover:bg-[#0ABBB5] group-hover:text-white">
+      <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-shell text-ink transition-all duration-300 group-hover:bg-tide group-hover:text-ink">
         <ArrowIcon />
       </span>
     </Link>
@@ -41,10 +41,10 @@ function ServiceRow({ to, label }: { to: string; label: string }) {
   return (
     <Link
       to={to}
-      className="group flex items-center justify-between gap-3 border-b border-[#043F42]/10 py-3 pr-1 text-[15px] font-medium text-[#043F42] transition-colors duration-200 hover:text-[#0ABBB5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0ABBB5] sm:py-3.5"
+      className="group flex items-center justify-between gap-3 border-b border-hairline-strong py-3 pr-1 text-[15px] font-medium text-ink transition-colors duration-200 hover:text-tide-text focus:outline-none focus-visible:ring-2 focus-visible:ring-tide-text sm:py-3.5"
     >
       <span className="leading-snug">{label}</span>
-      <ArrowIcon className="h-4 w-4 shrink-0 text-[#043F42]/25 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#0ABBB5]" />
+      <ArrowIcon className="h-4 w-4 shrink-0 muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-tide-text" />
     </Link>
   )
 }
@@ -120,15 +120,15 @@ export default function RelatedServices({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-          className="rounded-3xl border border-[#043F42]/10 bg-[#F4F5F4] p-5 sm:p-7"
+          className="rounded-image border border-hairline-strong bg-shell p-5 sm:p-7"
         >
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-xl font-bold tracking-tight text-[#043F42] sm:text-2xl">
+            <h2 className="text-h3 font-extrabold">
               {relatedTitle ?? t.related}
             </h2>
             {parent && !isMain && (
-              <p className="text-sm text-slate-500">
-                {t.category} <span className="font-semibold text-[#043F42]">{parent.label}</span>
+              <p className="text-sm muted">
+                {t.category} <span className="font-semibold text-ink">{parent.label}</span>
               </p>
             )}
           </div>
@@ -158,15 +158,15 @@ export default function RelatedServices({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-          className={`rounded-3xl border border-[#043F42]/10 bg-white p-5 sm:p-7 ${related.length > 0 ? 'mt-4' : ''}`}
+          className={`rounded-image border border-hairline-strong bg-paper p-5 sm:p-7 ${related.length > 0 ? 'mt-4' : ''}`}
         >
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-xl font-bold tracking-tight text-[#043F42] sm:text-2xl">
+            <h2 className="text-h3 font-extrabold">
               {allTitle ?? t.all}
             </h2>
             <Link
               to={t.allHref}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0ABBB5] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-tide-text hover:underline"
             >
               {t.allLink}
               <ArrowIcon className="h-3.5 w-3.5" />
@@ -216,7 +216,7 @@ export default function RelatedServices({
             <button
               type="button"
               onClick={() => setExpanded(v => !v)}
-              className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#043F42]/15 px-4 py-2.5 text-sm font-semibold text-[#043F42] transition hover:border-[#0ABBB5] hover:text-[#0ABBB5] sm:hidden"
+              className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-hairline-strong px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-tide hover:text-tide-text sm:hidden"
               aria-expanded={expanded}
             >
               {expanded ? t.showLess : t.showAll(hiddenCount)}

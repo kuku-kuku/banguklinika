@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -81,12 +81,12 @@ export default function DantuHigienaVaikams() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų higiena vaikams Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Vaikų dantų priežiūra yra svarbi nuo pat pirmųjų dantų išdygimo. Nors pieniniai dantys yra
                   laikini, jų būklė turi tiesioginės įtakos kramtymo funkcijai, kalbos raidai, nuolatinių dantų
@@ -106,7 +106,7 @@ export default function DantuHigienaVaikams() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -114,27 +114,27 @@ export default function DantuHigienaVaikams() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantų higienos vaikams kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Dantų higienos vaikams kaina priklauso nuo vaiko amžiaus, burnos būklės ir procedūros apimties. Prieš atliekant procedūrą visuomet įvertinama burnos ertmės būklė ir parenkamas jauniausiam pacientui tinkamiausias priežiūros planas.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Vaikų dantų higiena</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Dantų higiena vaikams', 'nuo 70 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -142,7 +142,7 @@ export default function DantuHigienaVaikams() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli dantų higienos vaikams Klaipėdoje kaina aptariama vizito metu, atsižvelgiant į konkrečią klinikinę situaciją. Skaidri kainodara ir individualus dėmesys leidžia tėvams jaustis ramiai, o vaikams – saugiai.
                 </p>
               </div>
@@ -153,22 +153,22 @@ export default function DantuHigienaVaikams() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -184,13 +184,13 @@ export default function DantuHigienaVaikams() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -213,9 +213,9 @@ export default function DantuHigienaVaikams() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra vaikų dantų higiena ir kodėl ji svarbi?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra vaikų dantų higiena ir kodėl ji svarbi?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vaikų dantų higiena – tai profesionali profilaktinė procedūra, kurios metu nuo dantų paviršių
                   pašalinamos minkštosios apnašos, pigmentiniai nešvarumai bei, esant poreikiui, pradiniai dantų
@@ -246,15 +246,15 @@ export default function DantuHigienaVaikams() {
           {/* VIZITO DAŽNIS */}
           <motion.section id="daznis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada vaikui reikalinga profesionali burnos higiena?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada vaikui reikalinga profesionali burnos higiena?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Profesionali burnos higiena vaikams rekomenduojama nuo to momento, kai susiformuoja pilnas
                 pieninių dantų sąkandis, dažniausiai apie 2–3 metų amžių, tačiau poreikis vertinamas individualiai.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dažniausiai ši procedūra reikalinga, kai:</h3>
+                <h3 className="font-semibold text-ink">Dažniausiai ši procedūra reikalinga, kai:</h3>
                 <div className="grid gap-3">
                   {[
                     'ant dantų matomos gelsvos, rusvos ar tamsios apnašos',
@@ -264,17 +264,17 @@ export default function DantuHigienaVaikams() {
                     'nešiojami ortodontiniai aparatai',
                     'dantys greitai „apsineša“ apnašomis nepaisant higienos',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vaikų burnos higiena taip pat tampa ypač svarbi keičiantis sąkandžiui, kai pradeda dygti
                   nuolatiniai dantys. Šiuo laikotarpiu emalis yra jautresnis, o apnašų kaupimasis gali greitai
@@ -291,9 +291,9 @@ export default function DantuHigienaVaikams() {
           {/* KAIP VYKSTA */}
           <motion.section id="paslaugos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekama vaikų dantų higiena klinikoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekama vaikų dantų higiena klinikoje?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Vaikų dantų higiena Bangų odontologijos klinikoje atliekama nuosekliai, užtikrinant vaiko
                 komfortą ir emocinį saugumą kiekviename etape. Procedūra pritaikoma pagal vaiko amžių,
                 bendradarbiavimą ir apnašų kiekį.
@@ -301,9 +301,9 @@ export default function DantuHigienaVaikams() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Burnos būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Burnos būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atliekama dantų ir dantenų apžiūra, įvertinamas apnašų kiekis, emalio būklė bei galimi
                     ėduonies rizikos veiksniai. Esant poreikiui, naudojami specialūs indikatoriai, parodantys
                     apnašų kaupimosi zonas.
@@ -311,27 +311,27 @@ export default function DantuHigienaVaikams() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Apnašų pašalinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Apnašų pašalinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Švelniai pašalinamos minkštosios ir, jei reikia, kietesnės apnašos. Vaikams taikomi saugūs,
                     amžiui pritaikyti metodai, vengiant bet kokio diskomforto.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dantų poliravimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Dantų poliravimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Dantų paviršiai poliruojami specialiomis priemonėmis, kad būtų sumažintas apnašų kaupimosi
                     greitis ir atkurta natūrali emalio švara.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Fluoravimo ir profilaktikos rekomendacijos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Fluoravimo ir profilaktikos rekomendacijos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Esant poreikiui, atliekamas emalio stiprinimas fluoro preparatais. Tėvams suteikiamos
                     individualios rekomendacijos dėl dantų pastos pasirinkimo, valymo technikos ir tarpdančių
                     priežiūros.
@@ -339,9 +339,9 @@ export default function DantuHigienaVaikams() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Įpročių formavimo konsultacija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Įpročių formavimo konsultacija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Paaiškinama, kaip taisyklingai prižiūrėti vaikų dantis kasdien, kokių klaidų vengti ir kaip
                     sumažinti ėduonies riziką ilgalaikėje perspektyvoje.
                   </p>
@@ -353,9 +353,9 @@ export default function DantuHigienaVaikams() {
           {/* SAUGUMAS */}
           <motion.section id="saugumas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ar vaikų dantų higiena yra saugi ir kaip jai pasiruošti?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ar vaikų dantų higiena yra saugi ir kaip jai pasiruošti?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vaikų dantų higiena yra visiškai saugi, neskausminga ir neinvazinė procedūra, kai ji atliekama
                   laikantis odontologinių standartų ir pritaikant metodus pagal vaiko amžių. Dažniausiai vaikai
@@ -383,11 +383,11 @@ export default function DantuHigienaVaikams() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis vaikų dantų higienos paslaugą svarbiausia yra ne tik procedūros kokybė, bet ir
                   patirtis, kurią vaikas įgyja jos metu. Bangų odontologijos klinikoje dantų higiena vaikams
@@ -413,11 +413,11 @@ export default function DantuHigienaVaikams() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis dantų higienai vaikams Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu norite pasirūpinti savo vaiko burnos sveikata nuo pat mažens, kviečiame registruotis dantų higienos
                   vizitui Bangų odontologijos klinikoje. Vizito metu bus įvertinta vaiko burnos būklė, atliktas apnašų
@@ -435,7 +435,7 @@ export default function DantuHigienaVaikams() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P = '#002045'
-const S = '#006b5f'
-const SL = '#ecf5fb'
+const P = 'var(--ink)'
+const S = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -114,11 +114,11 @@ export default function ZobuBalinesanaArLampuLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Zobu balināšana ar lampu Klaipēdā
             </h1>
 
-            <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+            <div className="prose prose-slate max-w-none muted leading-relaxed space-y-4">
               <p>
                 Zobu krāsa laika gaitā var mainīties dabisku novecošanās procesu, kafijas, tējas, tabakas,
                 pigmentējošu pārtikas produktu vai citu ikdienas paradumu dēļ. Toni ietekmē ne tikai uz zobu
@@ -137,13 +137,13 @@ export default function ZobuBalinesanaArLampuLv() {
             <div className="flex flex-wrap gap-3 mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
               <a
                 href="#kainos"
-                className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-brand/20 text-darkblue-700 hover:bg-brand-50 transition"
+                className="btn-line"
               >
                 Skatīt cenu
               </a>
@@ -152,12 +152,12 @@ export default function ZobuBalinesanaArLampuLv() {
 
           {/* KAINA */}
           <motion.section id="kainos" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="mb-8">
-                <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                   Zobu balināšanas ar lampu cena
                 </h2>
-                <p className="text-slate-600">
+                <p className="muted">
                   Zobu balināšanas ar LED lampu cena ir atkarīga no izmantotās sistēmas, procedūras apjoma
                   un pirms balināšanas nepieciešamās sagatavošanas. Precīza cena tiek norādīta pēc mutes
                   stāvokļa novērtēšanas.
@@ -166,21 +166,21 @@ export default function ZobuBalinesanaArLampuLv() {
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div
-                  className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all"
-                  style={{ borderColor: S }}
+                  className="bg-white p-6 sm:p-8 rounded-image border transition-all"
+                  style={{ borderColor: 'var(--hairline-strong)' }}
                 >
                   <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>
                     Kabineta balināšana ar lampu
                   </h3>
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-hairline">
                     {[['Zobu balināšana ar LED lampu', '270 €']].map(([name, price], i) => (
                       <div key={i} className="flex justify-between items-center py-2.5">
-                        <span className="text-slate-600 text-sm">{name}</span>
+                        <span className="muted text-sm">{name}</span>
                         <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                       </div>
                     ))}
                   </div>
-                  <p className="text-slate-500 text-xs mt-4">
+                  <p className="muted text-xs mt-4">
                     Ja nepieciešams, pirms balināšanas var tikt ieteikta profesionāla mutes higiēna vai cita
                     sagatavošanas ārstēšana — tā tiek maksāta atsevišķi.
                   </p>
@@ -191,24 +191,24 @@ export default function ZobuBalinesanaArLampuLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja jums ir jautājumi vai vēlaties uzzināt vairāk par zobu balināšanu ar lampu, aicinām
                     pierakstīties konsultācijai. Vizītes laikā mēs novērtēsim jūsu zobu stāvokli, atbildēsim
                     uz interesējošajiem jautājumiem un palīdzēsim izprast visu procedūras gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Mēs tiecamies, lai katrs pacients justos droši — no pirmās konsultācijas līdz galīgajam
                     rezultātam.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais novērtējums',
                         'tiek apspriesti iespējamie balināšanas risinājumi',
@@ -224,12 +224,12 @@ export default function ZobuBalinesanaArLampuLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
@@ -250,10 +250,10 @@ export default function ZobuBalinesanaArLampuLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas ir zobu balināšana ar lampu?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu balināšana ar lampu ir zobārstniecības klīnikā veikta estētiska procedūra. Uz dabīgo
                   zobu virsmas tiek uzklāts profesionālai lietošanai paredzēts balinošs līdzeklis, kura
@@ -283,11 +283,11 @@ export default function ZobuBalinesanaArLampuLv() {
           {/* KAM TINKA */}
           <motion.section id="kam-tinka" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kam ir piemērota zobu balināšana ar lampu?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Zobu balināšana ar LED lampu var būt piemērota pacientiem, kuri vēlas paspilgtināt dabīgo
                   zobu krāsu ar klīnikā veiktu procedūru. Tā visbiežāk tiek apsvērta, kad zobi ir kļuvuši
@@ -305,7 +305,7 @@ export default function ZobuBalinesanaArLampuLv() {
                 </p>
               </div>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">
+              <h3 className="font-semibold text-ink mb-4">
                 Procedūru var būt nepieciešams atlikt vai izvēlēties citu risinājumu, ja:
               </h3>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -317,14 +317,14 @@ export default function ZobuBalinesanaArLampuLv() {
                   'paciente ir grūtniece vai baro bērnu ar krūti',
                   'tiek gaidīts, ka mainīsies plombu, kronīšu vai laminātu krāsa',
                 ].map((t, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1"><CheckIcon /></span>
-                    <span className="text-slate-700">{t}</span>
+                    <span className="muted">{t}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Ja ir kļuvis tumšāks viens iepriekš ar sakņu kanāliem ārstēts zobs, ārējā zobu balināšana ar
                 lampu var nesniegt vienmērīgu rezultātu. Šādā gadījumā var tikt apsvērta iekšējā zoba
                 balināšana vai cita estētiskā ārstēšana.
@@ -335,10 +335,10 @@ export default function ZobuBalinesanaArLampuLv() {
           {/* PROCEDURA */}
           <motion.section id="procedura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kā notiek zobu balināšana ar lampu?
               </h2>
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Precīza procedūras gaita un ilgums ir atkarīgs no izmantotās balināšanas sistēmas, gēla
                 aplikāciju skaita, sagatavošanas un pacienta reakcijas.
               </p>
@@ -346,14 +346,14 @@ export default function ZobuBalinesanaArLampuLv() {
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {steps.map((s) => (
                   <div key={s.n} className={innerCard}>
-                    <div className="text-4xl font-bold text-brand/20 mb-2">{s.n}</div>
-                    <h3 className="font-bold text-darkblue-700 mb-2">{s.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{s.text}</p>
+                    <div className="text-h2 font-black text-tide-text mb-2">{s.n}</div>
+                    <h3 className="font-bold text-ink mb-2">{s.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{s.text}</p>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Dažiem pacientiem vienas procedūras rezultāta pietiek. Citos gadījumos var tikt apsvērta
                 papildu kabineta vai uzturošā balināšana ar individuālām kapām.
               </p>
@@ -363,10 +363,10 @@ export default function ZobuBalinesanaArLampuLv() {
           {/* PO PROCEDŪROS */}
           <motion.section id="po-procedūros" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas ir svarīgi zināt pēc zobu balināšanas?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pēc procedūras var parādīties īslaicīgs zobu jutīgums pret aukstumu, siltumu vai gaisu. Tā
                   intensitāte un ilgums ir individuāls. Ja jutīgums ir izteikts, speciālists var ieteikt
@@ -396,10 +396,10 @@ export default function ZobuBalinesanaArLampuLv() {
           {/* KODĖL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Profesionāla zobu balināšana būtu jāveic tikai pēc mutes stāvokļa un pacienta estētisko
                   gaidu izvērtēšanas. Bangų zobārstniecības klīnikā vispirms tiek noteikts, vai zobu
@@ -432,16 +432,16 @@ export default function ZobuBalinesanaArLampuLv() {
           {/* FINAL CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Pierakstieties zobu balināšanas procedūrai
               </h2>
-              <p className="text-slate-700 max-w-3xl leading-relaxed mb-6">
+              <p className="muted max-w-3xl leading-relaxed mb-6">
                 Vizītes laikā tiks novērtēts jūsu mutes stāvoklis, apspriestas iespējamās balināšanas
                 iespējas un plānota individuāla procedūras gaita.
               </p>
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

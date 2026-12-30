@@ -17,16 +17,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -77,12 +77,12 @@ export default function GydymasIconSistema() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Gydymas „ICON“ sistema Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Gydymas „ICON“ sistema – tai mikroinvazinis dantų emalio pažeidimų gydymo metodas, taikomas
                   ankstyvam, ertmės dar nesudariusiam kariesui ir tam tikroms baltoms emalio dėmėms koreguoti.
@@ -106,7 +106,7 @@ export default function GydymasIconSistema() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -114,13 +114,13 @@ export default function GydymasIconSistema() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Gydymo „ICON“ sistema kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       „ICON“ sistemos kaina nustatoma individualiai, atsižvelgiant į gydymo apimtį ir papildomos
                       diagnostikos poreikį.
                     </p>
@@ -128,14 +128,14 @@ export default function GydymasIconSistema() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Gydymas „ICON“ sistema</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['1 dantis', 'nuo 80 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -143,7 +143,7 @@ export default function GydymasIconSistema() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli gydymo „ICON“ sistema Klaipėdoje kaina aptariama individualios konsultacijos metu,
                   atsižvelgiant į konkrečią klinikinę situaciją.
                 </p>
@@ -153,24 +153,24 @@ export default function GydymasIconSistema() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis
                     konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime
                     į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios
                     konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -186,12 +186,12 @@ export default function GydymasIconSistema() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -211,9 +211,9 @@ export default function GydymasIconSistema() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra gydymas „ICON“ sistema?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra gydymas „ICON“ sistema?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   „ICON“ sistema odontologijoje naudojama danties emalio infiltracijai. Procedūros metu paruošiamas
                   pažeisto emalio paviršius, o į jo mikroporas įvedama mažo klampumo dervinė medžiaga. Ji prasiskverbia
@@ -240,16 +240,16 @@ export default function GydymasIconSistema() {
           {/* KADA REKOMENDUOJAMAS */}
           <motion.section id="kada-rekomenduojamas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada rekomenduojamas gydymas „ICON“ sistema?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada rekomenduojamas gydymas „ICON“ sistema?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 „ICON“ sistema dantims gali būti rekomenduojama tuomet, kai emalio paviršius dar nėra suiręs ir nėra
                 susiformavusi aiški karieso ertmė. Gydytojas įvertina pažeidimo vietą, gylį ir aktyvumą bei nustato,
                 ar infiltracinė medžiaga galės pasiekti porėtą emalio sritį.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Gydymas gali būti svarstomas, kai:</h3>
+                <h3 className="font-semibold text-ink">Gydymas gali būti svarstomas, kai:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -260,15 +260,15 @@ export default function GydymasIconSistema() {
                     'siekiama išvengti ankstyvo danties gręžimo',
                     'emalio pakitimo struktūra tinkama infiltracijai'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Tarpdančių kariesui nustatyti gali būti reikalingas radiologinis tyrimas, nes tokio pažeidimo ne
                   visada galima pastebėti klinikinės apžiūros metu. Jei paviršius jau įgriuvęs, susiformavusi ertmė
@@ -286,9 +286,9 @@ export default function GydymasIconSistema() {
           {/* PRIVALUMAI */}
           <motion.section id="privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokie yra gydymo „ICON“ sistema privalumai ir ribos?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokie yra gydymo „ICON“ sistema privalumai ir ribos?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vienas svarbiausių šio metodo privalumų – galimybė tinkamais atvejais gydyti pažeidimą be gręžimo ir
                   išsaugoti sveikus danties audinius. Kadangi nereikia formuoti ertmės plombai, gydymas yra
@@ -321,60 +321,60 @@ export default function GydymasIconSistema() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekamas gydymas „ICON“ sistema klinikoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekamas gydymas „ICON“ sistema klinikoje?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Gydymas „ICON“ sistema Bangų odontologijos klinikoje atliekamas keliais nuosekliais etapais.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dantų būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Dantų būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atliekama klinikinė apžiūra ir, jei reikia, radiologinis tyrimas. Įvertinamas pažeidimo gylis,
                     paviršiaus vientisumas ir galimos gydymo alternatyvos.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gydomos vietos paruošimas ir izoliavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Gydomos vietos paruošimas ir izoliavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Danties paviršius nuvalomas, o gydoma sritis izoliuojama nuo seilių ir drėgmės. Tam gali būti
                     naudojamas koferdamas ar kitos izoliavimo priemonės.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Emalio paviršiaus paruošimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Emalio paviršiaus paruošimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ant gydomos vietos užtepama speciali medžiaga, padedanti atverti porėtą pažeisto emalio struktūrą.
                     Paviršius nuplaunamas ir kruopščiai išsausinamas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Infiltracinės medžiagos įvedimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Infiltracinės medžiagos įvedimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ant paruošto paviršiaus užtepamas mažo klampumo infiltrantas. Medžiagai leidžiama prasiskverbti į
                     emalio mikroporas, o jos perteklius pašalinamas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Medžiagos sukietinimas ir rezultato įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Medžiagos sukietinimas ir rezultato įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Infiltracinė medžiaga sukietinama odontologine lempa. Prireikus aplikacija kartojama, o procedūros
                     pabaigoje danties paviršius nupoliruojamas ir įvertinamas rezultatas.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mt-6">
+              <div className="space-y-4 muted leading-relaxed mt-6">
                 <p>
                   Kadangi dažniausiai nereikia gręžti danties audinių, vietinė nejautra paprastai nebūtina. Pacientas
                   gali jausti izoliavimo priemonių ar tarpdančių atskyrimo spaudimą, tačiau procedūra įprastai
@@ -392,11 +392,11 @@ export default function GydymasIconSistema() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis gydymą „ICON“ sistema svarbi ne tik naudojama medžiaga, bet ir tiksli diagnostika,
                   teisingas indikacijų įvertinimas bei nuoseklus procedūros atlikimas. Bangų odontologijos klinikoje
@@ -420,11 +420,11 @@ export default function GydymasIconSistema() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis gydymui „ICON“ sistema Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu pastebėjote baltas emalio dėmes ar Jūsų odontologas įtaria ankstyvą karieso pažeidimą,
                   kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta Jūsų
@@ -437,7 +437,7 @@ export default function GydymasIconSistema() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

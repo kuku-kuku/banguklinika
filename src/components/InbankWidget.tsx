@@ -1,12 +1,19 @@
 import { useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
-import { CLINIC } from '../data/clinic'
+import { useLocation } from 'react-router-dom'
 
-const FEATURES = [
+const FEATURES_LT = [
   { title: 'Iki 72 mėnesių', desc: 'Grąžinimo laikotarpis nuo 3 iki 72 mėn.' },
   { title: 'Sprendimas tą pačią dieną', desc: 'Greita paraiška - gydymas neprasideda su vėlavimu.' },
   { title: 'Sutartis telefone', desc: 'Pasirašote Smart-ID arba mobiliu parašu.' },
   { title: '100 € - 10 000 €', desc: 'Tinkama tiek paprastam gydymui, tiek implantacijai.' },
+]
+
+const FEATURES_LV = [
+  { title: 'Līdz 72 mēnešiem', desc: 'Atmaksas termiņš no 3 līdz 72 mēn.' },
+  { title: 'Lēmums tajā pašā dienā', desc: 'Ātrs pieteikums – ārstēšana nesākas ar kavēšanos.' },
+  { title: 'Līgums telefonā', desc: 'Parakstāt ar Smart-ID vai mobilo parakstu.' },
+  { title: '100 € - 10 000 €', desc: 'Piemērots gan vienkāršai ārstēšanai, gan implantācijai.' },
 ]
 
 function InbankLogo({ className }: { className?: string }) {
@@ -19,6 +26,8 @@ function InbankLogo({ className }: { className?: string }) {
 
 export default function InbankWidget() {
   const [open, setOpen] = useState(false)
+  const isLv = useLocation().pathname.startsWith('/lv')
+  const FEATURES = isLv ? FEATURES_LV : FEATURES_LT
 
   return (
     <div
@@ -32,19 +41,19 @@ export default function InbankWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="w-72 rounded-2xl bg-white border border-slate-200 shadow-xl overflow-hidden"
+            className="w-72 rounded-card bg-white border border-hairline-strong overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-hairline-strong">
               <div className="flex items-center gap-3">
                 <InbankLogo className="h-5 w-auto" />
-                <span className="text-slate-300 text-xs">|</span>
-                <p className="text-slate-500 text-xs whitespace-nowrap">Finansuokite gydymą dalimis</p>
+                <span className="muted text-xs">|</span>
+                <p className="muted text-xs whitespace-nowrap">{isLv ? 'Finansējiet ārstēšanu pa daļām' : 'Finansuokite gydymą dalimis'}</p>
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="text-slate-400 hover:text-slate-600 transition-colors w-6 h-6 flex items-center justify-center rounded-lg hover:bg-slate-100 shrink-0 ml-2"
-                aria-label="Uždaryti"
+                className="muted hover:text-ink transition-colors w-6 h-6 flex items-center justify-center rounded-card hover:bg-shell shrink-0 ml-2"
+                aria-label={isLv ? 'Aizvērt' : 'Uždaryti'}
               >
                 <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="M3 3l10 10M13 3L3 13" />
@@ -56,10 +65,10 @@ export default function InbankWidget() {
             <div className="px-4 py-3 space-y-1">
               {FEATURES.map((f) => (
                 <div key={f.title} className="flex items-start gap-2.5 py-2">
-                  <span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#06b6d4' }} />
+                  <span className="mt-1 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--tide)' }} />
                   <div>
-                    <p className="text-slate-800 font-semibold text-xs">{f.title}</p>
-                    <p className="text-slate-500 text-xs leading-relaxed">{f.desc}</p>
+                    <p className="text-ink font-semibold text-xs">{f.title}</p>
+                    <p className="muted text-xs leading-relaxed">{f.desc}</p>
                   </div>
                 </div>
               ))}
@@ -71,18 +80,18 @@ export default function InbankWidget() {
                 href="https://epos.inbank.lt/lt/banguodontologijosklinika"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center text-white px-4 py-2.5 rounded-xl font-bold text-sm transition-all hover:opacity-90"
-                style={{ background: '#06b6d4' }}
+                className="block text-center text-white px-4 py-2.5 rounded-card font-bold text-sm transition-all hover:opacity-90"
+                style={{ background: 'var(--ink)' }}
               >
-                Teirautis dėl lizingo
+                {isLv ? 'Uzzināt par nomaksu' : 'Teirautis dėl lizingo'}
               </a>
               <a
                 href="https://www.inbank.lt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center border border-slate-200 hover:border-slate-300 text-slate-600 hover:text-slate-800 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all"
+                className="block text-center border border-hairline-strong hover:border-tide muted hover:text-ink px-4 py-2.5 rounded-card font-semibold text-sm transition-all"
               >
-                Apie Inbank →
+                {isLv ? 'Par Inbank' : 'Apie Inbank'}
               </a>
             </div>
           </m.div>
@@ -94,16 +103,16 @@ export default function InbankWidget() {
         onClick={() => setOpen(o => !o)}
         whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.97 }}
-        className="flex items-center gap-2.5 bg-white border border-slate-200 hover:border-slate-300 pl-3 pr-4 py-2.5 rounded-2xl shadow-lg hover:shadow-xl transition-all"
+        className="flex items-center gap-2.5 bg-paper border border-hairline-strong pl-3 pr-4 py-2.5 rounded-pill shadow-lift"
       >
         <InbankLogo className="h-4 w-auto" />
-        <span className="text-slate-500 text-xs">|</span>
-        <span className="text-slate-700 text-sm font-semibold whitespace-nowrap">Mokėkite dalimis</span>
+        <span className="muted text-xs">|</span>
+        <span className="muted text-sm font-semibold whitespace-nowrap">{isLv ? 'Maksājiet pa daļām' : 'Mokėkite dalimis'}</span>
         <m.svg
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.2 }}
           viewBox="0 0 16 16"
-          className="w-3.5 h-3.5 text-slate-400"
+          className="w-3.5 h-3.5 muted"
           fill="none"
           stroke="currentColor"
           strokeWidth="2.5"

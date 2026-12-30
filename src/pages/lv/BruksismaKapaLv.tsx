@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -88,12 +88,12 @@ export default function BruksismaKapaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Bruksisma kapa Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Zobu griešana vai spēcīga sakošana bieži notiek neapzināti, īpaši miega laikā, tāpēc cilvēks
                   ilgu laiku var pat nezināt, ka šī problēma ietekmē viņa zobus, košļājamos muskuļus un
@@ -113,7 +113,7 @@ export default function BruksismaKapaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -121,27 +121,27 @@ export default function BruksismaKapaLv() {
 
             {/* CENAS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Bruksisma zobu kapas cena
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Bruksisma zobu kapa tiek izgatavota individuāli pēc katra pacienta mutes izmēriem, tāpēc pirms izgatavošanas vienmēr tiek veikta apskate, kuras laikā tiek izvērtēta situācija un pārrunāti turpmākie soļi.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Kapa pret bruksismu</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Bruksisma zobu kapa', '150 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -149,7 +149,7 @@ export default function BruksismaKapaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Atsevišķi tiek aprēķināti nospiedumi, modeļu izliešana un citi ar izgatavošanu saistītie darbi.
                 </p>
               </div>
@@ -158,21 +158,21 @@ export default function BruksismaKapaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim jūsu mutes stāvokli, atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā tiecamies, lai katrs pacients justos droši – no pirmās konsultācijas līdz gala rezultātam. Pierakstieties un speriet pirmo soli veselīga smaida virzienā.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts izsmeļošs klīniskais novērtējums',
                         'tiek pārrunātas iespējamās ārstēšanas metodes',
@@ -188,12 +188,12 @@ export default function BruksismaKapaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -213,9 +213,9 @@ export default function BruksismaKapaLv() {
           {/* KAS IR BRUKSISMA KAPA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir bruksisma zobu kapa?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir bruksisma zobu kapa?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksisma zobu kapa – tā ir individuāli pēc pacienta zobiem izgatavota aizsargkapa,
                   ko visbiežāk izmanto naktī. Tās galvenais mērķis – radīt aizsargbarjeru starp augšējiem
@@ -245,9 +245,9 @@ export default function BruksismaKapaLv() {
           {/* BRUKSISMS */}
           <motion.section id="bruksizmas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir bruksisms un kāpēc ir svarīgi to neignorēt?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir bruksisms un kāpēc ir svarīgi to neignorēt?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksisms – tā ir neapzināta zobu griešana vai spēcīga zobu sakošana. Tas visbiežāk
                   izpaužas nakts laikā, kad cilvēks nevar apzināti kontrolēt košļājamo muskuļu darbību.
@@ -278,16 +278,16 @@ export default function BruksismaKapaLv() {
           {/* BRUKSISMA PAZĪMES */}
           <motion.section id="pozymiai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādas pazīmes liecina, ka jums var būt nepieciešama kapa pret zobu griešanu?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādas pazīmes liecina, ka jums var būt nepieciešama kapa pret zobu griešanu?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Bruksisms bieži tiek konstatēts ne uzreiz, jo cilvēks ar zobiem visbiežāk griež miegā.
                 Reizēm par problēmu pastāsta blakus guļošais tuvinieks, taču nereti pirmās pazīmes pamana
                 zobārsts profilaktiskās apskates laikā.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Kapa pret zobu griešanu var būt nepieciešama, ja:</h3>
+                <h3 className="font-semibold text-ink">Kapa pret zobu griešanu var būt nepieciešama, ja:</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {[
                     'no rītiem jūtat žokļa nogurumu, spriedzi vai sāpes',
@@ -299,17 +299,17 @@ export default function BruksismaKapaLv() {
                     'partneris pamana zobu griešanu naktī',
                     'dienas laikā bieži turat zobus stipri sakostus',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Šīs pazīmes ne vienmēr nozīmē, ka problēma jau ir progresējusi, taču tās liecina, ka zobi
                   var tikt pakļauti pārmērīgai slodzei. Jo agrāk tiek konstatētas bruksisma pazīmes, jo lielāka iespēja
@@ -327,9 +327,9 @@ export default function BruksismaKapaLv() {
           {/* KĀ DARBOJAS */}
           <motion.section id="kaip-veikia" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā darbojas bruksisma kapa?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā darbojas bruksisma kapa?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksisma kapa darbojas kā aizsargslānis starp augšējiem un apakšējiem zobiem. Griešanas vai
                   spēcīgas sakošanas laikā tā pārņem daļu mehāniskās slodzes un neļauj zobiem tieši
@@ -360,9 +360,9 @@ export default function BruksismaKapaLv() {
           {/* KAPAS IZGATAVOŠANA */}
           <motion.section id="gamyba" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā tiek izgatavota individuāla bruksisma kapa?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā tiek izgatavota individuāla bruksisma kapa?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Individuālas bruksisma kapas izgatavošana Bangų zobārstniecības klīnikā tiek veikta secīgi, lai kapa
                 būtu precīza, ērta un droša lietošanai ikdienā. Katrs posms ir svarīgs, lai kapa labi
                 turētos mutē un pildītu savu aizsargfunkciju.
@@ -370,52 +370,52 @@ export default function BruksismaKapaLv() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Apskate un zobu stāvokļa novērtējums</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Apskate un zobu stāvokļa novērtējums</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobārsts izvērtē zobu stāvokli, nolietojuma pazīmes, plombas, kronīšus, sakodienu un pacienta
                     sūdzības. Tiek pārrunāts, kad izpaužas griešana vai spēcīga sakošana.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Sakodiena un restaurāciju analīze</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Sakodiena un restaurāciju analīze</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ja mutē ir daudz restaurāciju, zobi ir stipri nolietoti vai pacients jūt diskomfortu
                     košļājot, papildus tiek izvērtēts sakodiens, lai izlemtu, vai pietiek ar aizsargkapu.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu skenēšana vai nospiedumi</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Zobu skenēšana vai nospiedumi</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Lai kapa precīzi atbilstu pacienta zobu formai, tiek veikta digitāla skenēšana vai
                     ņemti zobu nospiedumi, pēc kuriem tiek izgatavota individuāla kapa.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kapas izgatavošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Kapas izgatavošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kapa tiek izgatavota no speciāla medicīniska materiāla, izvēloties piemērotu biezumu un stingrību atbilstoši
                     pacienta situācijai – no plānākas aizsargkapas līdz stingrākam okluzālam risinājumam.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Pielāgošana un lietošanas ieteikumi</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Pielāgošana un lietošanas ieteikumi</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Izgatavotā kapa tiek pielaikota mutē, tiek izvērtēts tās piegulums un stabilitāte. Pacientam
                     tiek izskaidrots, kā kapu ievietot, izņemt, tīrīt, glabāt un cik bieži to lietot.
                   </p>
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Individuāla bruksisma kapa atšķiras no standarta universālajām kapām ar to, ka tā tiek izgatavota pēc
                 konkrēta pacienta zobiem. Tāpēc tā precīzāk pieguļ, labāk turas, mazāk traucē miegam un
                 palīdz drošāk sadalīt slodzi.
@@ -426,9 +426,9 @@ export default function BruksismaKapaLv() {
           {/* KAPAS KOPŠANA */}
           <motion.section id="prieziura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Cik ilgi kalpo un kā kopt bruksisma kapu?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Cik ilgi kalpo un kā kopt bruksisma kapu?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksisma kapas kalpošanas laiks ir atkarīgs no griešanas intensitātes, kapas materiāla, tās
                   biezuma, kopšanas un regulārām pārbaudēm. Vieniem pacientiem kapa var kalpot ilgāk,
@@ -457,32 +457,32 @@ export default function BruksismaKapaLv() {
           {/* BUJ */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Biežāk uzdotie jautājumi par bruksisma kapām</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Biežāk uzdotie jautājumi par bruksisma kapām</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai bruksisma kapa izārstē zobu griešanu?</h3>
-                  <p className="text-slate-600 text-sm">Ne vienmēr. Bruksisma kapa visbiežāk nenovērš pašu zobu griešanas cēloni, taču palīdz aizsargāt zobus no tās sekām. Ja bruksisms saistīts ar stresu, miega traucējumiem vai sakodiena problēmām, var būt nepieciešama plašāka pieeja.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai bruksisma kapa izārstē zobu griešanu?</h3>
+                  <p className="muted text-sm">Ne vienmēr. Bruksisma kapa visbiežāk nenovērš pašu zobu griešanas cēloni, taču palīdz aizsargāt zobus no tās sekām. Ja bruksisms saistīts ar stresu, miega traucējumiem vai sakodiena problēmām, var būt nepieciešama plašāka pieeja.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai kapa jānēsā katru nakti?</h3>
-                  <p className="text-slate-600 text-sm">Visbiežāk jā, ja zobārsts ieteica to lietot nakts bruksisma kontrolēšanai. Regulāra lietošana palīdz aizsargāt zobus un restaurācijas no pastāvīgas slodzes.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai kapa jānēsā katru nakti?</h3>
+                  <p className="muted text-sm">Visbiežāk jā, ja zobārsts ieteica to lietot nakts bruksisma kontrolēšanai. Regulāra lietošana palīdz aizsargāt zobus un restaurācijas no pastāvīgas slodzes.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai bruksisma kapa būs ērta?</h3>
-                  <p className="text-slate-600 text-sm">Individuāli izgatavota kapa tiek pielāgota pēc pacienta zobiem, tāpēc parasti tiek labi panesta. Pirmajās naktīs var būt jūtama neliela svešķermeņa sajūta, taču vairums pacientu pie kapas pierod pakāpeniski.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai bruksisma kapa būs ērta?</h3>
+                  <p className="muted text-sm">Individuāli izgatavota kapa tiek pielāgota pēc pacienta zobiem, tāpēc parasti tiek labi panesta. Pirmajās naktīs var būt jūtama neliela svešķermeņa sajūta, taču vairums pacientu pie kapas pierod pakāpeniski.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai kapa ir nepieciešama pēc protezēšanas vai estētiskajām restaurācijām?</h3>
-                  <p className="text-slate-600 text-sm">Ja pacients griež zobus vai spēcīgi tos sakož, kapa var būt ļoti svarīga pēc protezēšanas, estētiskās plombēšanas, laminātēm vai uzlikām. Tā palīdz aizsargāt restaurācijas no plaisāšanas, nolietojuma un pārmērīgas slodzes.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai kapa ir nepieciešama pēc protezēšanas vai estētiskajām restaurācijām?</h3>
+                  <p className="muted text-sm">Ja pacients griež zobus vai spēcīgi tos sakož, kapa var būt ļoti svarīga pēc protezēšanas, estētiskās plombēšanas, laminātēm vai uzlikām. Tā palīdz aizsargāt restaurācijas no plaisāšanas, nolietojuma un pārmērīgas slodzes.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kad ir jāmaina bruksisma kapa?</h3>
-                  <p className="text-slate-600 text-sm">Kapa būtu jāmaina, ja tā nolietojas, ieplaisā, vairs neprecīzi turas, mainās zobu stāvoklis vai rodas diskomforts. Lēmumu par kapas maiņu vislabāk pieņemt pēc zobārsta apskates.</p>
+                  <h3 className="font-bold text-ink mb-2">Kad ir jāmaina bruksisma kapa?</h3>
+                  <p className="muted text-sm">Kapa būtu jāmaina, ja tā nolietojas, ieplaisā, vairs neprecīzi turas, mainās zobu stāvoklis vai rodas diskomforts. Lēmumu par kapas maiņu vislabāk pieņemt pēc zobārsta apskates.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">No kā atkarīga bruksisma kapas cena?</h3>
-                  <p className="text-slate-600 text-sm">Bruksisma kapas cena ir atkarīga no kapas tipa, izmantotā materiāla, izgatavošanas veida un individuālās klīniskās situācijas. Precīza cena tiek pārrunāta konsultācijas laikā, kad tiek izvērtēts zobu stāvoklis, sakodiens un bruksisma pazīmes.</p>
+                  <h3 className="font-bold text-ink mb-2">No kā atkarīga bruksisma kapas cena?</h3>
+                  <p className="muted text-sm">Bruksisma kapas cena ir atkarīga no kapas tipa, izmantotā materiāla, izgatavošanas veida un individuālās klīniskās situācijas. Precīza cena tiek pārrunāta konsultācijas laikā, kad tiek izvērtēts zobu stāvoklis, sakodiens un bruksisma pazīmes.</p>
                 </div>
               </div>
             </div>
@@ -491,11 +491,11 @@ export default function BruksismaKapaLv() {
           {/* KĀPĒC IZVĒLĒTIES */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties bruksisma kapu, svarīgs ir ne tikai pats aizsardzības līdzeklis, bet arī precīzs zobu, sakodiena
                   un restaurāciju stāvokļa novērtējums. Bangų zobārstniecības klīnikā Klaipēdā bruksisma pazīmes
@@ -520,11 +520,11 @@ export default function BruksismaKapaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties bruksisma zobu kapas izgatavošanai Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja pamanāt bruksisma pazīmes – no rīta jūtamu žokļa nogurumu, galvassāpes, paaugstinātu zobu
                   jutību vai zobu nolietojumu – aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā
@@ -542,7 +542,7 @@ export default function BruksismaKapaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

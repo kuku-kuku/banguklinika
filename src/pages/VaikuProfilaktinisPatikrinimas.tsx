@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -81,12 +81,12 @@ export default function VaikuProfilaktinisPatikrinimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Vaikų profilaktinis dantų patikrinimas Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Vaikų burnos sveikata yra dinamiška ir nuolat kintanti, todėl reguliari kontrolė leidžia laiku
                   pastebėti net ir labai ankstyvus dantų ar dantenų pakitimus. Nors pieniniai dantys yra laikini,
@@ -106,7 +106,7 @@ export default function VaikuProfilaktinisPatikrinimas() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -114,28 +114,28 @@ export default function VaikuProfilaktinisPatikrinimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Vaikų profilaktinio patikrinimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Vaikų profilaktinio dantų patikrinimo kaina priklauso nuo to, ar vizito metu papildomai išduodama pažyma. Prieš atliekant patikrinimą visuomet įvertinama vaiko burnos būklė ir individualūs poreikiai.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Profilaktinis patikrinimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Profilaktinis patikrinimas', '30 €'],
                         ['Profilaktinis patikrinimas su pažyma', '40 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -143,7 +143,7 @@ export default function VaikuProfilaktinisPatikrinimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli vaikų profilaktinio dantų patikrinimo Klaipėdoje kaina aptariama konsultacijos metu, atsižvelgiant į konkretų atvejį. Skaidri kainodara padeda tėvams iš anksto žinoti, ko tikėtis iš vizito.
                 </p>
               </div>
@@ -154,22 +154,22 @@ export default function VaikuProfilaktinisPatikrinimas() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -185,13 +185,13 @@ export default function VaikuProfilaktinisPatikrinimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -214,9 +214,9 @@ export default function VaikuProfilaktinisPatikrinimas() {
           {/* SVARBA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra vaikų profilaktinis dantų patikrinimas ir kodėl jis svarbus?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra vaikų profilaktinis dantų patikrinimas ir kodėl jis svarbus?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vaikų profilaktinis dantų patikrinimas – tai reguliari odontologinė apžiūra, kurios metu
                   gydytojas įvertina dantų, dantenų, burnos gleivinės ir sąkandžio būklę. Vizito tikslas yra ne tik
@@ -246,16 +246,16 @@ export default function VaikuProfilaktinisPatikrinimas() {
           {/* DAŽNIS */}
           <motion.section id="daznis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada rekomenduojama atlikti vaikų profilaktinį dantų patikrinimą?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada rekomenduojama atlikti vaikų profilaktinį dantų patikrinimą?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Vaikų profilaktinis dantų patikrinimas rekomenduojamas reguliariai, net jei nėra jokių nusiskundimų.
                 Įprastai vizitas turėtų būti atliekamas kas 6–12 mėnesių, priklausomai nuo individualios ėduonies
                 rizikos, burnos higienos kokybės ir dantų vystymosi etapo.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Ypač svarbu planuoti profilaktinį patikrinimą šiais atvejais:</h3>
+                <h3 className="font-semibold text-ink">Ypač svarbu planuoti profilaktinį patikrinimą šiais atvejais:</h3>
                 <div className="grid gap-3">
                   {[
                     'išdygus pirmiesiems pieniniams ar nuolatiniams dantims',
@@ -265,17 +265,17 @@ export default function VaikuProfilaktinisPatikrinimas() {
                     'pastebėjus dantenų kraujavimą, jautrumą ar blogą burnos kvapą',
                     'prieš pateikiant sveikatos pažymą ugdymo įstaigai',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dažnai vaikų profilaktinis dantų patikrinimas atliekamas prieš mokslo metų pradžią, tačiau
                   medicininiu požiūriu svarbiausia yra ne data, o reguliarumas. Ankstyvas vizitas leidžia išvengti
@@ -292,9 +292,9 @@ export default function VaikuProfilaktinisPatikrinimas() {
           {/* ETAPAI */}
           <motion.section id="etapai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip vyksta vaikų profilaktinis dantų patikrinimas klinikoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip vyksta vaikų profilaktinis dantų patikrinimas klinikoje?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Vaikų profilaktinis dantų patikrinimas Bangų odontologijos klinikoje atliekamas nuosekliai,
                 užtikrinant vaiko komfortą ir aiškų kiekvieno etapo paaiškinimą. Vizito metu vertinama visa burnos
                 sveikatos situacija, o tėvams pateikiamos individualios išvados bei rekomendacijos.
@@ -302,43 +302,43 @@ export default function VaikuProfilaktinisPatikrinimas() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Burnos ir dantų būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Burnos ir dantų būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atliekama išsami dantų, dantenų ir burnos gleivinės apžiūra. Vertinamas ėduonies buvimas,
                     emalio demineralizacijos požymiai, apnašų kaupimasis bei galimi uždegiminiai procesai.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Sąkandžio ir dantų dygimo analizė</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Sąkandžio ir dantų dygimo analizė</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Vertinama, kaip vystosi vaiko sąkandis, ar dantys dygsta taisyklingai, ar nėra ankstyvų
                     ortodontinių anomalijų požymių. Tai ypač svarbu keičiantis pieniniams dantims į nuolatinius.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Burnos higienos įpročių įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Burnos higienos įpročių įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Analizuojama, kaip vaikas prižiūri dantis namuose, ar pakankamai efektyviai pašalinamos
                     apnašos. Identifikuojamos vietos, kuriose higiena yra nepakankama, ir pateikiamos rekomendacijos.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Individualus planas ir rekomendacijos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Individualus planas ir rekomendacijos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Po patikrinimo tėvams pateikiamas aiškus veiksmų planas: burnos priežiūros patarimai,
                     profilaktikos dažnis, galimos rizikos bei, jei reikia, tolimesni gydymo ar higienos žingsniai.
                   </p>
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Toks struktūruotas procesas leidžia vaikų profilaktinį dantų patikrinimą paversti ne formaliu
                 vizitu, o realia ankstyvos diagnostikos ir prevencijos priemone.
               </p>
@@ -348,9 +348,9 @@ export default function VaikuProfilaktinisPatikrinimas() {
           {/* NAUDA */}
           <motion.section id="nauda" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ką padeda išvengti reguliarus vaikų profilaktinis dantų patikrinimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ką padeda išvengti reguliarus vaikų profilaktinis dantų patikrinimas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Reguliarus vaikų profilaktinis dantų patikrinimas yra viena efektyviausių priemonių užkertant
                   kelią ankstyvam ėduoniui, dantenų uždegimui ir netaisyklingo sąkandžio progresavimui. Anksti
@@ -375,11 +375,11 @@ export default function VaikuProfilaktinisPatikrinimas() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis vaikų profilaktinį dantų patikrinimą svarbiausia yra ne tik diagnostikos tikslumas, bet
                   ir vaiko patirtis vizito metu. Bangų odontologijos klinikoje kiekvienas patikrinimas atliekamas
@@ -404,11 +404,11 @@ export default function VaikuProfilaktinisPatikrinimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis vaiko profilaktiniam patikrinimui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu norite pasirūpinti savo vaiko burnos sveikata ar atėjo laikas reguliariam patikrinimui, kviečiame
                   registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta vaiko burnos būklė,
@@ -426,7 +426,7 @@ export default function VaikuProfilaktinisPatikrinimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

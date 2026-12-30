@@ -8,12 +8,12 @@ import { BLOG_POSTS, getPost, formatDate } from '../data/blog'
 import { CLINIC } from '../data/clinic'
 
 const C = {
-  teal:     '#097873',  // AA-safe for text on white (5.32:1)
-  deepTeal: '#043F42',
+  teal:     'var(--tide-text)',  // AA-safe for text on white (5.32:1)
+  deepTeal: 'var(--ink)',
   charcoal: '#262626',
 }
 
-const W = 'max-w-7xl mx-auto px-6 lg:px-12'
+const W = 'container-wide'
 
 function slugify(text: string) {
   return text
@@ -26,10 +26,10 @@ function slugify(text: string) {
 function RelatedPosts({ currentSlug }: { currentSlug: string }) {
   const others = BLOG_POSTS.filter(p => p.slug !== currentSlug).slice(0, 3)
   return (
-    <section className="py-14 border-t" style={{ borderColor: `${C.charcoal}10` }}>
+    <section className="py-14 border-t" style={{ borderColor: 'var(--hairline-strong)' }}>
       <div className={W}>
         <AnimatedSection>
-          <h2 className="text-2xl font-bold mb-8" style={{ color: C.deepTeal }}>
+          <h2 className="text-h2 font-extrabold mb-8" style={{ color: C.deepTeal }}>
             Kiti straipsniai
           </h2>
         </AnimatedSection>
@@ -44,8 +44,8 @@ function RelatedPosts({ currentSlug }: { currentSlug: string }) {
             >
               <Link
                 to={`/straipsniai/${post.slug}`}
-                className="group flex flex-col rounded-2xl overflow-hidden bg-white border transition-all duration-300 hover:-translate-y-1 hover:shadow-lg h-full"
-                style={{ borderColor: `${C.charcoal}12` }}
+                className="group flex flex-col rounded-card overflow-hidden bg-white border transition-all duration-300 hover:-translate-y-1 h-full"
+                style={{ borderColor: 'var(--hairline-strong)' }}
               >
                 <div className="overflow-hidden" style={{ aspectRatio: '16/9' }}>
                   <img
@@ -55,9 +55,9 @@ function RelatedPosts({ currentSlug }: { currentSlug: string }) {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-xs text-slate-400 mb-1.5">{formatDate(post.date)}</p>
+                  <p className="text-xs muted mb-1.5">{formatDate(post.date)}</p>
                   <h3
-                    className="font-bold text-sm leading-snug transition-colors group-hover:text-[#097873]"
+                    className="font-bold text-sm leading-snug transition-colors group-hover:text-tide-text"
                     style={{ color: C.deepTeal }}
                   >
                     {post.title}
@@ -203,17 +203,17 @@ export default function StraipsnisPage() {
       <section className="pt-12 pb-8 md:pt-16 md:pb-10">
         <div className={W}>
           <div>
-            <nav className="flex items-center gap-2 text-xs text-slate-400 mb-6">
-              <Link to="/" className="hover:text-slate-600 transition-colors">Pradžia</Link>
+            <nav className="flex items-center gap-2 text-xs muted mb-6">
+              <Link to="/" className="hover:text-ink transition-colors">Pradžia</Link>
               <span>/</span>
-              <Link to="/straipsniai" className="hover:text-slate-600 transition-colors">Straipsniai</Link>
+              <Link to="/straipsniai" className="hover:text-ink transition-colors">Straipsniai</Link>
               <span>/</span>
-              <span className="text-slate-600 line-clamp-1">{post.title}</span>
+              <span className="muted line-clamp-1">{post.title}</span>
             </nav>
 
             <div className="max-w-3xl">
               <h1
-                className="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold leading-[1.15] tracking-tight"
+                className="text-h1 font-black"
                 style={{ color: C.deepTeal }}
               >
                 {post.title}
@@ -230,7 +230,7 @@ export default function StraipsnisPage() {
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-            className="rounded-[2rem] overflow-hidden shadow-lg"
+            className="rounded-image overflow-hidden"
             style={{ maxHeight: 480 }}
           >
             <img
@@ -244,7 +244,7 @@ export default function StraipsnisPage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-5 text-lg text-slate-500 leading-relaxed max-w-2xl"
+            className="mt-5 text-lg muted leading-relaxed max-w-2xl"
           >
             {post.excerpt}
           </motion.p>
@@ -252,7 +252,7 @@ export default function StraipsnisPage() {
       </section>
 
       {/* Article body */}
-      <section className="py-12 md:py-16">
+      <section className="pb-section pt-10">
         <div className={W}>
 
           {/* Mobile TOC — inside tall section so sticky works; desktop sidebar handles lg+ */}
@@ -286,7 +286,7 @@ export default function StraipsnisPage() {
                       </h2>
                     )}
                     {section.image && (
-                      <div className="not-prose my-6 rounded-2xl overflow-hidden shadow-md">
+                      <div className="not-prose my-6 rounded-card overflow-hidden">
                         <img
                           src={section.image}
                           alt={section.h ?? ''}
@@ -299,12 +299,12 @@ export default function StraipsnisPage() {
                       ? section.blocks.map((block, j) => {
                           if (block.type === 'p') return <p key={j}>{block.text}</p>
                           if (block.type === 'ul') return (
-                            <ul key={j} className="list-disc pl-6 mb-4 space-y-1.5 text-slate-600 leading-relaxed">
+                            <ul key={j} className="list-disc pl-6 mb-4 space-y-1.5 muted leading-relaxed">
                               {block.items.map((it, k) => <li key={k}>{it}</li>)}
                             </ul>
                           )
                           return (
-                            <ol key={j} className="list-decimal pl-6 mb-4 space-y-1.5 text-slate-600 leading-relaxed">
+                            <ol key={j} className="list-decimal pl-6 mb-4 space-y-1.5 muted leading-relaxed">
                               {block.items.map((it, k) => <li key={k}>{it}</li>)}
                             </ol>
                           )
@@ -334,8 +334,8 @@ export default function StraipsnisPage() {
                       {post.faq.map((item, i) => (
                         <div key={i}>
                           <div
-                            className="rounded-2xl border overflow-hidden"
-                            style={{ borderColor: `${C.charcoal}12`, background: '#F4F5F4' }}
+                            className="rounded-card border overflow-hidden"
+                            style={{ borderColor: 'var(--hairline-strong)', background: 'var(--shell)' }}
                           >
                             <div className="p-5">
                               <p className="font-bold text-sm leading-snug mb-2" style={{ color: C.deepTeal }}>
@@ -347,13 +347,13 @@ export default function StraipsnisPage() {
                                 <img
                                   src={item.preImage}
                                   alt=""
-                                  className="w-full object-cover rounded-xl"
+                                  className="w-full object-cover rounded-card"
                                   style={{ maxHeight: 380 }}
                                 />
                               </div>
                             )}
                             <div className="p-5">
-                              <p className="text-sm text-slate-600 leading-relaxed">{item.a}</p>
+                              <p className="text-sm muted leading-relaxed">{item.a}</p>
                             </div>
                           </div>
                         </div>
@@ -365,12 +365,12 @@ export default function StraipsnisPage() {
 
               {/* Šaltiniai */}
               {post.sources && post.sources.some(s => s.label) && (
-                <div className="mt-10 pt-6 border-t border-slate-200">
-                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">Šaltiniai</p>
+                <div className="mt-10 pt-6 border-t border-hairline-strong">
+                  <p className="text-xs font-bold muted mb-3">Šaltiniai</p>
                   <ol className="space-y-1.5 list-decimal list-inside">
                     {post.sources.map((s, i) => (
-                      <li key={i} className="text-xs text-slate-400 leading-relaxed">
-                        <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-slate-600 underline underline-offset-2 transition-colors">
+                      <li key={i} className="text-xs muted leading-relaxed">
+                        <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-ink underline underline-offset-2 transition-colors">
                           {s.label}
                         </a>
                       </li>
@@ -383,19 +383,19 @@ export default function StraipsnisPage() {
             {/* Desktop sidebar — CTA + compact TOC */}
             <aside className="hidden lg:block self-start sticky top-28">
               <div className="space-y-4">
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                  <p className="text-[10px] font-bold tracking-[0.18em] uppercase mb-2" style={{ color: C.teal }}>
+                <div className="rounded-card border border-hairline-strong bg-white p-6">
+                  <p className="text-micro font-bold mb-2" style={{ color: C.teal }}>
                     Pirmasis vizitas
                   </p>
                   <h3 className="text-base font-extrabold leading-snug mb-2" style={{ color: C.deepTeal }}>
                     Pirminė konsultacija nemokama
                   </h3>
-                  <p className="text-sm text-slate-500 leading-relaxed mb-5">
+                  <p className="text-sm muted leading-relaxed mb-5">
                     Jei gydymą tęsiate mūsų klinikoje, konsultacija nekainuoja. Gydytojai įvertins situaciją ir pasiūlys tinkamiausią sprendimą.
                   </p>
                   <a
                     href={`tel:${CLINIC.phone}`}
-                    className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-bold text-sm text-white transition-opacity hover:opacity-90"
+                    className="flex items-center justify-center gap-2 w-full py-3 rounded-card font-bold text-sm text-white transition-opacity hover:opacity-90"
                     style={{ background: C.teal }}
                   >
                     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -405,7 +405,7 @@ export default function StraipsnisPage() {
                   </a>
                   <Link
                     to="/kontaktai#registracija"
-                    className="flex items-center justify-center w-full py-3 mt-2 rounded-xl font-bold text-sm transition-colors hover:bg-slate-50"
+                    className="flex items-center justify-center w-full py-3 mt-2 rounded-card font-bold text-sm transition-colors hover:bg-shell"
                     style={{ border: `1.5px solid ${C.teal}`, color: C.teal }}
                   >
                     Registruotis internetu
@@ -413,8 +413,8 @@ export default function StraipsnisPage() {
                 </div>
 
                 {tocSections.length > 0 && (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-                    <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-slate-400 mb-2 px-1">Turinys</p>
+                  <div className="rounded-card border border-hairline-strong bg-white p-4">
+                    <p className="text-micro font-bold muted mb-2 px-1">Turinys</p>
                     <nav ref={tocNavRef} className="max-h-56 overflow-y-auto">
                       {tocSections.map(({ id, label }) => (
                         <a
@@ -423,10 +423,10 @@ export default function StraipsnisPage() {
                           href={`#${id}`}
                           onClick={(e) => { e.preventDefault(); scrollTo(id) }}
                           className={`flex items-start gap-2 px-2 py-1.5 rounded-lg text-xs leading-snug transition-colors no-underline ${
-                            activeId === id ? 'text-[#097873] font-semibold bg-teal-50' : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                            activeId === id ? 'text-tide-text font-semibold bg-shell' : 'muted hover:text-ink hover:bg-shell'
                           }`}
                         >
-                          <span className={`mt-px shrink-0 w-1 h-1 rounded-full self-center transition-all ${activeId === id ? 'bg-[#0ABBB5] scale-150' : 'bg-slate-300'}`} />
+                          <span className={`mt-px shrink-0 w-1 h-1 rounded-full self-center transition-all ${activeId === id ? 'bg-tide scale-150' : 'bg-hairline-strong'}`} />
                           {label}
                         </a>
                       ))}

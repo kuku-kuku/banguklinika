@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext'
 import { useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 
@@ -15,7 +16,25 @@ import { AnimatePresence, m } from 'framer-motion'
  * MotionConfig in MotionProvider.
  * -------------------------------------------------------------------------- */
 
+const COPY = {
+  lt: {
+    name: 'Vardas', email: 'El. paštas', phone: 'Telefonas', message: 'Žinutė',
+    placeholder: 'Trumpai aprašykite poreikį...', send: 'Siųsti užklausą', sending: 'Siunčiama...',
+    sent: 'Žinutė išsiųsta!', again: 'Siųsti dar vieną', error: 'Įvyko klaida. Bandykite dar kartą arba paskambinkite.',
+    notice: 'Pateiktus duomenis naudosime jūsų užklausai atsakyti ir vizitui suderinti. Plačiau –',
+    policy: 'Privatumo politikoje', policyHref: '/privatumo-politika/',
+  },
+  lv: {
+    name: 'Vārds', email: 'E-pasts', phone: 'Tālrunis', message: 'Ziņojums',
+    placeholder: 'Īsi aprakstiet savu vajadzību...', send: 'Nosūtīt pieteikumu', sending: 'Nosūta...',
+    sent: 'Ziņojums nosūtīts!', again: 'Nosūtīt vēl vienu', error: 'Radās kļūda. Mēģiniet vēlreiz vai piezvaniet.',
+    notice: 'Iesniegtos datus izmantosim, lai atbildētu uz jūsu pieprasījumu un saskaņotu vizīti. Vairāk –',
+    policy: 'Privātuma politikā', policyHref: '/lv/privatuma-politika/',
+  },
+}
+
 export default function ContactForm() {
+  const t = COPY[useLang()]
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
@@ -78,9 +97,9 @@ export default function ContactForm() {
                   <path d="M4 12.5 9 17.5 20 6.5" />
                 </svg>
               </span>
-              <p className="text-h3 font-bold">Žinutė išsiųsta!</p>
+              <p className="text-h3 font-bold">{t.sent}</p>
               <button type="button" className="btn-line" onClick={() => setStatus('idle')}>
-                Siųsti dar vieną
+                {t.again}
               </button>
             </div>
           </m.div>
@@ -102,37 +121,37 @@ export default function ContactForm() {
 
             <div className="grid gap-5 md:grid-cols-2">
               <div>
-                <label className={label} htmlFor="cf-name">Vardas</label>
+                <label className={label} htmlFor="cf-name">{t.name}</label>
                 <input id="cf-name" name="name" autoComplete="name" required value={name} onChange={e=>setName(e.target.value)} className={field} />
               </div>
               <div>
-                <label className={label} htmlFor="cf-email">El. paštas</label>
+                <label className={label} htmlFor="cf-email">{t.email}</label>
                 <input id="cf-email" name="email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} className={field} />
               </div>
               <div className="md:col-span-2">
-                <label className={label} htmlFor="cf-phone">Telefonas</label>
+                <label className={label} htmlFor="cf-phone">{t.phone}</label>
                 <input id="cf-phone" name="phone" type="tel" autoComplete="tel" required value={phone} onChange={e=>setPhone(e.target.value)} className={field} />
               </div>
             </div>
 
             <div>
-              <label className={label} htmlFor="cf-message">Žinutė</label>
-              <textarea id="cf-message" name="message" required value={message} onChange={e=>setMessage(e.target.value)} rows={4} className={`${field} resize-none`} placeholder="Trumpai aprašykite poreikį..." />
+              <label className={label} htmlFor="cf-message">{t.message}</label>
+              <textarea id="cf-message" name="message" required value={message} onChange={e=>setMessage(e.target.value)} rows={4} className={`${field} resize-none`} placeholder={t.placeholder} />
             </div>
 
             <p className="text-small text-[var(--text-mute)]">
-              Pateiktus duomenis naudosime jūsų užklausai atsakyti ir vizitui suderinti. Plačiau –{' '}
-              <a href="/privatumo-politika/" className="underline underline-offset-2">Privatumo politikoje</a>.
+              {t.notice}{' '}
+              <a href={t.policyHref} className="underline underline-offset-2">{t.policy}</a>.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
               <button className="btn-ink" type="submit" disabled={status==="loading"} aria-busy={status==="loading"}>
-                {status === "loading" ? "Siunčiama..." : "Siųsti užklausą"}
+                {status === "loading" ? t.sending : t.send}
               </button>
 
               {/* Errors are announced, not signalled by colour alone. */}
               <p role="alert" aria-live="polite" className="text-small font-semibold text-danger">
-                {status === "error" ? "Įvyko klaida." : ""}
+                {status === "error" ? t.error : ""}
               </p>
             </div>
           </m.form>

@@ -17,16 +17,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -78,12 +78,12 @@ export default function PulinioAtverimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Pūlinio atvėrimas Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Stiprėjantis danties skausmas, patinusios dantenos ar veido srities tinimas gali rodyti, kad aplink
                   dantį arba minkštuosiuose burnos audiniuose susikaupė pūlingas turinys. Danties pūlinys yra
@@ -108,7 +108,7 @@ export default function PulinioAtverimas() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -116,13 +116,13 @@ export default function PulinioAtverimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Pūlinio atvėrimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Pūlinio atvėrimo kaina priklauso nuo pūlinio dydžio, vietos, drenavimo poreikio ir papildomo
                       gydymo. Tiksli kaina nustatoma įvertinus klinikinę situaciją.
                     </p>
@@ -130,14 +130,14 @@ export default function PulinioAtverimas() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Pūlinio atvėrimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Pūlinio atvėrimas ir drenavimas', '70 – 150 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -145,7 +145,7 @@ export default function PulinioAtverimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli pūlinio atvėrimo Klaipėdoje kaina aptariama individualios konsultacijos metu, atsižvelgiant į
                   konkrečią klinikinę situaciją.
                 </p>
@@ -155,24 +155,24 @@ export default function PulinioAtverimas() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis
                     konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime
                     į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios
                     konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -188,12 +188,12 @@ export default function PulinioAtverimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -213,9 +213,9 @@ export default function PulinioAtverimas() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra danties pūlinys?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra danties pūlinys?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Danties pūlinys – tai pūlių sankaupa, susidaranti organizmui reaguojant į bakterinę infekciją. Ji
                   gali formuotis prie danties šaknies viršūnės, dantenose, periodonto audiniuose arba aplink iš dalies
@@ -245,16 +245,16 @@ export default function PulinioAtverimas() {
           {/* SIMPTOMAI */}
           <motion.section id="simptomai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokie simptomai gali rodyti danties pūlinį?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokie simptomai gali rodyti danties pūlinį?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Danties pūlinio simptomai priklauso nuo infekcijos vietos, jos išplitimo ir organizmo reakcijos.
                 Skausmas gali būti pulsuojantis, stiprėjantis kramtant arba plintantis į ausį, smilkinį, žandikaulį
                 ar kaklą.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Apie pūlinį gali įspėti:</h3>
+                <h3 className="font-semibold text-ink">Apie pūlinį gali įspėti:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -269,15 +269,15 @@ export default function PulinioAtverimas() {
                     'karščiavimas, silpnumas ar bendras negalavimas',
                     'pasunkėjęs burnos išsižiojimas'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pūliniui savaime pratrūkus skausmas gali laikinai sumažėti, tačiau tai nereiškia, kad infekcija
                   išgijo. Jos šaltinis gali likti danties šaknų kanaluose, periodonto audiniuose ar kaule.
@@ -295,9 +295,9 @@ export default function PulinioAtverimas() {
           {/* KADA BUTINAS */}
           <motion.section id="kada-butinas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada būtinas pūlinio atvėrimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada būtinas pūlinio atvėrimas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pūlinio atvėrimas gali būti reikalingas, kai minkštuosiuose audiniuose susiformuoja aiški pūlių
                   sankaupa, kurios negalima tinkamai pašalinti kitu būdu. Incizijos metu gleivinėje atliekamas nedidelis
@@ -327,18 +327,18 @@ export default function PulinioAtverimas() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekamas pūlinio atvėrimas klinikoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekamas pūlinio atvėrimas klinikoje?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Pūlinio atvėrimo eiga priklauso nuo jo vietos, dydžio, infekcijos šaltinio ir aplinkinių audinių
                 būklės.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Burnos būklės ir infekcijos židinio įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Burnos būklės ir infekcijos židinio įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gydytojas apžiūri skausmingą sritį, dantis, dantenas ir aplinkinius audinius. Paciento klausiama
                     apie simptomų pradžią, bendrą sveikatos būklę, vartojamus vaistus ir alergijas. Prireikus
                     atliekamas radiologinis tyrimas.
@@ -346,9 +346,9 @@ export default function PulinioAtverimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Vietinės nejautros taikymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Vietinės nejautros taikymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Prieš procedūrą taikoma vietinė nejautra, padedanti sumažinti skausmą. Esant ūmiam uždegimui,
                     anestetiko poveikis pačiame infekcijos židinyje gali būti silpnesnis, todėl nejautros metodas
                     parenkamas individualiai.
@@ -356,18 +356,18 @@ export default function PulinioAtverimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Pūlinio atvėrimas ir turinio pašalinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Pūlinio atvėrimas ir turinio pašalinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gleivinėje ties pūlių sankaupa atliekamas nedidelis pjūvis. Per susidariusią angą pašalinamas
                     pūlingas turinys ir sumažinamas audiniuose susikaupęs spaudimas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Žaizdos praplovimas ir drenavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Žaizdos praplovimas ir drenavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pūlinio ertmė gali būti atsargiai praplaunama. Jei tikėtina, kad pjūvio vieta greitai užsivers,
                     gali būti įdedamas drenas. Tai siaura lanksti juostelė arba vamzdelis, laikinai palaikantis atvirą
                     nutekėjimo kelią. Dreno poreikį ir pašalinimo laiką nustato gydytojas.
@@ -375,9 +375,9 @@ export default function PulinioAtverimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Tolesnio gydymo plano sudarymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Tolesnio gydymo plano sudarymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atvėrus pūlinį nustatoma, kaip bus gydoma jo priežastis. Jei infekcija kilo šaknų kanaluose, gali
                     būti atliekamas endodontinis gydymas. Jei priežastis yra periodonto liga, reikalingas
                     periodontologinis gydymas. Dantį, kurio patikimai išsaugoti neįmanoma, gali tekti pašalinti.
@@ -390,9 +390,9 @@ export default function PulinioAtverimas() {
           {/* PO PROCEDŪROS */}
           <motion.section id="po-procedūros" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ką svarbu žinoti po procedūros?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ką svarbu žinoti po procedūros?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Po pūlinio atvėrimo sumažėjęs spaudimas dažnai palengvina skausmą, tačiau gydyta vieta dar gali būti
                   jautri. Nedidelis kraujavimas ar skysčio tekėjimas iš drenuotos srities gali būti susijęs su gijimu.
@@ -423,11 +423,11 @@ export default function PulinioAtverimas() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pūlinių gydymas reikalauja ne tik sumažinti skausmą ar pašalinti susikaupusį pūlingą turinį, bet ir
                   tiksliai nustatyti infekcijos šaltinį. Bangų odontologijos klinikoje paciento būklė vertinama
@@ -456,11 +456,11 @@ export default function PulinioAtverimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis pūlinio gydymui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu jaučiate stiprų dantų skausmą, tinimą ar kitus pūlinio požymius, nedelskite ir kreipkitės į
                   Bangų odontologijos kliniką. Įvertinsime situaciją, atliksime reikalingą gydymą ir aptarsime tolesnio
@@ -473,7 +473,7 @@ export default function PulinioAtverimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

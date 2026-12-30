@@ -17,16 +17,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -77,12 +77,12 @@ export default function DantuBalinimoKapos() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų balinimo kapos Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų spalva laikui bėgant gali keistis dėl natūralių senėjimo procesų, kavos, arbatos, tabako,
                   dažančių maisto produktų ar kitų kasdienių įpročių. Kai norima palaipsniui pašviesinti natūralių
@@ -100,7 +100,7 @@ export default function DantuBalinimoKapos() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -108,13 +108,13 @@ export default function DantuBalinimoKapos() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantų balinimo kapų kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Balinimo kapų kaina priklauso nuo pasirinktos sistemos, individualių kapų gamybos, balinamosios
                       priemonės ir reikalingų vizitų. Todėl tiksli dantų balinimo kapų kaina nustatoma po konsultacijos
                       ir burnos būklės įvertinimo.
@@ -123,14 +123,14 @@ export default function DantuBalinimoKapos() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Dantų balinimo kapos</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Individualios balinimo kapos (be balinimo gelio)', 'nuo 200 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -138,7 +138,7 @@ export default function DantuBalinimoKapos() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli dantų balinimo kapų Klaipėdoje kaina aptariama individualios konsultacijos metu, atsižvelgiant
                   į konkrečią klinikinę situaciją.
                 </p>
@@ -148,24 +148,24 @@ export default function DantuBalinimoKapos() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis
                     konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime
                     į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios
                     konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -181,12 +181,12 @@ export default function DantuBalinimoKapos() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -206,9 +206,9 @@ export default function DantuBalinimoKapos() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra dantų balinimas kapomis?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra dantų balinimas kapomis?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų balinimas kapomis – tai namuose atliekama estetinė procedūra, kurios metu į individualiai
                   pagamintas kapas dedamas nedidelis gydytojo parinktos balinamosios priemonės kiekis. Kapos uždedamos
@@ -237,9 +237,9 @@ export default function DantuBalinimoKapos() {
           {/* KAM TINKA */}
           <motion.section id="kam-tinka" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kam tinka dantų balinimo kapos?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kam tinka dantų balinimo kapos?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Balinimo kapos gali būti tinkamos pacientams, norintiems palaipsniui pašviesinti natūralių dantų
                   atspalvį ir procedūrą atlikti patogiu metu namuose. Šis metodas dažnai pasirenkamas, kai dantys
@@ -254,7 +254,7 @@ export default function DantuBalinimoKapos() {
               </div>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dantų balinimą gali reikėti atidėti, jei:</h3>
+                <h3 className="font-semibold text-ink">Dantų balinimą gali reikėti atidėti, jei:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -265,16 +265,16 @@ export default function DantuBalinimoKapos() {
                     'pacientas laukiasi arba maitina krūtimi',
                     'balinamosios priemonės negalima saugiai naudoti pagal instrukcijas'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
+              <div className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                <p className="text-sm muted leading-relaxed">
                   Ne visi spalvos pokyčiai į balinimą reaguoja vienodai. Jei patamsėjęs vienas anksčiau šaknų kanalais
                   gydytas dantis, išorinės balinimo kapos gali nesuteikti tolygaus rezultato. Tokiu atveju gali būti
                   svarstomas vidinis danties balinimas arba kitas estetinis sprendimas.
@@ -286,44 +286,44 @@ export default function DantuBalinimoKapos() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip vyksta dantų balinimas kapomis?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip vyksta dantų balinimas kapomis?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Balinimas kapomis atliekamas keliais nuosekliais etapais.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Burnos būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Burnos būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Apžiūrimi dantys, dantenos ir esamos restauracijos. Įvertinama pradinė dantų spalva, jautrumas ir
                     paciento lūkesčiai. Jei nustatomos burnos ligos, pirmiausia sudaromas jų gydymo planas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dantų atspaudų arba skaitmeninio vaizdo gavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Dantų atspaudų arba skaitmeninio vaizdo gavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kad kapos tiksliai atitiktų dantų formą, paimami tradiciniai atspaudai arba atliekamas skaitmeninis
                     skenavimas. Pagal gautus duomenis sukuriamas dantų modelis.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Individualių balinimo kapų gamyba</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Individualių balinimo kapų gamyba</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pagaminamos plonos ir skaidrios kapos. Vizito metu patikrinama, ar jos patogios, nespaudžia
                     dantenų, lengvai užsideda ir stabiliai laikosi ant dantų.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Balinamosios priemonės naudojimas namuose</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Balinamosios priemonės naudojimas namuose</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientui parodoma, kiek priemonės dėti į kapas, kaip jas užsidėti ir kiek laiko nešioti. Balinimo
                     laikotarpis gali trukti nuo kelių dienų iki kelių savaičių, tačiau jo nereikėtų savarankiškai
                     ilginti. Tikslus režimas priklauso nuo produkto koncentracijos ir dantų reakcijos.
@@ -331,16 +331,16 @@ export default function DantuBalinimoKapos() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Rezultato įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Rezultato įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Po rekomenduoto balinimo laikotarpio gali būti atliekama kontrolinė apžiūra. Įvertinamas pasiektas
                     atspalvis, jautrumas ir tolesnės priežiūros poreikis.
                   </p>
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Galutinis rezultatas priklauso nuo pradinės dantų spalvos, pigmentacijos pobūdžio ir individualių
                 dantų audinių savybių. Todėl tikslus pašviesėjimo laipsnis negali būti garantuojamas iš anksto.
               </p>
@@ -350,9 +350,9 @@ export default function DantuBalinimoKapos() {
           {/* KĄ SVARBU ŽINOTI */}
           <motion.section id="ka-zinoti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ką svarbu žinoti balinant dantis namuose?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ką svarbu žinoti balinant dantis namuose?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Balinimo kapas ir priemonę reikia naudoti tik pagal gydytojo pateiktas rekomendacijas. Ilgesnis
                   nešiojimas ar didesnis gelio kiekis nebūtinai pagerina rezultatą, tačiau gali padidinti jautrumo ir
@@ -385,11 +385,11 @@ export default function DantuBalinimoKapos() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų balinimas turėtų būti planuojamas įvertinus ne tik pageidaujamą spalvą, bet ir bendrą burnos
                   būklę. Bangų odontologijos klinikoje pirmiausia nustatoma, ar balinimas pacientui tinkamas ir kokio
@@ -417,11 +417,11 @@ export default function DantuBalinimoKapos() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis dantų balinimo kapų konsultacijai Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu svarstote apie dantų balinimą namuose, kviečiame registruotis konsultacijai Bangų odontologijos
                   klinikoje. Vizito metu bus įvertinta Jūsų burnos būklė, aptartos galimos gydymo alternatyvos ir
@@ -434,7 +434,7 @@ export default function DantuBalinimoKapos() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

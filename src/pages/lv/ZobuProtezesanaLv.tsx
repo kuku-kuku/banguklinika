@@ -26,10 +26,10 @@ const item = {
 const sectionWrap = 'mb-10 scroll-mt-36 2xl:scroll-mt-24'
 
 // ─── Design tokens (matching AI mockup palette) ───────────────────────────────
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
-const SM = '#e6eff5'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
+const SM = 'var(--shell)'
 
 function CheckIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -102,28 +102,28 @@ export default function ZobuProtezesanaLv() {
 
           {/* HERO */}
           <motion.header
-            className="mb-10 rounded-[28px] border border-sky-200/40 bg-white overflow-hidden shadow-soft"
+            className="mb-10 rounded-image border border-hairline-strong bg-white overflow-hidden"
             variants={item}
           >
             <div className="grid lg:grid-cols-[5fr_7fr] gap-0 items-stretch">
               <div className="p-6 sm:p-8 lg:p-10">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4" style={{ color: P }}>
+                <h1 className="text-h1 font-black mb-4" style={{ color: P }}>
                   <span style={{ color: S }}>Zobu protezēšana</span>{' '}
                   Klaipēdā
                 </h1>
-                <p className="text-base text-slate-600 leading-relaxed mb-6">
+                <p className="text-base muted leading-relaxed mb-6">
                   Zobu zaudēšana vai to nopietns bojājums var ietekmēt ne tikai smaida estētiku, bet arī košļāšanas funkciju, runu un vispārējo pašsajūtu. Mūsdienu zobārstniecība ļauj efektīvi atjaunot zobus, taču pacientiem bieži svarīgs arī cenas aspekts. Tieši tāpēc Bangų zobārstniecības klīnikā tiek panākta augstas ārstēšanas kvalitātes, progresīvu tehnoloģiju un racionālas cenu politikas saskaņa.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Reģistrēties konsultācijai
                   </Link>
                   <a
                     href="#cenas"
-                    className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-sky-200 text-slate-700 hover:bg-sky-50 transition"
+                    className="btn-line"
                   >
                     Skatīt cenas
                   </a>
@@ -142,23 +142,23 @@ export default function ZobuProtezesanaLv() {
 
           <motion.div
             variants={item}
-            className="mb-10 rounded-3xl border border-sky-200/40 p-7 sm:p-8"
+            className="mb-10 rounded-image border border-hairline-strong p-7 sm:p-8"
             style={{ backgroundColor: SL }}
           >
-            <p className="text-lg text-slate-600 leading-relaxed">
+            <p className="text-lg muted leading-relaxed">
               Bangų zobārstniecības klīnikā Klaipēdā tiek veikta pieejama zobu protezēšana, nezaudējot profesionalitāti vai estētiku. Izmantojot modernas digitālās tehnoloģijas, piemēram, 3D CEREC sistēmu, tiek optimizēts ārstēšanas process, samazināts laika patēriņš un pacientiem tiek piedāvāti pievilcīgi, ilgstoši risinājumi. Katram pacientam tiek izveidots individuāls protezēšanas plāns, ņemot vērā vajadzības, mutes stāvokli un vēlmes.
             </p>
           </motion.div>
 
           {/* CENAS */}
           <motion.section id="cenas" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
               <div>
-                <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                   Zobu protezēšanas cenas
                 </h2>
-                <p className="text-slate-600">
+                <p className="muted">
                   Zobu protezēšanas cena atkarīga no izvēlētā risinājuma, izmantotajiem materiāliem, protezēšanas tehnoloģijas un individuālā pacienta mutes stāvokļa. Bangų zobārstniecības klīnikā katram pacientam tiek izveidots individuāls protezēšanas plāns, tāpēc galīgā cena tiek noteikta tikai pēc konsultācijas un diagnostikas.
                 </p>
               </div>
@@ -169,17 +169,17 @@ export default function ZobuProtezesanaLv() {
                 ['Konsultācija', '30 €'],
                 ['Ārstēšanas plāna izveide', '50 €'],
               ].map(([name, price], i) => (
-                <div key={i} className="flex justify-between items-center bg-white rounded-2xl px-5 py-3 border" style={{ borderColor: S }}>
-                  <span className="text-slate-700 text-sm font-medium">{name}</span>
+                <div key={i} className="flex justify-between items-center bg-white rounded-card px-5 py-3 border" style={{ borderColor: 'var(--hairline-strong)' }}>
+                  <span className="muted text-sm font-medium">{name}</span>
                   <span className="font-extrabold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                 </div>
               ))}
             </div>
 
             <div className="grid md:grid-cols-2 gap-5">
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Protezēšana uz zobiem</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Pagaidu plastmasas kronītis (kabinetā)',    '65 €'],
                     ['Pagaidu plastmasas kronītis (laboratorijā)', '90 €'],
@@ -195,16 +195,16 @@ export default function ZobuProtezesanaLv() {
                     ['Pastāvīga kronīša cementēšana (ārpus ārstniecības)', '50 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{name}</span>
+                      <span className="muted text-sm">{name}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Protezēšana uz implantiem</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Pagaidu kronītis uz implanta (ar pagaidu balsta cenu)', '200 €'],
                     ['Nospiedumi / skenēšana no implantiem',           '150 €'],
@@ -215,16 +215,16 @@ export default function ZobuProtezesanaLv() {
                     ['Individuāls balsts',                            '200 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{name}</span>
+                      <span className="muted text-sm">{name}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Plāksnes, lāminas, kapas</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Kosmētiskā plāksne (plastmasas, cieta)',      '210 €'],
                     ['Kosmētiskā plāksne (termoplastiska, mīksta)',  '320 €'],
@@ -241,16 +241,16 @@ export default function ZobuProtezesanaLv() {
                     ['Cietā kapa pret bruksismu',                      '150 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{name}</span>
+                      <span className="muted text-sm">{name}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+              <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Papildu procedūras</h3>
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-hairline">
                   {[
                     ['Diagnostiskie modeļi',                        '20 €'],
                     ['Zoba vaskošana (1 gab.)',                  '20 €'],
@@ -263,7 +263,7 @@ export default function ZobuProtezesanaLv() {
                     ['Kombinētais košļāšanas balsts',                                 '90 €'],
                   ].map(([name, price], i) => (
                     <div key={i} className="flex justify-between items-center py-2.5">
-                      <span className="text-slate-600 text-sm">{name}</span>
+                      <span className="muted text-sm">{name}</span>
                       <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
@@ -271,7 +271,7 @@ export default function ZobuProtezesanaLv() {
               </div>
             </div>
 
-            <p className="text-slate-500 text-sm mt-6">
+            <p className="muted text-sm mt-6">
               Precīzu zobu protezēšanas cenu apspriež individuālas konsultācijas laikā, novērtējot pacienta mutes stāvokli, izvēlēto tehnoloģiju un ārstēšanas apjomu. Caurredzama cenu politika un progresīvās tehnoloģijas ļauj Bangų zobārstniecības klīnikā piedāvāt finansiāli pieejamus protezēšanas risinājumus, nezaudējot kvalitāti, estētiku un ilgmūžību.
             </p>
             </div>
@@ -279,25 +279,25 @@ export default function ZobuProtezesanaLv() {
 
           {/* CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām reģistrēties zobu protezēšanas konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja domājat par zobu protezēšanu vai meklējat risinājumu, kā atjaunot zaudētos vai stipri bojātos zobus, aicinām reģistrēties konsultācijai Bangų zobārstniecības klīnikā. Konsultācijas laikā tiek novērtēts Jūsu mutes stāvoklis, apspriesti iespējamie ārstēšanas varianti un izvēlēts individuāls risinājums, ņemot vērā Jūsu vajadzības un vēlmes.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs cenšamies, lai zobu protezēšana būtu skaidrs, drošs un ērts process. Modernās tehnoloģijas, pieredzējuši speciālisti un caurredzama cenu politika ļauj piedāvāt racionālus risinājumus gan funkcijas, gan estētikas ziņā.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Reģistrējieties zobu protezēšanas konsultācijai un speriet pirmo soli uz uzticamu un estētisku risinājumu. Pieejama zobu protezēšana Klaipēdā var būt saskaņota ar augstu kvalitāti un ilgtermiņa rezultātu, ja ārstēšana tiek plānota atbildīgi un individuāli.
                   </p>
 
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts izsmeļošs klīniskais novērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -314,13 +314,13 @@ export default function ZobuProtezesanaLv() {
 
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Reģistrēties vizītei
                   </Link>
                 </div>
 
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Donatas Bitinas — protezējošs ārsts Bangų klīnikā"
@@ -340,10 +340,10 @@ export default function ZobuProtezesanaLv() {
 
           {/* PIRMS / PĒC */}
           <motion.section id="pirms-pec" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl overflow-hidden border border-sky-200/40" style={{ backgroundColor: SL }}>
+            <div className="rounded-image overflow-hidden border border-hairline-strong" style={{ backgroundColor: SL }}>
               <div className="p-7 sm:p-10 lg:p-12">
                 <div className="text-center mb-10">
-                  <h2 className="text-3xl font-extrabold tracking-tight mb-3" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold mb-3" style={{ color: P }}>
                     Pirms un pēc zobu protezēšanas
                   </h2>
                   <div className="h-1.5 w-20 mx-auto rounded-full" style={{ backgroundColor: S }} />
@@ -360,7 +360,7 @@ export default function ZobuProtezesanaLv() {
                   </div>
 
                   <div className="space-y-7 md:pl-4 lg:pl-8">
-                    <h3 className="text-2xl font-bold" style={{ color: P }}>Atgriežam pašpārliecinātību</h3>
+                    <h3 className="text-h3 font-bold" style={{ color: P }}>Atgriežam pašpārliecinātību</h3>
                     <div className="space-y-6">
                       {[
                         {
@@ -381,14 +381,14 @@ export default function ZobuProtezesanaLv() {
                       ].map(({ icon, title, desc }, i) => (
                         <div key={i} className="flex gap-4">
                           <div
-                            className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center shadow-sm"
+                            className="flex-shrink-0 w-12 h-12 rounded-card flex items-center justify-center"
                             style={{ backgroundColor: 'white', color: S }}
                           >
                             {icon}
                           </div>
                           <div>
                             <h4 className="font-bold mb-1" style={{ color: P }}>{title}</h4>
-                            <p className="text-slate-600 text-sm">{desc}</p>
+                            <p className="muted text-sm">{desc}</p>
                           </div>
                         </div>
                       ))}
@@ -401,13 +401,13 @@ export default function ZobuProtezesanaLv() {
 
           {/* KAS IR PROTEZĒŠANA */}
           <motion.section id="kas-ir" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 overflow-hidden" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong overflow-hidden" style={{ backgroundColor: SL }}>
               <div className="grid lg:grid-cols-[1fr_480px]">
                 <div className="p-7 sm:p-10 lg:p-12 space-y-6">
-                  <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                     Kas ir zobu protezēšana?
                   </h2>
-                  <div className="text-slate-600 leading-relaxed text-lg space-y-5">
+                  <div className="muted leading-relaxed text-lg space-y-5">
                     <p>
                       Zobu protezēšana ir zobārstniecības procedūra, kuras laikā tiek atjaunoti zaudēti vai stipri bojāti zobi, izmantojot dažādus risinājumus. Protezēšanas mērķis — atgriezt pilnvērtīgu košļāšanas funkciju, estētisku izskatu un komfortu ikdienā.
                     </p>
@@ -431,13 +431,13 @@ export default function ZobuProtezesanaLv() {
 
           {/* KAD NEPIECIEŠAMA */}
           <motion.section id="kad-nepieciesama" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 overflow-hidden" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong overflow-hidden" style={{ backgroundColor: SL }}>
               <div className="grid lg:grid-cols-[1fr_480px]">
                 <div className="p-7 sm:p-10 lg:p-12 space-y-7">
-                  <h2 className="text-3xl font-extrabold tracking-tight leading-tight" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                     Kad nepieciešama zobu protezēšana?
                   </h2>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Zobu protezēšana ir ieteicama gadījumos, kad dabīgo zobu struktūra vairs nevar pilnīgi pildīt savu funkciju vai kad zobu trūkums ietekmē ikdienas komfortu. Laikus izvēlēts protezēšanas risinājums palīdz izvairīties no turpmākām mutes veselības problēmām un sarežģītākas ārstēšanas nākotnē.
                   </p>
                   <ul className="grid sm:grid-cols-2 gap-3">
@@ -448,18 +448,18 @@ export default function ZobuProtezesanaLv() {
                       'radušās estētiskas problēmas, kas mazina pašpārliecinātību smaidā',
                       'mainījies sakodiens vai sajūtams diskomforts žokļa apvidū',
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-3 bg-white/60 rounded-2xl px-4 py-3 border border-sky-200/40">
+                      <li key={i} className="flex items-start gap-3 bg-white/60 rounded-card px-4 py-3 border border-hairline-strong">
                         <span
                           className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-white"
                           style={{ backgroundColor: S }}
                         >
                           <CheckIcon className="w-3.5 h-3.5" />
                         </span>
-                        <span className="text-slate-700 text-sm leading-relaxed">{text}</span>
+                        <span className="muted text-sm leading-relaxed">{text}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Šādos gadījumos individuāli plānots un racionāli izvēlēts risinājums ļauj nodrošināt, lai zobu protezēšana Klaipēdā būtu ne tikai pieejama, bet arī efektīva ilgtermiņā.
                   </p>
                 </div>
@@ -486,7 +486,7 @@ export default function ZobuProtezesanaLv() {
             <div className="p-7 sm:p-10 lg:p-12">
               <div className="grid lg:grid-cols-2 gap-12 items-center">
                 <div className="order-2 lg:order-1">
-                  <div className="bg-white p-2 rounded-[2rem] shadow-lg">
+                  <div className="bg-white p-2 rounded-image">
                     <img
                       src="/protezavimas-cerec.png"
                       alt="3D CEREC tehnoloģija zobu protezēšanai"
@@ -496,22 +496,22 @@ export default function ZobuProtezesanaLv() {
                 </div>
 
                 <div className="order-1 lg:order-2 space-y-7">
-                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                     3D CEREC tehnoloģija —{' '}
                     <span style={{ color: S }}>zobs vienas vizītes laikā</span>
                   </h2>
-                  <p className="text-lg leading-relaxed text-slate-600">
+                  <p className="text-lg leading-relaxed muted">
                     Bangų zobārstniecības klīnikā zobu protezēšanai plaši tiek izmantota progresīvā 3D CEREC tehnoloģija, kas ļauj sasniegt īpaši precīzu un ātru rezultātu. Digitālās skenēšanas laikā tiek izveidots precīzs zobu modelis, kas ļauj individuāli piemērot katru restaurāciju atbilstoši pacienta anatomijai.
                   </p>
 
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-white p-5 rounded-2xl border" style={{ borderColor: `${S}25` }}>
+                    <div className="bg-white p-5 rounded-card border" style={{ borderColor: "var(--hairline-strong)" }}>
                       <p className="text-3xl font-extrabold mb-1" style={{ color: S }}>1 st.</p>
-                      <p className="text-sm text-slate-500">Vidējais procedūras ilgums</p>
+                      <p className="text-sm muted">Vidējais procedūras ilgums</p>
                     </div>
-                    <div className="bg-white p-5 rounded-2xl border" style={{ borderColor: `${S}25` }}>
+                    <div className="bg-white p-5 rounded-card border" style={{ borderColor: "var(--hairline-strong)" }}>
                       <p className="text-3xl font-extrabold mb-1" style={{ color: S }}>100%</p>
-                      <p className="text-sm text-slate-500">Bez metāla elementiem</p>
+                      <p className="text-sm muted">Bez metāla elementiem</p>
                     </div>
                   </div>
 
@@ -522,7 +522,7 @@ export default function ZobuProtezesanaLv() {
                       'izgatavot zoba protēzi vietā, tikai dažu stundu laikā',
                       'uzreiz veikt galīgo protezēšanu bez pagaidu kronīšiem',
                     ].map((text, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-slate-700 leading-relaxed">
+                      <li key={i} className="flex items-start gap-3 text-sm muted leading-relaxed">
                         <span
                           className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-white"
                           style={{ backgroundColor: S }}
@@ -534,7 +534,7 @@ export default function ZobuProtezesanaLv() {
                     ))}
                   </ul>
 
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Šī tehnoloģija ne tikai saīsina ārstēšanas laiku, bet arī ļauj optimizēt procesu, tāpēc pacientiem var tikt piedāvāta kvalitatīva zobu protezēšana, nezaudējot estētiku vai ilgmūžību. CEREC 3D risinājumi īpaši tiek novērtēti komforta, precizitātes un iespējas ātri atgriezt pilnvērtīgu smaidu dēļ.
                   </p>
                 </div>
@@ -544,29 +544,29 @@ export default function ZobuProtezesanaLv() {
 
           {/* MATERIĀLI */}
           <motion.section id="materiali" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
-            <h2 className="text-3xl font-extrabold tracking-tight mb-6" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <h2 className="text-h2 font-extrabold mb-6" style={{ color: P }}>
               No kādiem materiāliem tiek izgatavotas protēzes?
             </h2>
 
-            <p className="text-slate-600 leading-relaxed mb-10 max-w-3xl">
+            <p className="muted leading-relaxed mb-10 max-w-3xl">
               Zobu protezēšanas veiksme ir atkarīga ne tikai no tehnoloģijām, bet arī no izvēlētajiem materiāliem. Bangų zobārstniecības klīnikā tiek izmantoti pasaulē atzīti, uzticami un estētiski materiāli, kas ļauj piedāvāt risinājumus, kas atbilst gan funkcionālajām, gan estētiskajām pacientu vēlmēm. Pareizi izvēlēts materiāls palīdz nodrošināt komfortu, ilgmūžību un dabisku izskatu.
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white p-10 rounded-3xl border shadow-sm hover:shadow-xl transition-shadow" style={{ borderColor: `${P}15` }}>
-                <h3 className="text-2xl font-extrabold mb-5 flex items-center gap-3" style={{ color: P }}>
-                  <span className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${P}0d` }}>
+              <div className="bg-white p-10 rounded-image border transition-shadow" style={{ borderColor: "var(--hairline-strong)" }}>
+                <h3 className="text-h3 font-bold mb-5 flex items-center gap-3" style={{ color: P }}>
+                  <span className="w-10 h-10 rounded-card flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "var(--shell)" }}>
                     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: P }}>
                       <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
                     </svg>
                   </span>
                   Cirkonija oksīda keramika
                 </h3>
-                <p className="text-slate-600 mb-5 leading-relaxed">
+                <p className="muted mb-5 leading-relaxed">
                   Cirkonija keramika ir viens no progresīvākajiem un uzticamākajiem materiāliem mūsdienu zobu protezēšanā. Tā tiek izgatavota no saspiestiem kristāliem, tāpēc izceļas ar īpaši lielu izturību un nolietojumizturību. Šo īpašību dēļ cirkonija keramika ir piemērota gan priekšējo, gan sānu zobu atjaunošanai.
                 </p>
-                <ul className="space-y-3 text-sm text-slate-700">
+                <ul className="space-y-3 text-sm muted">
                   {[
                     'ļoti precīzs pielāgojums, kas nodrošina komfortu no pirmās dienas',
                     'izturība pret aplikumiem, krāsas un formas izmaiņām',
@@ -580,24 +580,24 @@ export default function ZobuProtezesanaLv() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-slate-600 text-sm leading-relaxed mt-5">
+                <p className="muted text-sm leading-relaxed mt-5">
                   Ilgmūžības un minimālas kopšanas nepieciešamības dēļ cirkonija keramika ļauj sasniegt optimālu cenas un kvalitātes attiecību, tāpēc bieži tiek izvēlēta, meklējot uzticamu un pieejamu zobu protezēšanas risinājumu ilgtermiņā.
                 </p>
               </div>
 
-              <div className="bg-white p-10 rounded-3xl border shadow-sm hover:shadow-xl transition-shadow" style={{ borderColor: `${P}15` }}>
-                <h3 className="text-2xl font-extrabold mb-5 flex items-center gap-3" style={{ color: S }}>
-                  <span className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: `${S}0d` }}>
+              <div className="bg-white p-10 rounded-image border transition-shadow" style={{ borderColor: "var(--hairline-strong)" }}>
+                <h3 className="text-h3 font-bold mb-5 flex items-center gap-3" style={{ color: S }}>
+                  <span className="w-10 h-10 rounded-card flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "var(--shell)" }}>
                     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: S }}>
                       <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                     </svg>
                   </span>
                   Bezmetāla keramika — E-MAX (Ivoclar Vivadent)
                 </h3>
-                <p className="text-slate-600 mb-5 leading-relaxed">
+                <p className="muted mb-5 leading-relaxed">
                   Bezmetāla keramika E-MAX īpaši tiek novērtēta izcilās estētikas dēļ. Šis uz porcelāna pamata radītais materiāls izceļas ar lielisku gaismas caurlaidību, tāpēc protezēti zobi izskatās īpaši dabiski. Šī iemesla dēļ E-MAX visbiežāk tiek ieteikta priekšējo, redzamāko zobu atjaunošanai.
                 </p>
-                <ul className="space-y-3 text-sm text-slate-700">
+                <ul className="space-y-3 text-sm muted">
                   {[
                     'tiek saglabāta dabiska krāsas caurspīdība un mirdzums',
                     'zobi laika gaitā neiegūst matētu nokrāsu',
@@ -611,7 +611,7 @@ export default function ZobuProtezesanaLv() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-slate-600 text-sm leading-relaxed mt-5">
+                <p className="muted text-sm leading-relaxed mt-5">
                   Pareizi izvēloties indikācijas, bezmetāla keramika ļauj apvienot augstu estētiku un racionālu cenu, tāpēc tā var tikt iekļauta individuālā, pacientam pielāgotā protezēšanas plānā.
                 </p>
               </div>
@@ -621,19 +621,19 @@ export default function ZobuProtezesanaLv() {
 
           {/* PROTEZĒŠANA UZ IMPLANTIEM */}
           <motion.section id="implanti" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="flex flex-col md:flex-row gap-10 items-center">
                 <div className="flex-1 space-y-5">
-                  <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                     Protezēšana uz implantiem
                   </h2>
-                  <p className="text-slate-600 text-lg leading-relaxed">
+                  <p className="muted text-lg leading-relaxed">
                     Protezēšana uz implantiem tiek uzskatīta par vienu no progresīvākajām zobu atjaunošanas metodēm, kad zaudēto zobu vietā tiek nostiprinātas mākslīgās saknes — implanti, uz kuriem vēlāk tiek nostiprinātas individuāli izgatavotas protēzes. Šī metode ļauj atjaunot ne tikai zobu estētiku, bet arī dabisku košļāšanas sajūtu un stabilitāti.
                   </p>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Bangų zobārstniecības klīnikā protezēšana uz implantiem tiek veikta, izmantojot uzticamas un pasaulē atzītas sistēmas — Straumann® un Neodent® implantus. Uz implantiem nostiprinātās protēzes tiek izgatavotas tā, lai vizuāli un funkcionāli būtu gandrīz neatšķiramas no dabīgajiem zobiem. Tas ir risinājums, kas piemērots gan viena zoba atjaunošanai, gan vairāku vai visu zobu protezēšanai.
                   </p>
-                  <div className="p-5 rounded-2xl border-l-4" style={{ backgroundColor: `${P}0a`, borderLeftColor: P }}>
+                  <div className="p-5 rounded-card border-l-4" style={{ backgroundColor: "var(--shell)", borderLeftColor: P }}>
                     <p className="font-bold text-sm" style={{ color: P }}>
                       Uz implantiem balstīta protezēšana palīdz izvairīties no blakus zobu slīpēšanas, nodrošina labu sakodiena stabilitāti un palēnina žokļa kaula noārdīšanos. Lai gan tas ir ilgtermiņa risinājums, individuāla plānošana un tehnoloģiju izmantošana ļauj apvienot augstu kvalitāti un racionālas izmaksas, tāpēc pacientiem var tikt piedāvāta kvalitatīva zobu protezēšana, kas atbilst viņu vajadzībām.
                     </p>
@@ -654,12 +654,12 @@ export default function ZobuProtezesanaLv() {
 
           {/* PROCESS */}
           <motion.section id="process" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
-            <h2 className="text-3xl font-extrabold tracking-tight mb-10" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <h2 className="text-h2 font-extrabold mb-10" style={{ color: P }}>
               Kā notiek zobu protezēšana klīnikā?
             </h2>
 
-            <p className="text-slate-600 leading-relaxed mb-8 max-w-3xl">
+            <p className="muted leading-relaxed mb-8 max-w-3xl">
               Zobu protezēšana Bangų zobārstniecības klīnikā tiek veikta pēc skaidra un pacientam saprotama plāna. Viss process sākas ar izsmeļošu konsultāciju, kuras laikā tiek novērtēts mutes stāvoklis, apspriestas pacienta vēlmes un izvēlēts piemērotākais protezēšanas risinājums.
             </p>
 
@@ -691,20 +691,20 @@ export default function ZobuProtezesanaLv() {
                 },
               ].map(({ img, title, short, desc }, i) => (
                 <div key={i} className="group">
-                  <div className="overflow-hidden rounded-2xl mb-5">
+                  <div className="overflow-hidden rounded-card mb-5">
                     <img
                       src={img}
                       alt={title}
                       className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
-                  <p className="text-sm text-slate-600 sm:hidden">{short}</p>
-                  <p className="text-sm text-slate-600 hidden sm:block">{desc}</p>
+                  <p className="text-sm muted sm:hidden">{short}</p>
+                  <p className="text-sm muted hidden sm:block">{desc}</p>
                 </div>
               ))}
             </div>
 
-            <p className="text-slate-600 leading-relaxed mt-8">
+            <p className="muted leading-relaxed mt-8">
               Šāds secīgs process ļauj nodrošināt, ka protezēšana ir droša, ērta un vērsta uz ilgtermiņa rezultātu.
             </p>
             </div>
@@ -712,17 +712,17 @@ export default function ZobuProtezesanaLv() {
 
           {/* KALPOŠANAS LAIKS */}
           <motion.section id="kalpo" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SM }}>
-              <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SM }}>
+              <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                 Cik ilgi kalpo zobu protēzes?
               </h2>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Zobu protēžu kalpošanas laiks ir atkarīgs no vairākiem svarīgiem faktoriem — izvēlētajiem materiāliem, protezēšanas tehnoloģijas, pacienta mutes higiēnas ieradumiem un regulāras kopšanas. Mūsdienu zobārstniecība ļauj izveidot ilgmūžīgas un uzticamas protēzes, kas pareizi koptas var kalpot daudzus gadus.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Liela nozīme ir izmantotajiem materiāliem. Cirkonija oksīda keramikas protēzes izceļas ar īpaši lielu izturību un nolietojumizturību, tāpēc bieži kalpo ilgāk nekā tradicionālie risinājumi. Bezmetāla keramika E-MAX izceļas ar lieliskām estētiskām īpašībām un stabilu krāsu, tāpēc pareizi izvēlēta un kopta arī saglabā labu stāvokli ilgu laiku.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Pareizi plānota un profesionāli veikta protezēšana ļauj sasniegt optimālu cenas un kvalitātes attiecību. Pat izvēloties racionālus risinājumus, zobu protezēšana var būt ilgmūžīga un uzticama, ja tiek ievēroti speciālista ieteikumi un tiek pievērsta pietiekama uzmanība kopšanai.
               </p>
             </div>
@@ -730,23 +730,23 @@ export default function ZobuProtezesanaLv() {
 
           {/* PĒC PROTEZĒŠANAS */}
           <motion.section id="pec-protezesanas" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SL }}>
-              <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12 space-y-5" style={{ backgroundColor: SL }}>
+              <h2 className="text-h2 font-extrabold" style={{ color: P }}>
                 Kas svarīgi zināt pēc protezēšanas?
               </h2>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Pēc zobu protezēšanas organismam nepieciešams īss adaptācijas periods. Lai gan modernas protēzes tiek pielāgotas īpaši precīzi, pirmajās dienās var būt jūtama neliela neierasta sajūta vai viegls diskomforts — tā ir dabiska organisma reakcija, kas parasti ātri pāriet. Vairums pacientu jaunām protēzēm pielāgojas dažu dienu vai nedēļu laikā.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Pirmajā periodā ieteicams novērot savas sajūtas košļājot un runājot. Ja tiek sajusts spiediens, kairinājums vai mainīts sakodiens, svarīgi par to informēt zobārstu — bieži pietiek ar nelielu korekciju, lai protēzes kļūtu pilnīgi ērtas. Regulāras kontroles ļauj nodrošināt, ka protēzes piegulst precīzi un nerada ilgtermiņa diskomfortu.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Ikdienas mutes higiēna pēc protezēšanas ir īpaši svarīga. Protēzes, tāpat kā dabīgie zobi, ir rūpīgi jātīra, izmantojot piemērotas ierīces. Tas palīdz izvairīties no aplikumu uzkrāšanās, smaganu kairinājuma un nodrošina ilgāku protēžu kalpošanas laiku. Tāpat ieteicams ievērot individuālus mutes higiēnas speciālista sniegtos padomus.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Pirmajās dienās pēc procedūras ieteicams izvairīties no ļoti cieta vai lipīga ēdiena, kas varētu radīt papildu slodzi. Vēlāk, pielāgojoties protēzēm, pakāpeniski var atgriezties pie ierastā uztura. Regulāras profilaktiskas vizītes ļauj novērot protēžu stāvokli un laikus novērst iespējamās izmaiņas.
               </p>
-              <p className="text-slate-600 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Ievērojot šos ieteikumus, protezēšana kļūst ne tikai estētisks, bet arī ilgtermiņa risinājums, kas ļauj ikdienā justies pārliecināti un ērti.
               </p>
             </div>
@@ -754,12 +754,12 @@ export default function ZobuProtezesanaLv() {
 
           {/* MĪTI */}
           <motion.section id="miti" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
-            <h2 className="text-3xl font-extrabold tracking-tight mb-10" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <h2 className="text-h2 font-extrabold mb-10" style={{ color: P }}>
               Biežākie mīti par zobu protezēšanu
             </h2>
 
-            <p className="text-slate-600 leading-relaxed mb-8 max-w-3xl">
+            <p className="muted leading-relaxed mb-8 max-w-3xl">
               Zobu protezēšana joprojām ir aptīta ar dažādiem mītiem, kas bieži attur pacientus no laikus pieņemtiem lēmumiem. Mūsdienu zobārstniecība pēdējos gados ir strauji attīstījusies, tāpēc daudzas vecās pārliecības šodien vairs neatbilst realitātei.
             </p>
 
@@ -782,19 +782,19 @@ export default function ZobuProtezesanaLv() {
                   text:  'Cena ne vienmēr atspoguļo galīgo rezultātu. Izmantojot progresīvas tehnoloģijas, piemēram, CEREC, var optimizēt ārstēšanas procesu un samazināt papildu izmaksas. Tāpēc pieejama zobu protezēšana arī var būt augstas kvalitātes, ilgmūžīgs un estētisks risinājums, ja tā tiek veikta profesionālā klīnikā.',
                 },
               ].map(({ title, text }, i) => (
-                <div key={i} className="bg-white p-7 rounded-2xl flex gap-5 shadow-sm" style={{ border: `1px solid ${P}10` }}>
-                  <span className="flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm mt-0.5" style={{ backgroundColor: SL, color: P }}>
+                <div key={i} className="bg-white p-7 rounded-card flex gap-5" style={{ border: "1px solid var(--hairline-strong)" }}>
+                  <span className="flex-shrink-0 w-9 h-9 rounded-card flex items-center justify-center font-extrabold text-sm mt-0.5" style={{ backgroundColor: SL, color: P }}>
                     #{i + 1}
                   </span>
                   <div>
                     <h4 className="font-bold mb-2 text-lg" style={{ color: P }}>{title}</h4>
-                    <p className="text-sm text-slate-600">{text}</p>
+                    <p className="text-sm muted">{text}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <p className="text-slate-600 leading-relaxed mt-8">
+            <p className="muted leading-relaxed mt-8">
               Mītu atspēkošana palīdz pacientiem pieņemt lēmumus, pamatojoties uz faktiem, nevis bailēm, un drošāk spert soli uz pilnvērtīga smaida atjaunošanu.
             </p>
             </div>
@@ -802,8 +802,8 @@ export default function ZobuProtezesanaLv() {
 
           {/* KĀPĒC IZVĒLĒTIES */}
           <motion.section id="kapec-izvēlēties" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 shadow-soft p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
-              <h2 className="text-3xl font-extrabold tracking-tight mb-8" style={{ color: P }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <h2 className="text-h2 font-extrabold mb-8" style={{ color: P }}>
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
@@ -817,7 +817,7 @@ export default function ZobuProtezesanaLv() {
                       <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: S }}>
                         #{i + 1}
                       </span>
-                      <p className="text-slate-600 text-lg leading-relaxed">{text}</p>
+                      <p className="muted text-lg leading-relaxed">{text}</p>
                     </div>
                   ))}
                 </div>
@@ -840,7 +840,7 @@ export default function ZobuProtezesanaLv() {
                       <span className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ backgroundColor: S }}>
                         #{i + 3}
                       </span>
-                      <p className="text-slate-600 text-lg leading-relaxed">{text}</p>
+                      <p className="muted text-lg leading-relaxed">{text}</p>
                     </div>
                   ))}
                 </div>
@@ -850,13 +850,13 @@ export default function ZobuProtezesanaLv() {
             <div className="flex flex-wrap gap-3 mt-5">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                className="btn-ink"
               >
                 Reģistrēties vizītei
               </Link>
               <a
                 href="#cenas"
-                className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-sky-200 text-slate-700 hover:bg-sky-50 transition"
+                className="btn-line"
               >
                 Skatīt cenas
               </a>

@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -85,12 +85,12 @@ export default function ZandikaulioKauloPriauginimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Žandikaulio kaulo priauginimas Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų implantacija yra vienas patikimiausių būdų atkurti prarastus dantis, tačiau sėkmingam
                   implantui reikalingas pakankamas žandikaulio kaulo kiekis. Jei kaulas yra per siauras, per žemas
@@ -109,7 +109,7 @@ export default function ZandikaulioKauloPriauginimas() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -117,13 +117,13 @@ export default function ZandikaulioKauloPriauginimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Žandikaulio kaulo priauginimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Žandikaulio kaulo priauginimo kaina priklauso nuo trūkstamo kaulo tūrio, taikomo metodo ir procedūros
                       apimties. Prieš gydymą visuomet atliekama diagnostika, kurios metu įvertinama situacija ir parenkamas
                       tinkamiausias kaulo augmentacijos sprendimas.
@@ -132,14 +132,14 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Kaulo priauginimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Žandikaulio kaulo priauginimas', 'nuo 450 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -147,7 +147,7 @@ export default function ZandikaulioKauloPriauginimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli žandikaulio kaulo priauginimo Klaipėdoje kaina aptariama individualios konsultacijos metu, atsižvelgiant
                   į konkrečią klinikinę situaciją. Skaidri kainodara ir profesionalus požiūris leidžia pacientams jaustis
                   užtikrintai ir priimti informuotą sprendimą.
@@ -160,22 +160,22 @@ export default function ZandikaulioKauloPriauginimas() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -191,13 +191,13 @@ export default function ZandikaulioKauloPriauginimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -220,9 +220,9 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra žandikaulio kaulo priauginimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra žandikaulio kaulo priauginimas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Žandikaulio kaulo priauginimas, dar vadinamas kaulo augmentacija, yra chirurginė procedūra, kurios
                   metu atkuriamas arba padidinamas žandikaulio kaulo tūris. Ji dažniausiai atliekama tada, kai
@@ -251,9 +251,9 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* PRIEŽASTIS */}
           <motion.section id="priezastis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kodėl žandikaulio kaulas nyksta?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kodėl žandikaulio kaulas nyksta?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Žandikaulio kaulas yra gyvas audinys, kuris reaguoja į kramtymo krūvį. Kol burnoje yra natūralus
                   dantis, jo šaknis perduoda kramtymo apkrovą kaului ir padeda palaikyti jo tūrį. Netekus danties,
@@ -283,16 +283,16 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* KADA REIKALINGAS */}
           <motion.section id="kada-reikalingas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada reikalingas kaulo priauginimas prieš implantaciją?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada reikalingas kaulo priauginimas prieš implantaciją?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Kaulo priauginimas prieš implantaciją gali būti reikalingas tada, kai 3D tyrimas ar klinikinis
                 įvertinimas parodo, kad implantui nepakanka kaulo aukščio, pločio ar tankio. Tokiu atveju pirmiausia
                 turi būti atkuriama atrama, kuri leistų saugiai ir tiksliai suplanuoti implantą.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Kaulo priauginimas gali būti rekomenduojamas, kai:</h3>
+                <h3 className="font-semibold text-ink">Kaulo priauginimas gali būti rekomenduojamas, kai:</h3>
                 <div className="grid gap-3">
                   {[
                     'dantis buvo prarastas seniai ir kaulas toje vietoje sunyko',
@@ -303,17 +303,17 @@ export default function ZandikaulioKauloPriauginimas() {
                     'reikia atkurti dantenų ir kaulo kontūrą būsimam protezavimui',
                     '3D tyrimas rodo, kad implantui trūksta stabilios atramos',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Ne visais atvejais kaulo priauginimas yra vienintelis kelias. Kartais galima parinkti kitokį
                   implantą, pakeisti jo padėtį arba pasirinkti alternatyvų dantų atkūrimo planą. Todėl labai svarbu,
@@ -331,9 +331,9 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* KAIP NUSTATOMA */}
           <motion.section id="nustatymas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip nustatoma, ar kaulo priauginimas būtinas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip nustatoma, ar kaulo priauginimas būtinas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vien apžiūros dažnai nepakanka norint įvertinti, ar pacientui reikalingas kaulo priauginimas.
                   Išoriškai dantenos gali atrodyti pakankamos apimties, tačiau po jomis esantis kaulas gali būti
@@ -363,9 +363,9 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* METODAI */}
           <motion.section id="metodai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokie yra žandikaulio kaulo priauginimo būdai?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokie yra žandikaulio kaulo priauginimo būdai?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Žandikaulio kaulo priauginimo būdas parenkamas individualiai, įvertinus kaulo trūkumo vietą,
                 apimtį, būsimų implantų padėtį ir bendrą burnos būklę. Vieniems pacientams pakanka nedidelio kaulo
                 tūrio atkūrimo, kitiems gali reikėti sudėtingesnio pasiruošimo implantacijai.
@@ -373,8 +373,8 @@ export default function ZandikaulioKauloPriauginimas() {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Kaulo augmentacija vieno ar kelių dantų srityje</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Kaulo augmentacija vieno ar kelių dantų srityje</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tai vienas dažniausių kaulo priauginimo būdų, kai reikia padidinti kaulo plotį ar aukštį
                     konkrečioje vietoje. Šis metodas taikomas tada, kai planuojamam implantui trūksta stabilios
                     atramos, tačiau kaulo defektas nėra labai didelės apimties.
@@ -382,8 +382,8 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Alveolės išsaugojimas po danties šalinimo</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Alveolės išsaugojimas po danties šalinimo</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kai dantis šalinamas ir ateityje planuojama implantacija, gali būti atliekamas alveolės
                     išsaugojimas. Po danties pašalinimo į jo vietą įdedama kaulo pakaitalo medžiaga, padedanti
                     sumažinti kaulo tūrio netekimą gijimo metu ir palengvinti vėlesnį implantacijos planavimą.
@@ -391,8 +391,8 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Sinuso dugno pakėlimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Sinuso dugno pakėlimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Viršutinio žandikaulio krūminių dantų srityje kartais trūksta kaulo aukščio dėl arti esančio
                     žandinio sinuso. Tokiu atveju gali būti atliekamas sinuso dugno pakėlimas – procedūra, kurios
                     metu sukuriama daugiau vietos kaulo pakaitalui ir sudaromos sąlygos saugiam implanto įsriegimui.
@@ -400,8 +400,8 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Kaulo priauginimas kartu su implantacija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Kaulo priauginimas kartu su implantacija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Jei kaulo trūkumas nedidelis ir galima užtikrinti pirminį implanto stabilumą, kaulo priauginimas
                     gali būti atliekamas tos pačios procedūros metu kaip implantacija. Tai leidžia sutrumpinti
                     gydymo eigą, tačiau toks sprendimas tinka ne visais atvejais.
@@ -409,8 +409,8 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Didesnės apimties kaulo atstatymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Didesnės apimties kaulo atstatymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kai kaulo trūkumas ryškesnis, gali būti reikalingas platesnės apimties kaulo atstatymas.
                     Tokiais atvejais gydymas dažniausiai planuojamas etapais: pirmiausia atkuriamas kaulo tūris,
                     palaukiama gijimo, o implantacija atliekama vėliau.
@@ -423,9 +423,9 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* MEDŽIAGOS */}
           <motion.section id="medziagos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokios medžiagos naudojamos kaulo priauginimui?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokios medžiagos naudojamos kaulo priauginimui?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Kaulo priauginimui gali būti naudojamos skirtingos medžiagos. Tinkamiausias pasirinkimas priklauso
                   nuo kaulo trūkumo apimties, vietos, paciento sveikatos būklės, planuojamos implantacijos ir
@@ -465,9 +465,9 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekama žandikaulio kaulo priauginimo procedūra?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekama žandikaulio kaulo priauginimo procedūra?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Žandikaulio kaulo priauginimo procedūra Bangų odontologijos klinikoje planuojama nuosekliai,
                 remiantis diagnostikos duomenimis ir individualia paciento situacija. Tikslus planavimas leidžia
                 procedūrą atlikti saugiau ir numatyti tolimesnius implantacijos etapus.
@@ -475,9 +475,9 @@ export default function ZandikaulioKauloPriauginimas() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Konsultacija ir diagnostika</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Konsultacija ir diagnostika</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Įvertinama paciento burnos būklė, trūkstamų dantų vieta, dantenos, sąkandis ir bendras gydymo
                     poreikis. Prireikus atliekami radiologiniai tyrimai, padedantys tiksliai nustatyti kaulo
                     trūkumo apimtį.
@@ -485,9 +485,9 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">3D tyrimo įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">3D tyrimo įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kompiuterinės tomografijos ar kito 3D tyrimo duomenys leidžia įvertinti kaulo aukštį, plotį,
                     nervų, sinusų ir kitų anatominių struktūrų padėtį. Šis etapas ypač svarbus planuojant saugią
                     implantaciją.
@@ -495,9 +495,9 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gydymo plano sudarymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Gydymo plano sudarymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientui paaiškinama, ar reikalingas kaulo priauginimas, koks metodas tinkamiausias ir ar
                     implantaciją bus galima atlikti tuo pačiu metu. Aptariama ir kaulo priauginimo kaina, priklausanti
                     nuo procedūros apimties, naudojamų medžiagų ir papildomų gydymo etapų.
@@ -505,9 +505,9 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Procedūros atlikimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Procedūros atlikimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kaulo priauginimas atliekamas taikant vietinę nejautrą, todėl procedūros metu pacientas
                     neturėtų jausti skausmo. Gydytojas paruošia sritį, pritaiko pasirinktą kaulo pakaitalą ar kitą
                     medžiagą, prireikus naudoja membraną ir susiuva audinius.
@@ -515,9 +515,9 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gijimo laikotarpis</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Gijimo laikotarpis</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientui pateikiamos aiškios rekomendacijos dėl mitybos, burnos higienos, fizinio krūvio,
                     vaistų vartojimo ir kontrolinių vizitų. Gijimo metu svarbu laikytis gydytojo nurodymų, nerūkyti
                     ir stebėti savijautą.
@@ -525,9 +525,9 @@ export default function ZandikaulioKauloPriauginimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">06</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Implantacijos planavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">06</div>
+                  <h3 className="font-bold text-ink mb-2">Implantacijos planavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kai priaugintas kaulas sugija ir yra tinkamas implantui, planuojamas kitas gydymo etapas. Kai
                     kuriais atvejais implantacija gali būti atliekama kartu su kaulo priauginimu, tačiau jei
                     defektas didesnis, dažniausiai laukiama kelių mėnesių.
@@ -540,32 +540,32 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* DUK */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Dažniausiai užduodami klausimai apie žandikaulio kaulo priauginimą</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Dažniausiai užduodami klausimai apie žandikaulio kaulo priauginimą</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar kaulo priauginimas visada būtinas prieš implantaciją?</h3>
-                  <p className="text-slate-600 text-sm">Ne visada. Kaulo priauginimas reikalingas tik tada, kai esamo kaulo kiekio nepakanka saugiam implanto įsriegimui. Jei kaulo tūris pakankamas, implantacija gali būti atliekama be papildomo priauginimo.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar kaulo priauginimas visada būtinas prieš implantaciją?</h3>
+                  <p className="muted text-sm">Ne visada. Kaulo priauginimas reikalingas tik tada, kai esamo kaulo kiekio nepakanka saugiam implanto įsriegimui. Jei kaulo tūris pakankamas, implantacija gali būti atliekama be papildomo priauginimo.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar kaulo priauginimą galima atlikti kartu su implantacija?</h3>
-                  <p className="text-slate-600 text-sm">Kai kuriais atvejais taip. Jei kaulo trūkumas nedidelis ir galima užtikrinti pirminį implanto stabilumą, kaulo priauginimas gali būti atliekamas tuo pačiu metu kaip implantacija. Jei kaulo trūkumas didesnis, pirmiausia atliekamas priauginimas, o implantacija planuojama po gijimo.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar kaulo priauginimą galima atlikti kartu su implantacija?</h3>
+                  <p className="muted text-sm">Kai kuriais atvejais taip. Jei kaulo trūkumas nedidelis ir galima užtikrinti pirminį implanto stabilumą, kaulo priauginimas gali būti atliekamas tuo pačiu metu kaip implantacija. Jei kaulo trūkumas didesnis, pirmiausia atliekamas priauginimas, o implantacija planuojama po gijimo.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar žandikaulio kaulo priauginimas yra skausmingas?</h3>
-                  <p className="text-slate-600 text-sm">Procedūra atliekama taikant vietinę nejautrą, todėl jos metu skausmo neturėtų būti. Po procedūros gali būti patinimas, maudimas, jautrumas ar mėlynės. Tai dažniausiai yra normali gijimo dalis, kuri kontroliuojama gydytojo rekomendacijomis ir paskirtais vaistais.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar žandikaulio kaulo priauginimas yra skausmingas?</h3>
+                  <p className="muted text-sm">Procedūra atliekama taikant vietinę nejautrą, todėl jos metu skausmo neturėtų būti. Po procedūros gali būti patinimas, maudimas, jautrumas ar mėlynės. Tai dažniausiai yra normali gijimo dalis, kuri kontroliuojama gydytojo rekomendacijomis ir paskirtais vaistais.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kiek laiko gyja kaulas po priauginimo?</h3>
-                  <p className="text-slate-600 text-sm">Gijimo trukmė priklauso nuo procedūros apimties, vietos, paciento sveikatos, burnos higienos ir pasirinkto metodo. Mažesni defektai gali gyti greičiau, o didesnės apimties kaulo priauginimui gali prireikti kelių mėnesių, kol bus galima planuoti implantaciją.</p>
+                  <h3 className="font-bold text-ink mb-2">Kiek laiko gyja kaulas po priauginimo?</h3>
+                  <p className="muted text-sm">Gijimo trukmė priklauso nuo procedūros apimties, vietos, paciento sveikatos, burnos higienos ir pasirinkto metodo. Mažesni defektai gali gyti greičiau, o didesnės apimties kaulo priauginimui gali prireikti kelių mėnesių, kol bus galima planuoti implantaciją.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kokios galimos kaulo priauginimo komplikacijos?</h3>
-                  <p className="text-slate-600 text-sm">Kaip ir po bet kurios chirurginės procedūros, galimos kaulo priauginimo komplikacijos gali būti infekcija, užsitęsęs patinimas, kraujavimas, skausmas, žaizdos gijimo sutrikimai ar nepakankama kaulo integracija. Komplikacijų riziką mažina tiksli diagnostika, tinkamas procedūros planavimas, gydytojo rekomendacijų laikymasis ir gera burnos higiena.</p>
+                  <h3 className="font-bold text-ink mb-2">Kokios galimos kaulo priauginimo komplikacijos?</h3>
+                  <p className="muted text-sm">Kaip ir po bet kurios chirurginės procedūros, galimos kaulo priauginimo komplikacijos gali būti infekcija, užsitęsęs patinimas, kraujavimas, skausmas, žaizdos gijimo sutrikimai ar nepakankama kaulo integracija. Komplikacijų riziką mažina tiksli diagnostika, tinkamas procedūros planavimas, gydytojo rekomendacijų laikymasis ir gera burnos higiena.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Nuo ko priklauso žandikaulio kaulo priauginimo kaina?</h3>
-                  <p className="text-slate-600 text-sm">Žandikaulio kaulo priauginimo kaina priklauso nuo kaulo trūkumo apimties, pasirinkto metodo, naudojamų medžiagų, procedūros sudėtingumo ir to, ar ji atliekama kartu su implantacija. Tiksli kaina nustatoma konsultacijos metu, įvertinus paciento burnos būklę ir sudarius individualų gydymo planą.</p>
+                  <h3 className="font-bold text-ink mb-2">Nuo ko priklauso žandikaulio kaulo priauginimo kaina?</h3>
+                  <p className="muted text-sm">Žandikaulio kaulo priauginimo kaina priklauso nuo kaulo trūkumo apimties, pasirinkto metodo, naudojamų medžiagų, procedūros sudėtingumo ir to, ar ji atliekama kartu su implantacija. Tiksli kaina nustatoma konsultacijos metu, įvertinus paciento burnos būklę ir sudarius individualų gydymo planą.</p>
                 </div>
               </div>
             </div>
@@ -574,11 +574,11 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis žandikaulio kaulo priauginimą svarbu ne tik pati chirurginė procedūra, bet ir visas
                   pasiruošimo implantacijai procesas – nuo tikslios diagnostikos iki gijimo kontrolės ir tolimesnio
@@ -604,11 +604,11 @@ export default function ZandikaulioKauloPriauginimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis žandikaulio kaulo priauginimui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu Jums buvo rekomenduotas kaulo priauginimas prieš implantaciją arba norite sužinoti, ar Jūsų
                   žandikaulio kaulo pakanka saugiai implantacijai, kviečiame registruotis konsultacijai Bangų odontologijos
@@ -626,7 +626,7 @@ export default function ZandikaulioKauloPriauginimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

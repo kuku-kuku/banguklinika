@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -86,12 +86,12 @@ export default function ProtezesanasKompensacijaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Protezēšanas kompensācija Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Zobu zaudēšana vai stipri bojāti zobi var apgrūtināt košļāšanu, runāšanu, smaidīšanu un
                   ikdienas komfortu. Kad zobus vairs nav iespējams atjaunot ar plombām vai citiem vienkāršākiem veidiem,
@@ -111,7 +111,7 @@ export default function ProtezesanasKompensacijaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -122,22 +122,22 @@ export default function ProtezesanasKompensacijaLv() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pieteikties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pieteikties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim Jūsu mutes stāvokli, atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā tiecamies, lai katrs pacients justos droši – no pirmās konsultācijas līdz galīgajam rezultātam. Piesakieties un speriet pirmo soli uz veselu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais izvērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -153,13 +153,13 @@ export default function ProtezesanasKompensacijaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -181,9 +181,9 @@ export default function ProtezesanasKompensacijaLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir zobu protezēšanas kompensācija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir zobu protezēšanas kompensācija?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu protezēšanas kompensācija ir valsts noteiktā kārtībā sniegtā finansiālā palīdzība
                   pacientiem, kuriem nepieciešama zobu atjaunošana ar protēzēm. Tā tiek piešķirta, lai noteiktas
@@ -208,9 +208,9 @@ export default function ProtezesanasKompensacijaLv() {
           {/* KAS GALI GAUTI */}
           <motion.section id="kas-gauna" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kam var tikt piešķirta zobu protezēšanas kompensācija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kam var tikt piešķirta zobu protezēšanas kompensācija?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu protezēšanas kompensācija var tikt piešķirta tikai noteiktām pacientu grupām, kuras ir
                 apdrošinātas ar obligāto veselības apdrošināšanu. Visbiežāk tiesības uz kompensējamo zobu protezēšanu
                 var būt šādām grupām:
@@ -223,16 +223,16 @@ export default function ProtezesanasKompensacijaLv() {
                   'personas, kurām noteikta darbnespēja vai daļēja darbspēja',
                   'pacienti, kuriem tika veikta ārstēšana mutes, sejas vai žokļu onkoloģisko slimību dēļ'
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1">
                       <CheckIcon />
                     </span>
-                    <span className="text-slate-700">{text}</span>
+                    <span className="muted">{text}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mt-6">
+              <div className="space-y-4 muted leading-relaxed mt-6">
                 <p>
                   Tomēr piederība vienai no šīm grupām vēl nenozīmē, ka kompensācija automātiski tiks
                   piemērota visos gadījumos. Tiek izvērtēts arī pacienta mutes stāvoklis, zobu protezēšanas vajadzība,
@@ -250,9 +250,9 @@ export default function ProtezesanasKompensacijaLv() {
           {/* KAIP SUŽINOTI */}
           <motion.section id="kaip-suzinoti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā uzzināt, vai jums pienākas protezēšanas kompensācija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā uzzināt, vai jums pienākas protezēšanas kompensācija?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Lai uzzinātu, vai jums var tikt piemērota protezēšanas kompensācija, vispirms ir nepieciešams
                   mutes stāvokļa izvērtējums. Zobārsts apskates laikā izvērtē, cik zobu ir zaudēts,
@@ -277,36 +277,36 @@ export default function ProtezesanasKompensacijaLv() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā notiek zobu protezēšana ar kompensāciju?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā notiek zobu protezēšana ar kompensāciju?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Zobu protezēšana ar kompensāciju notiek secīgi, lai pacients skaidri saprastu visu ārstēšanas
                 gaitu un paredzamos izdevumus.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Konsultācija un mutes stāvokļa izvērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Konsultācija un mutes stāvokļa izvērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pirmās vizītes laikā tiek izvērtēts zobu, smaganu, sakodiena un vispārējais mutes stāvoklis. Ja nepieciešams,
                     tiek veikti papildu izmeklējumi, kas palīdz precīzāk saplānot protezēšanu.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kompensācijas iespēju apspriešana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Kompensācijas iespēju apspriešana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientam tiek izskaidrots, vai viņa situācijā var tikt piemērota kompensācija, kādi soļi jāveic
                     un kāda ārstēšanas daļa var tikt kompensēta saskaņā ar spēkā esošo kārtību.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ārstēšanas plāna izveidošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Ārstēšanas plāna izveidošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ārsts izvēlas piemērotāko protezēšanas risinājumu atbilstoši pacienta mutes stāvoklim, funkcionālajām
                     vajadzībām, estētikas gaidām un finansiālajām iespējām. Plānā skaidri norādīta ārstēšanas gaita un
                     paredzamie izdevumi.
@@ -314,9 +314,9 @@ export default function ProtezesanasKompensacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Sagatavojošā ārstēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Sagatavojošā ārstēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pirms protezēšanas var būt nepieciešams veikt zobu ārstēšanu, profesionālu mutes higiēnu, izņemt
                     nesaglabājamos zobus vai parūpēties par smaganu stāvokli. Tas ir svarīgi, lai protezēšanas rezultāts
                     būtu stabilāks un ilgmūžīgāks.
@@ -324,18 +324,18 @@ export default function ProtezesanasKompensacijaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Protēzes izgatavošana un pielāgošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Protēzes izgatavošana un pielāgošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Saskaņā ar izvēlēto ārstēšanas plānu tiek izgatavotas un pielāgotas zobu protēzes. Vizīšu laikā tiek pārbaudīts to
                     komforts, sakodiens, estētika un funkcija.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">06</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kopšanas ieteikumi</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">06</div>
+                  <h3 className="font-bold text-ink mb-2">Kopšanas ieteikumi</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pēc protezēšanas pacientam tiek izskaidrots, kā kopt protēzes, kad ierasties uz kontroli un no kādiem
                     ieradumiem izvairīties, lai rezultāts kalpotu pēc iespējas ilgāk.
                   </p>
@@ -347,9 +347,9 @@ export default function ProtezesanasKompensacijaLv() {
           {/* SVARBU ŽINOTI */}
           <motion.section id="svarbu-zinoti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir svarīgi zināt pirms protezēšanas kompensācijas izmantošanas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir svarīgi zināt pirms protezēšanas kompensācijas izmantošanas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pirms ārstēšanas sākšanas ir svarīgi saprast, ka kompensācija var samazināt protezēšanas izdevumus,
                   tomēr ne vienmēr sedz visu izvēlēto ārstēšanas plānu. Ja pacients izvēlas sarežģītākus,
@@ -372,20 +372,20 @@ export default function ProtezesanasKompensacijaLv() {
           {/* DUK */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Biežāk uzdotie jautājumi par protezēšanas kompensāciju</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Biežāk uzdotie jautājumi par protezēšanas kompensāciju</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai protezēšanas kompensācija sedz visu ārstēšanas cenu?</h3>
-                  <p className="text-slate-600 text-sm">Ne vienmēr. Kompensācija var segt daļu no protezēšanas izdevumiem, tomēr, ja izvēlētais ārstēšanas plāns pārsniedz kompensējamo summu, starpību pacients sedz no saviem līdzekļiem.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai protezēšanas kompensācija sedz visu ārstēšanas cenu?</h3>
+                  <p className="muted text-sm">Ne vienmēr. Kompensācija var segt daļu no protezēšanas izdevumiem, tomēr, ja izvēlētais ārstēšanas plāns pārsniedz kompensējamo summu, starpību pacients sedz no saviem līdzekļiem.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Vai kompensācija tiek piemērota visiem protezēšanas risinājumiem?</h3>
-                  <p className="text-slate-600 text-sm">Kompensācija tiek piemērota saskaņā ar spēkā esošo kārtību un medicīniski pamatotu protezēšanas vajadzību. Ne visi estētiskie vai sarežģītākie risinājumi var tikt pilnībā kompensēti.</p>
+                  <h3 className="font-bold text-ink mb-2">Vai kompensācija tiek piemērota visiem protezēšanas risinājumiem?</h3>
+                  <p className="muted text-sm">Kompensācija tiek piemērota saskaņā ar spēkā esošo kārtību un medicīniski pamatotu protezēšanas vajadzību. Ne visi estētiskie vai sarežģītākie risinājumi var tikt pilnībā kompensēti.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kad ir vērts vērsties par protezēšanas kompensāciju?</h3>
-                  <p className="text-slate-600 text-sm">Vērsties ir vērts tad, kad trūkst zobu, ir grūti košļāt, esošās protēzes vairs nav ērtas vai ārsts ir norādījis, ka ir nepieciešama zobu protezēšana.</p>
+                  <h3 className="font-bold text-ink mb-2">Kad ir vērts vērsties par protezēšanas kompensāciju?</h3>
+                  <p className="muted text-sm">Vērsties ir vērts tad, kad trūkst zobu, ir grūti košļāt, esošās protēzes vairs nav ērtas vai ārsts ir norādījis, ka ir nepieciešama zobu protezēšana.</p>
                 </div>
               </div>
             </div>
@@ -394,11 +394,11 @@ export default function ProtezesanasKompensacijaLv() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc ir vērts izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties protezēšanas kompensāciju, ir svarīga ne tikai pati valsts kompensācija, bet arī kvalitatīvs,
                   ilgtermiņa ārstēšanas rezultāts. Bangų zobārstniecības klīnikā Klaipēdā katrs pacients
@@ -420,11 +420,11 @@ export default function ProtezesanasKompensacijaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pieteikties konsultācijai par kompensējamo protezēšanu
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja jums trūkst zobu vai jūtat košļāšanas problēmas, aicinām pieteikties konsultācijai Bangų
                   zobārstniecības klīnikā. Vizītes laikā tiks izvērtēts Jūsu mutes stāvoklis, pārbaudīts, vai piederat
@@ -442,7 +442,7 @@ export default function ProtezesanasKompensacijaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

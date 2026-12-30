@@ -46,7 +46,7 @@ export default function WaveDivider({
       <svg
         viewBox="0 0 1440 90"
         preserveAspectRatio="none"
-        className="block w-full h-[clamp(34px,6vw,80px)]"
+        className="-mb-px block h-[clamp(34px,6vw,80px)] w-full"
         role="presentation"
         style={{ transform: mirror ? 'scaleX(-1)' : undefined }}
       >

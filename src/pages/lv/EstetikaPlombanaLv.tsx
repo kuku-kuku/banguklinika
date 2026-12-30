@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-14 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -87,12 +87,12 @@ export default function EstetikaPlombanaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-12 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Estētiskā zobu plombēšana Klaipēdā
             </h1>
 
             <div className="mb-8">
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+              <div className="prose prose-slate max-w-none muted leading-relaxed space-y-4">
                 <p>
                   Smaida estētikai ir liela nozīme pašpārliecinātībā un vispārējā pašsajūtā. Pat nelieli zobu defekti — atlūzumi, nolietojumi, atstarpes vai krāsas nevienmērība — var būtiski mainīt smaida izskatu. Šādos gadījumos estētiskā plombēšana kļūst par ātru un efektīvu risinājumu, kas ļauj atjaunot dabisko zobu izskatu bez sarežģītām un ilgstošām procedūrām.
                 </p>
@@ -105,7 +105,7 @@ export default function EstetikaPlombanaLv() {
             <div className="flex justify-start">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Reģistrēties vizītei
               </Link>
@@ -113,28 +113,28 @@ export default function EstetikaPlombanaLv() {
 
             {/* CENAS */}
             <motion.section id="cenas" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Estētiskās plombēšanas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Estētiskās plombēšanas cena atkarīga no restaurējamā zoba stāvokļa, bojājuma apjoma un nepieciešamām estētiskām korekcijām. Pirms procedūras vienmēr tiek veikta konsultācija, kuras laikā tiek novērtēta situācija un izvēlēts vispiemērotākais ārstēšanas risinājums, kas ļauj sasniegt optimālu estētisku un funkcionālu rezultātu.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Estētiskā plombēšana</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Estētiskā viena zoba plombēšana', '150 – 200 €'],
                         ['Estētiskās plombas pulēšana (atjaunošana)', 'no 29 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -142,7 +142,7 @@ export default function EstetikaPlombanaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīzs procedūras apjoms un galīgā cena tiek apspriesta individuālas konsultācijas laikā, ņemot vērā pacienta vajadzības un vēlamo rezultātu. Caurredzama cenu politika ļauj pieņemt pārliecinātu lēmumu par estētiskās zobārstniecības pakalpojumiem Klaipēdā — mūsu klīnikā.
                 </p>
               </div>
@@ -151,21 +151,21 @@ export default function EstetikaPlombanaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām reģistrēties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām reģistrēties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā novērtēsim Jūsu mutes stāvokli, atbildēsim uz jautājumiem un palīdzēsim saprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs cenšamies, lai katrs pacients justos pārliecināti — no pirmās konsultācijas līdz galīgajam rezultātam. Reģistrējieties un speriet pirmo soli uz veselīgu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts izsmeļošs klīniskais novērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -181,12 +181,12 @@ export default function EstetikaPlombanaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Reģistrēties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Odeta-light%20LV.jpg"
                     alt="Odeta Balsienė — zobārste Bangų klīnikā"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -206,9 +206,9 @@ export default function EstetikaPlombanaLv() {
           {/* KAS IR ESTĒTISKĀ PLOMBĒŠANA */}
           <motion.section id="kas-ir" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir estētiskā plombēšana?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir estētiskā plombēšana?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estētiskā plombēšana ir zobārstniecības procedūra, kuras laikā zobi tiek atjaunoti ar slāņu metodi, izmantojot augstas estētikas restauratīvos materiālus. Šī metode ļauj precīzi atjaunot zoba formu, krāsu, virsmas tekstūru un dabisko mirdzumu, vienlaikus maksimāli aizsargājot veselos zoba audus.
                 </p>
@@ -225,15 +225,15 @@ export default function EstetikaPlombanaLv() {
           {/* PROBLĒMAS */}
           <motion.section id="problemas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kādas problēmas var atrisināt ar estētisko plombēšanu?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Estētiskā plombēšana ir universāla procedūra, kas ļauj atrisināt dažādas — gan estētiskas, gan funkcionālas — zobu problēmas. Pateicoties slāņu tehnikai un mūsdienu restauratīviem materiāliem, iespējams īpaši precīzi atjaunot dabisko zobu izskatu, pielāgojot to visa smaida proporcijām.
               </p>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">
+              <h3 className="font-semibold text-ink mb-4">
                 Visbiežāk ar estētisko plombēšanu risinātās problēmas:
               </h3>
 
@@ -245,16 +245,16 @@ export default function EstetikaPlombanaLv() {
                   'Nepareiza zobu forma vai garums, kad zobi izskatās pārāk īsi vai nevienmērīgi',
                   'Krāsas nevienmērība, ko nav iespējams novērst ar zobu balināšanu'
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1">
                       <CheckIcon />
                     </span>
-                    <span className="text-slate-700">{text}</span>
+                    <span className="muted">{text}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Atkarībā no situācijas, ar estētisko plombēšanu var koriģēt vienu zobu vai vairākus zobus vienlaicīgi. Vienas vizītes laikā bieži tiek atjaunoti 4–6 priekšējie zobi, tāpēc pacients rezultātu redz tajā pašā dienā.
               </p>
             </div>
@@ -263,58 +263,58 @@ export default function EstetikaPlombanaLv() {
           {/* PROCESS */}
           <motion.section id="process" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kā tiek veikta estētiskā plombēšana?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Estētiskā plombēšana Bangų zobārstniecības klīnikā tiek veikta, ievērojot secīgu un rūpīgi plānotu procedūras gaitu, kas nodrošina gan estētiku, gan zobu ilgmūžību. Katrs posms tiek pielāgots individuāli, ņemot vērā pacienta zobu stāvokli un vēlamo sasniedzamo rezultātu.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     01
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Konsultācija un plānošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Konsultācija un plānošana</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Procedūra sākas ar izsmeļošu apskati, kuras laikā tiek novērtēts zobu stāvoklis, forma, krāsa un sakodiens. Tiek apspriestas pacienta vēlmes un iespējamās korekciju robežas, tiecoties pēc dabiska rezultāta.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     02
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Sagatavošanās procedūrai</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Sagatavošanās procedūrai</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Pirms estētiskās plombēšanas visbiežāk ieteicams veikt profesionālo mutes higiēnu. Tas palīdz nodrošināt tīru zobu virsmu un labāku restauratīvo materiālu saķeri.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     03
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Zobu restaurēšana pa slāņiem</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Zobu restaurēšana pa slāņiem</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Izmantojot modernus plombu materiālus, zobs tiek atjaunots pa slāņiem, veidojot dabisku zoba anatomiju un nokrāsu. Viena zoba restaurācija vidēji ilgst apmēram 1,5 stundas, un darbs tiek veikts, maksimāli saudzējot veselus zoba audus.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     04
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Galīgā veidošana un pulēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Galīgā veidošana un pulēšana</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Procedūra tiek pabeigta ar rūpīgu zobu virsmas pulēšanu, lai atjaunotie zobi būtu gludi, mirdzoši un harmoniski ieplūstu kopīgajā smaida izskatā.
                   </p>
                 </div>
               </div>
 
               <div className={`${innerCard} mt-6`}>
-                <p className="text-slate-700 leading-relaxed">
+                <p className="muted leading-relaxed">
                   Šāds secīgs process ļauj sasniegt estētisku, dabisku un ilgtermiņa rezultātu.
                 </p>
               </div>
@@ -324,9 +324,9 @@ export default function EstetikaPlombanaLv() {
           {/* PRIEKŠROCĪBAS */}
           <motion.section id="priekshrocibas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādas ir estētiskās plombēšanas priekšrocības?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādas ir estētiskās plombēšanas priekšrocības?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estētiskā plombēšana tiek vērtēta kā viena no universālākajām estētiskās zobārstniecības procedūrām, jo ļauj sasniegt izteiktu rezultātu minimāli invazīvā veidā. Šī metode piemērota pacientiem, kuri vēlas uzlabot smaida estētiku, saglabājot pēc iespējas vairāk dabiskā zoba audu.
                 </p>
@@ -346,9 +346,9 @@ export default function EstetikaPlombanaLv() {
           {/* REZULTĀTA ILGUMS */}
           <motion.section id="rezultata-ilgums" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Cik ilgi saglabājas estētiskās plombēšanas rezultāts?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Cik ilgi saglabājas estētiskās plombēšanas rezultāts?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estētiskās plombēšanas rezultāta ilgmūžība ir atkarīga no vairākiem faktoriem, tāpēc katra pacienta gadījums ir individuāls. Pareizi veikta estētiskā plombēšana un atbildīga kopšana ļauj priecāties par estētisku un funkcionālu rezultātu daudzus gadus.
                 </p>
@@ -365,9 +365,9 @@ export default function EstetikaPlombanaLv() {
           {/* PĒC PLOMBĒŠANAS */}
           <motion.section id="pec-plombesanas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas svarīgi zināt pēc estētiskās plombēšanas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas svarīgi zināt pēc estētiskās plombēšanas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pēc estētiskās plombēšanas procedūras pacienti visbiežāk uzreiz pamana smaida estētikas uzlabošanos. Atjaunoto zobu virsmas kļūst gludas, mirdzošas un dabiski saskan ar atlikušajiem zobiem. Tomēr pirmajās dienās pēc procedūras svarīgi ievērot noteiktus ieteikumus, lai rezultāts saglabātos pēc iespējas ilgāk.
                 </p>
@@ -391,9 +391,9 @@ export default function EstetikaPlombanaLv() {
           {/* VAI DROŠI */}
           <motion.section id="vai-drosi" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Vai estētiskā plombēšana ir droša?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Vai estētiskā plombēšana ir droša?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estētiskā plombēšana ir droša un plaši izmantota zobārstniecības procedūra, kad tā tiek veikta, ievērojot mūsdienu ārstēšanas standartus un izmantojot kvalitatīvus restauratīvos materiālus. Bangų zobārstniecības klīnikā šī procedūra tiek plānota individuāli, tiecoties maksimāli aizsargāt dabiskos zoba audus un nodrošināt ilgtermiņa rezultātu.
                 </p>
@@ -410,9 +410,9 @@ export default function EstetikaPlombanaLv() {
           {/* KĀPĒC MĒS */}
           <motion.section id="kapec-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties estētisko plombēšanu, svarīgi uzticēties klīnikai, kurā valda profesionāla pieredze, estētiska nojauta un atbildīga pieeja katram pacientam. Bangų zobārstniecības klīnikā estētiskā zobārstniecība balstās uz individuāliem risinājumiem un rūpīgu darba plānošanu.
                 </p>
@@ -429,9 +429,9 @@ export default function EstetikaPlombanaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Aicinām reģistrēties estētiskajai plombēšanai Bangų klīnikā</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Aicinām reģistrēties estētiskajai plombēšanai Bangų klīnikā</h2>
 
-              <p className="text-slate-700 mb-8 max-w-3xl leading-relaxed">
+              <p className="muted mb-8 max-w-3xl leading-relaxed">
                 Ja meklējat uzticamu zobārstniecības klīniku, kurā tiek veikta droša un estētiski augstas kvalitātes zobu estētiskā plombēšana, aicinām apmeklēt Bangų zobārstniecības klīniku. Šeit Jūs sagaida individuāla pieeja, modernas tehnoloģijas un pieredzējuši speciālisti, kas tiecas pēc dabiska un ilgtermiņa rezultāta.
                 <br />
                 <br />
@@ -440,7 +440,7 @@ export default function EstetikaPlombanaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Reģistrēties vizītei
               </Link>

@@ -1,3 +1,4 @@
+import { useLang } from '../context/LanguageContext'
 import React, { useEffect, useRef, useState } from "react";
 
 type Review = {
@@ -81,7 +82,7 @@ function Avatar({ name, src }: { name?: string; src?: string }) {
       <img
         src={src}
         alt={name || "Google User"}
-        className="w-11 h-11 rounded-full object-cover ring-2 ring-white shadow-sm"
+        className="w-11 h-11 rounded-full object-cover ring-2 ring-white"
         loading="lazy"
         referrerPolicy="no-referrer"
       />
@@ -89,8 +90,8 @@ function Avatar({ name, src }: { name?: string; src?: string }) {
   }
   return (
     <div
-      className="w-11 h-11 rounded-full grid place-items-center text-white text-sm font-semibold ring-2 ring-white shadow-sm"
-      style={{ background: "linear-gradient(135deg, #00B7C6 0%, #0891b2 100%)" }}
+      className="w-11 h-11 rounded-full grid place-items-center text-white text-sm font-semibold ring-2 ring-white"
+      style={{ background: "var(--ink)" }}
       aria-label={name || "Google User"}
       title={name || "Google User"}
     >
@@ -114,23 +115,24 @@ function ReviewCard({
   when?: string;
   reviewsUrl?: string;
 }) {
+  const isLv = useLang() === "lv";
   const isLong = !!text && text.length > 200;
   const displayText = isLong ? text.slice(0, 200).trimEnd() + "…" : text;
 
   return (
     <div
-      className="h-full flex flex-col rounded-2xl p-5"
+      className="on-paper h-full flex flex-col rounded-card p-5"
       style={{
         background: "#ffffff",
-        border: "1px solid rgba(0,183,198,0.18)",
+        border: "1px solid var(--hairline-strong)",
         boxShadow: "none",
       }}
     >
       <div className="flex items-center gap-3 mb-3">
         <Avatar name={name} src={avatar} />
         <div className="min-w-0 flex-1">
-          <div className="font-semibold text-darkblue-600 truncate text-sm">{name}</div>
-          {when && <div className="text-xs text-gray-400 mt-0.5">{when}</div>}
+          <div className="font-semibold text-ink truncate text-sm">{name}</div>
+          {when && <div className="text-xs muted mt-0.5">{when}</div>}
         </div>
         <div className="flex items-center gap-0.5 text-yellow-400 shrink-0">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -139,10 +141,10 @@ function ReviewCard({
         </div>
       </div>
 
-      <div className="h-px mb-3 bg-gray-100" />
+      <div className="h-px mb-3 bg-hairline" />
 
-      <p className="text-gray-700 text-sm leading-relaxed flex-1">
-        {text?.trim() ? displayText : <span className="italic text-gray-400">Be komentaro</span>}
+      <p className="muted text-sm leading-relaxed flex-1">
+        {text?.trim() ? displayText : <span className="italic muted">{isLv ? "Bez komentāra" : "Be komentaro"}</span>}
       </p>
 
       {reviewsUrl && (
@@ -150,10 +152,10 @@ function ReviewCard({
           href={reviewsUrl}
           target="_blank"
           rel="noreferrer"
-          className="mt-3 pt-3 border-t border-gray-100 flex items-center gap-1.5 text-xs text-gray-400 hover:text-gray-600 transition self-start"
+          className="mt-3 pt-3 border-t border-hairline-strong flex items-center gap-1.5 text-xs muted hover:text-ink transition self-start"
         >
           <GoogleIcon />
-          Google atsiliepimai
+          {isLv ? "Google atsauksmes" : "Google atsiliepimai"}
         </a>
       )}
     </div>
@@ -161,6 +163,7 @@ function ReviewCard({
 }
 
 export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } = {}) {
+  const isLv = useLang() === "lv";
   const [loading, setLoading] = useState(true);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [rating, setRating] = useState<number | null>(null);
@@ -271,7 +274,7 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-44 rounded-2xl animate-pulse bg-slate-100" />
+            <div key={i} className="h-44 rounded-card animate-pulse bg-shell" />
           ))}
         </div>
       </div>
@@ -288,8 +291,8 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
           <div>
             {!hideTitle && (
-              <h2 className="text-2xl sm:text-3xl font-bold text-darkblue-600 tracking-tight">
-                Klientų atsiliepimai
+              <h2 className="text-h2 font-extrabold text-ink tracking-tight">
+                {isLv ? "Klientu atsauksmes" : "Klientų atsiliepimai"}
               </h2>
             )}
 
@@ -300,8 +303,8 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
                     <StarIcon key={i} filled={i < Math.round(rating)} />
                   ))}
                 </div>
-                <span className="text-sm font-semibold text-darkblue-600">{rating.toFixed(1)}</span>
-                <span className="text-sm text-gray-500">({count} atsiliepimų)</span>
+                <span className="text-sm font-semibold text-ink">{rating.toFixed(1)}</span>
+                <span className="text-sm muted">({count} atsiliepimų)</span>
               </div>
             )}
           </div>
@@ -312,10 +315,10 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
                 href={reviewsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-darkblue-600 hover:text-primary-700 transition border border-primary-200 bg-white rounded-xl px-4 py-2"
+                className="btn-paper !px-5 !py-2 !text-small"
               >
                 <GoogleIcon />
-                Visi atsiliepimai
+                {isLv ? "Visas atsauksmes" : "Visi atsiliepimai"}
               </a>
             )}
 
@@ -324,16 +327,16 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
                 <button
                   onClick={prev}
                   disabled={current === 0}
-                  aria-label="Ankstesni atsiliepimai"
-                  className="w-9 h-9 rounded-full border border-primary-200 bg-white flex items-center justify-center text-darkblue-600 hover:bg-primary-50 disabled:opacity-30 disabled:cursor-not-allowed transition text-lg font-light"
+                  aria-label={isLv ? "Iepriekšējās atsauksmes" : "Ankstesni atsiliepimai"}
+                  className="w-9 h-9 rounded-full border border-hairline-strong bg-white flex items-center justify-center text-ink hover:bg-shell disabled:opacity-30 disabled:cursor-not-allowed transition text-lg font-light"
                 >
                   ‹
                 </button>
                 <button
                   onClick={next}
                   disabled={current >= maxIndex}
-                  aria-label="Kiti atsiliepimai"
-                  className="w-9 h-9 rounded-full border border-primary-200 bg-white flex items-center justify-center text-darkblue-600 hover:bg-primary-50 disabled:opacity-30 disabled:cursor-not-allowed transition text-lg font-light"
+                  aria-label={isLv ? "Nākamās atsauksmes" : "Kiti atsiliepimai"}
+                  className="w-9 h-9 rounded-full border border-hairline-strong bg-white flex items-center justify-center text-ink hover:bg-shell disabled:opacity-30 disabled:cursor-not-allowed transition text-lg font-light"
                 >
                   ›
                 </button>
@@ -379,9 +382,9 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                aria-label={`Rodyti ${i + 1} grupę`}
+                aria-label={isLv ? `Rādīt ${i + 1}. grupu` : `Rodyti ${i + 1} grupę`}
                 className={`rounded-full transition-all duration-300 ${
-                  i === current ? "w-6 h-2 bg-primary-500" : "w-2 h-2 bg-primary-200 hover:bg-primary-400"
+                  i === current ? "w-6 h-2 bg-tide" : "w-2 h-2 bg-hairline-strong hover:bg-tide"
                 }`}
               />
             ))}

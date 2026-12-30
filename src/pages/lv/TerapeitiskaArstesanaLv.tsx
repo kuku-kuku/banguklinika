@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -87,12 +87,12 @@ export default function TerapeitiskaArstesanaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Terapeitiskā zobu ārstēšana Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Zoba jutīgums, sāpes košļājot, tumšāks laukumiņš emaljā, nolauzta zoba mala vai nolietojusies
                   plomba var būt pirmās pazīmes, ka zoba audiem nepieciešama ārstēšana. Pat neliels bojājums laika
@@ -114,7 +114,7 @@ export default function TerapeitiskaArstesanaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -122,13 +122,13 @@ export default function TerapeitiskaArstesanaLv() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Terapeitiskās zobu ārstēšanas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Terapeitiskās zobu ārstēšanas cena ir atkarīga no bojājuma lieluma, ārstējamā zoba atrašanās
                       vietas, restaurācijas apjoma, izmantotajiem materiāliem un papildu diagnostisko procedūru
                       nepieciešamības. Precīzs ārstēšanas apjoms un cena tiek noteikti, izvērtējot zoba stāvokli
@@ -138,14 +138,14 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Terapeitiskā zobu ārstēšana</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Terapeitiskā zobu (kariesa) ārstēšana', '110–170 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -153,7 +153,7 @@ export default function TerapeitiskaArstesanaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza terapeitiskās zobu ārstēšanas cena Klaipēdā tiek apspriesta individuālas konsultācijas
                   laikā, ņemot vērā konkrēto klīnisko situāciju. Caurskatāma cenu politika un profesionāla pieeja
                   ļauj pacientiem justies pārliecināti un pieņemt informētu lēmumu.
@@ -164,25 +164,25 @@ export default function TerapeitiskaArstesanaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties uz konsultāciju Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties
                     uz konsultāciju Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim Jūsu mutes dobuma
                     stāvokli, atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs tiecamies, lai katrs pacients justos pārliecināti – no pirmās
                     konsultācijas līdz galīgajam rezultātam. Piesakieties un speriet pirmo soli veselīga smaida
                     virzienā.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais izvērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -198,12 +198,12 @@ export default function TerapeitiskaArstesanaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -223,9 +223,9 @@ export default function TerapeitiskaArstesanaLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir terapeitiskā zobu ārstēšana?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir terapeitiskā zobu ārstēšana?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Terapeitiskā zobu ārstēšana ir zobārstniecības joma, kas paredzēta dabīgo zobu slimību un bojājumu
                   diagnostikai, konservatīvai ārstēšanai un atjaunošanai. Šādas ārstēšanas galvenais mērķis ir
@@ -253,16 +253,16 @@ export default function TerapeitiskaArstesanaLv() {
           {/* KADA REIKALINGAS */}
           <motion.section id="kada-reikalingas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kad nepieciešama terapeitiskā zobu ārstēšana?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kad nepieciešama terapeitiskā zobu ārstēšana?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Terapeitiskā zobu ārstēšana var būt nepieciešama tad, kad zoba emalju vai dentīnu bojā kariess,
                 trauma, nolietojums vai izmaiņas ap vecu restaurāciju. Ārstēšanas nepieciešamība ir atkarīga ne tikai
                 no izjustajām sāpēm, tāpēc svarīgi pievērst uzmanību arī mazāk izteiktām pazīmēm.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Pie zobārsta ieteicams vērsties, ja:</h3>
+                <h3 className="font-semibold text-ink">Pie zobārsta ieteicams vērsties, ja:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -277,16 +277,16 @@ export default function TerapeitiskaArstesanaLv() {
                     'pēc traumas mainījusies zoba krāsa vai parādījies jutīgums',
                     'jūtams neierasts spiediens vai diskomforts konkrētā zoba apvidū'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
+              <div className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                <p className="text-sm muted leading-relaxed">
                   Daži kariesa bojājumi, īpaši tie, kas atrodas starp zobiem vai zem vecām restaurācijām, var būt
                   neredzami ar neapbruņotu aci. Šādos gadījumos tos palīdz atklāt klīniskā apskate un radioloģiskie
                   izmeklējumi. Jo agrāk bojājums tiek atklāts, jo mazāka apjoma ārstēšana parasti ir pietiekama.
@@ -300,9 +300,9 @@ export default function TerapeitiskaArstesanaLv() {
           {/* PROBLEMOS */}
           <motion.section id="problemos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādas problēmas tiek risinātas terapeitiskās ārstēšanas laikā?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādas problēmas tiek risinātas terapeitiskās ārstēšanas laikā?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Terapeitiskā zobu ārstēšana ietver vairākas visbiežāk veiktās procedūras. Konkrēts risinājums tiek
                 izvēlēts tikai pēc zoba stāvokļa, bojājuma lieluma, atrašanās vietas un iespējamās ilgtermiņa
                 prognozes izvērtēšanas.
@@ -310,8 +310,8 @@ export default function TerapeitiskaArstesanaLv() {
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu kariesa ārstēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Zobu kariesa ārstēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobu kariess ir cieto zoba audu bojājums, kas saistīts ar aplikumā esošo baktēriju ražoto skābju
                     iedarbību. Sākotnējā stadijā uz emaljas virsmas var parādīties bālgana vai tumšāka izmaiņa, bet
                     procesam progresējot izveidojas dobums. Ārstēšanas laikā tiek likvidēti kariesa bojātie audi,
@@ -320,8 +320,8 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu plombēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Zobu plombēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobu plombēšana tiek veikta, lai atjaunotu pēc kariesa ārstēšanas, traumas vai nolietojuma
                     zaudēto zoba daļu. Mūsdienu kompozītie materiāli tiek saskaņoti ar dabīgo zoba krāsu un tiek
                     veidoti kārtām tā, lai tiktu atjaunota ne tikai izskats, bet arī funkcija – zoba paugurīši,
@@ -330,8 +330,8 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Veco plombu nomaiņa</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Veco plombu nomaiņa</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Plomba nebūtu jāmaina tikai tāpēc, ka tā ir veca. Vispirms tiek izvērtēts tās hermētiskums,
                     malu stāvoklis, nolietojums, plaisas un apkārtējo zoba audu stāvoklis. Restaurāciju var būt
                     ieteicams nomainīt, ja tā ir nolauzta, zaudējusi hermētiskumu, kļuvusi pārāk augsta vai ap to
@@ -340,8 +340,8 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Nolauztu zobu atjaunošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Nolauztu zobu atjaunošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobs var nolūzt traumas, cieta ēdiena, bruksisma, lielas plombes vai novājinātu audu dēļ. Nelieli
                     nolauzumi bieži tiek atjaunoti ar kompozīto materiālu, izvēloties formu un krāsu pēc blakus
                     esošajiem zobiem. Ja zaudēta liela zoba daļa, var tikt apsvērts keramiskais uzlikums, kronītis
@@ -350,8 +350,8 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard + ' md:col-span-2'}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu jutīguma ārstēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Zobu jutīguma ārstēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobu jutīgumu var izraisīt kariess, emaljas nolietojums, atkāpušās smaganas, plaisa, nehermētiska
                     plomba vai pārāk liela sakodiena slodze. Tāpēc vispirms nepieciešams noteikt precīzu jutīguma
                     cēloni. Atkarībā no situācijas var tikt veikta bojātās vietas plombēšana, esošās restaurācijas
@@ -365,18 +365,18 @@ export default function TerapeitiskaArstesanaLv() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā tiek veikta terapeitiskā zobu ārstēšana klīnikā?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā tiek veikta terapeitiskā zobu ārstēšana klīnikā?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Terapeitiskā zobu ārstēšana Bangų zobārstniecības klīnikā tiek veikta secīgi, lai precīzi noteiktu
                 problēmu, likvidētu bojātos audus un atjaunotu ērtu zoba funkcionēšanu.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Konsultācija un diagnostika</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Konsultācija un diagnostika</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Vispirms tiek uzklausītas pacienta sūdzības un tiek veikta mutes dobuma apskate. Tiek izvērtēts
                     zobu, plombu, smaganu un sakodiena stāvoklis. Nepieciešamības gadījumā tiek veikti radioloģiskie
                     izmeklējumi, kas palīdz noteikt starpzobu kariesu, bojājumu zem plombes vai tā tuvumu pulpai.
@@ -384,9 +384,9 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ārstēšanas plāna sagatavošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Ārstēšanas plāna sagatavošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Izvērtējot izmeklējumu rezultātus, pacientam tiek izskaidrots zoba stāvoklis, iespējamās
                     ārstēšanas metodes un prognoze. Ja bojājums ir pārāk liels uzticamai plombēšanai, tiek
                     apspriestas alternatīvas, kas var labāk pasargāt atlikušos zoba audus.
@@ -394,9 +394,9 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Anestēzija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Anestēzija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Ja procedūra var izraisīt jutīgumu vai diskomfortu, tiek lietota vietējā anestēzija. Vairums
                     terapeitiskās ārstēšanas procedūru, atbilstoši anestezējot ārstējamo apvidu, tiek veiktas, nejūtot
                     sāpes. Pacients var justies spiedienu, pieskārienu vai vibrāciju, tomēr nebūtu jājūt asas sāpes.
@@ -404,9 +404,9 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Bojāto audu likvidēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Bojāto audu likvidēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kariesa bojātie, iemīkstinātie vai neuzticamie audi tiek likvidēti, cenšoties saglabāt pēc
                     iespējas vairāk veselās zoba struktūras. Sagatavotais dobums tiek iztīrīts un pielāgots gaidāmajai
                     restaurācijai.
@@ -414,18 +414,18 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zoba atjaunošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Zoba atjaunošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobs tiek atjaunots ar plombes materiālu, visbiežāk to liekot un cietinot kārtām. Tiek veidota
                     dabīgā zoba anatomija, kontakts ar blakus esošajiem zobiem un pareiza košļāšanas virsma.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">06</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Sakodiena pārbaude un pulēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">06</div>
+                  <h3 className="font-bold text-ink mb-2">Sakodiena pārbaude un pulēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pabeidzot plombēšanu, tiek pārbaudīts, vai restaurācija netraucē sakodienam. Nepieciešamības
                     gadījumā tiek veiktas nelielas korekcijas. Plombes virsma tiek nopulēta, lai tā būtu gluda, ērta
                     un mazāk uzkrātu aplikumu.
@@ -433,7 +433,7 @@ export default function TerapeitiskaArstesanaLv() {
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Vienas vizītes ilgums ir atkarīgs no ārstējamo zobu skaita, bojājuma dziļuma un restaurācijas
                 sarežģītības. Neliels bojājums bieži tiek nokārtots vienā vizītē, tomēr, ārstējot vairākus zobus vai
                 sarežģītākas restaurācijas, var būt nepieciešami vairāki apmeklējumi.
@@ -444,9 +444,9 @@ export default function TerapeitiskaArstesanaLv() {
           {/* KODĖL SVARBU LAIKU */}
           <motion.section id="kodel-svarbu" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kāpēc svarīgi bojātus zobus ārstēt savlaicīgi?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kāpēc svarīgi bojātus zobus ārstēt savlaicīgi?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Zobu kariess un citi cieto audu bojājumi paši no sevis nesadzīst. Agrīnā stadijā, kad emaljas
                   virsma vēl nav sabrukusi, zobārsts var ieteikt profilaktiskus līdzekļus un stāvokļa novērošanu.
@@ -467,7 +467,7 @@ export default function TerapeitiskaArstesanaLv() {
               </div>
 
               <div className={innerCard}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">Savlaicīgi veikta terapeitiskā ārstēšana palīdz:</h3>
+                <h3 className="font-semibold text-ink mb-4">Savlaicīgi veikta terapeitiskā ārstēšana palīdz:</h3>
                 <ul className="space-y-3">
                   {[
                     'apturēt bojājuma progresēšanu',
@@ -479,13 +479,13 @@ export default function TerapeitiskaArstesanaLv() {
                   ].map((text, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Regulāras profilaktiskās apskates ir svarīgas pat tad, ja simptomi netiek izjusti. To laikā iespējams
                 pamanīt agrīnu kariesu, izmainītas plombu malas vai citus bojājumus, kurus pacients vēl nesajūt.
               </p>
@@ -495,9 +495,9 @@ export default function TerapeitiskaArstesanaLv() {
           {/* PO GYDYMO */}
           <motion.section id="po-gydymo" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas svarīgi zināt pēc terapeitiskās zobu ārstēšanas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas svarīgi zināt pēc terapeitiskās zobu ārstēšanas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pēc plombēšanas zobs kādu laiku var būt jutīgāks pret aukstumu, karstumu vai košļāšanas slodzi.
                   Neizteikts un pakāpeniski samazinošs jutīgums var būt normāla reakcija, īpaši, ja ārstētais bojājums
@@ -522,11 +522,11 @@ export default function TerapeitiskaArstesanaLv() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties terapeitiskās zobu ārstēšanas pakalpojumus, svarīgi ir ne tikai likvidēt bojātos zoba
                   audus, bet arī tas, cik precīzi tiek izvērtēts zoba stāvoklis, izvēlēta ārstēšanas metode un
@@ -554,11 +554,11 @@ export default function TerapeitiskaArstesanaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties terapeitiskai zobu ārstēšanai Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja jūtat zobu jutīgumu, sāpes košļājot vai esat pamanījuši izmaiņas uz zobu virsmas, aicinām
                   pierakstīties uz konsultāciju Bangų zobārstniecības klīnikā. Vizītes laikā tiks izvērtēts Jūsu
@@ -577,7 +577,7 @@ export default function TerapeitiskaArstesanaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

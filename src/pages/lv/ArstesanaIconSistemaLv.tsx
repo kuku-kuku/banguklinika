@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -85,12 +85,12 @@ export default function ArstesanaIconSistemaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Ārstēšana ar „ICON" sistēmu Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Ārstēšana ar „ICON" sistēmu ir mikroinvazīva zobu emaljas bojājumu ārstēšanas metode, ko izmanto
                   agrīnā, dobumu vēl neizveidojušā kariesa un noteiktu balto emaljas plankumu korekcijai.
@@ -114,7 +114,7 @@ export default function ArstesanaIconSistemaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -122,13 +122,13 @@ export default function ArstesanaIconSistemaLv() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Ārstēšanas ar „ICON" sistēmu cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       „ICON" sistēmas cena tiek noteikta individuāli, ņemot vērā ārstēšanas apjomu un papildu
                       diagnostikas nepieciešamību.
                     </p>
@@ -136,14 +136,14 @@ export default function ArstesanaIconSistemaLv() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Ārstēšana ar „ICON" sistēmu</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['1 zobs', 'no 80 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -151,7 +151,7 @@ export default function ArstesanaIconSistemaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza ārstēšanas ar „ICON" sistēmu cena Klaipēdā tiek apspriesta individuālas konsultācijas laikā,
                   ņemot vērā konkrēto klīnisko situāciju.
                 </p>
@@ -161,24 +161,24 @@ export default function ArstesanaIconSistemaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pieteikties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pieteikties
                     konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim Jūsu mutes dobuma stāvokli,
                     atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs cenšamies, lai katrs pacients justos droši – no pirmās
                     konsultācijas līdz galīgajam rezultātam. Piesakieties un speriet pirmo soli uz veselīga smaida pusi.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais izvērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -194,12 +194,12 @@ export default function ArstesanaIconSistemaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -219,9 +219,9 @@ export default function ArstesanaIconSistemaLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir ārstēšana ar „ICON" sistēmu?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir ārstēšana ar „ICON" sistēmu?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   „ICON" sistēma zobārstniecībā tiek izmantota zoba emaljas infiltrācijai. Procedūras laikā tiek sagatavota
                   bojātās emaljas virsma, un tās mikroporās tiek ievadīts zemas viskozitātes sveķu materiāls. Tas iekļūst
@@ -248,16 +248,16 @@ export default function ArstesanaIconSistemaLv() {
           {/* KADA REKOMENDUOJAMAS */}
           <motion.section id="kada-rekomenduojamas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kad ir ieteicama ārstēšana ar „ICON" sistēmu?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kad ir ieteicama ārstēšana ar „ICON" sistēmu?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 „ICON" sistēmu zobiem var ieteikt tad, kad emaljas virsma vēl nav sabrukusi un nav izveidojies skaidrs
                 kariesa dobums. Ārsts izvērtē bojājuma vietu, dziļumu un aktivitāti, kā arī nosaka, vai infiltrācijas
                 materiāls varēs sasniegt poraino emaljas zonu.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Ārstēšanu var apsvērt, kad:</h3>
+                <h3 className="font-semibold text-ink">Ārstēšanu var apsvērt, kad:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -268,15 +268,15 @@ export default function ArstesanaIconSistemaLv() {
                     'tiek meklēts veids, kā izvairīties no agrīnas zoba urbšanas',
                     'emaljas izmaiņu struktūra ir piemērota infiltrācijai'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Starpzobu kariesa konstatēšanai var būt nepieciešams radioloģisks izmeklējums, jo šādu bojājumu ne
                   vienmēr var pamanīt klīniskās apskates laikā. Ja virsma jau ir iekritusi, izveidojies dobums vai
@@ -294,9 +294,9 @@ export default function ArstesanaIconSistemaLv() {
           {/* PRIVALUMAI */}
           <motion.section id="privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādas ir ārstēšanas ar „ICON" sistēmu priekšrocības un ierobežojumi?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādas ir ārstēšanas ar „ICON" sistēmu priekšrocības un ierobežojumi?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Viena no būtiskākajām šīs metodes priekšrocībām ir iespēja piemērotos gadījumos ārstēt bojājumu bez
                   urbšanas un saglabāt veselos zoba audus. Tā kā nav jāveido dobums plombai, ārstēšana ir saudzīga un
@@ -328,60 +328,60 @@ export default function ArstesanaIconSistemaLv() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā klīnikā tiek veikta ārstēšana ar „ICON" sistēmu?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā klīnikā tiek veikta ārstēšana ar „ICON" sistēmu?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Ārstēšana ar „ICON" sistēmu Bangų zobārstniecības klīnikā tiek veikta vairākos secīgos posmos.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu stāvokļa izvērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Zobu stāvokļa izvērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tiek veikta klīniskā apskate un, ja nepieciešams, radioloģisks izmeklējums. Tiek izvērtēts bojājuma
                     dziļums, virsmas viengabalainība un iespējamās ārstēšanas alternatīvas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ārstējamās vietas sagatavošana un izolēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Ārstējamās vietas sagatavošana un izolēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zoba virsma tiek notīrīta, un ārstējamā zona tiek izolēta no siekalām un mitruma. Tam var tikt
                     izmantots koferdams vai citi izolācijas līdzekļi.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Emaljas virsmas sagatavošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Emaljas virsmas sagatavošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Uz ārstējamās vietas tiek uzklāts speciāls materiāls, kas palīdz atvērt poraino bojātās emaljas
                     struktūru. Virsma tiek noskalota un rūpīgi izžāvēta.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Infiltrācijas materiāla ievadīšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Infiltrācijas materiāla ievadīšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Uz sagatavotās virsmas tiek uzklāts zemas viskozitātes infiltrants. Materiālam tiek ļauts iekļūt
                     emaljas mikroporās, un tā pārpalikums tiek noņemts.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Materiāla sacietināšana un rezultāta izvērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Materiāla sacietināšana un rezultāta izvērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Infiltrācijas materiāls tiek sacietināts ar zobārstniecības lampu. Vajadzības gadījumā aplikācija
                     tiek atkārtota, un procedūras beigās zoba virsma tiek nopulēta un tiek izvērtēts rezultāts.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mt-6">
+              <div className="space-y-4 muted leading-relaxed mt-6">
                 <p>
                   Tā kā visbiežāk nav nepieciešams urbt zoba audus, vietējā anestēzija parasti nav nepieciešama. Pacients
                   var sajust izolācijas līdzekļu vai starpzobu atdalīšanas spiedienu, taču procedūra parasti nerada
@@ -399,11 +399,11 @@ export default function ArstesanaIconSistemaLv() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties ārstēšanu ar „ICON" sistēmu, svarīga ir ne tikai izmantotā materiāla kvalitāte, bet arī
                   precīza diagnostika, pareizs indikāciju izvērtējums un secīga procedūras izpilde. Bangų zobārstniecības
@@ -427,11 +427,11 @@ export default function ArstesanaIconSistemaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pieteikties ārstēšanai ar „ICON" sistēmu Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja esat pamanījuši baltus emaljas plankumus vai Jūsu zobārsts aizdomājas par agrīnu kariesa bojājumu,
                   aicinām pieteikties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā tiks izvērtēts Jūsu
@@ -444,7 +444,7 @@ export default function ArstesanaIconSistemaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

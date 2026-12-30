@@ -19,18 +19,18 @@ const item = {
 
 // UI helper klasės
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -84,12 +84,12 @@ export default function BurnosChirurgija() {
         <div className="min-w-0 flex-1">
           {/* HERO / ĮŽANGA */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Burnos chirurgija Klaipėdoje
             </h1>
 
             <div className={`mb-8`}>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+              <div className="prose prose-slate max-w-none muted leading-relaxed space-y-4">
                 <p>
                   Burnos chirurgija – tai odontologinio gydymo sritis, skirta spręsti sudėtingesnes dantų, minkštųjų audinių ir žandikaulio kaulo problemas, kai įprastas terapinis gydymas nebėra pakankamas. Tokios procedūros dažnai reikalingos siekiant pašalinti infekcijos židinius, atkurti burnos funkciją ar paruošti burną tolimesniam gydymui, pavyzdžiui, implantacijai ar protezavimui.
                 </p>
@@ -100,50 +100,50 @@ export default function BurnosChirurgija() {
             </div>
 
             <div className="flex justify-start">
-              <Link to="/kontaktai" className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/kontaktai" className="btn-ink">
                 Registruotis vizitui
               </Link>
             </div>
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Burnos chirurgijos kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Burnos chirurgijos paslaugų kaina priklauso nuo procedūros pobūdžio, sudėtingumo ir individualios paciento klinikinės situacijos. Prieš kiekvieną chirurginę intervenciją atliekama konsultacija, kurios metu įvertinama burnos būklė ir parenkamas tinkamiausias gydymo sprendimas.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Chirurginės procedūros</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Šaknies šalinimo procedūra', '60 – 80 €'],
                         ['Danties šalinimas', '80 – 100 €'],
                         ['Komplikuotas protinių dantų šalinimas', '120 – 150 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Kaulo procedūros</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Kaulo augmentacija', '150 – 600 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -151,7 +151,7 @@ export default function BurnosChirurgija() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli procedūros apimtis ir galutinė kaina aptariama individualios konsultacijos metu, atsižvelgiant į paciento burnos būklę, diagnostinius duomenis ir planuojamą gydymo eigą.
                 </p>
               </div>
@@ -160,22 +160,22 @@ export default function BurnosChirurgija() {
 
           {/* DOCTOR CTA*/}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis burnos chirurgo konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu ieškote patikimos odontologijos klinikos Klaipėdoje, kurioje burnos chirurgijos paslaugos teikiamos atsakingai, saugiai ir profesionaliai, kviečiame kreiptis į Bangų odontologijos kliniką. Mūsų pacientai vertina ne tik gydymo kokybę, bet ir aiškią komunikaciją, dėmesingą požiūrį bei kruopščiai suplanuotą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje burnos chirurgines procedūras atlieka kvalifikuoti burnos chirurgai, dirbantys su šiuolaikinėmis technologijomis ir taikantys individualius sprendimus pagal kiekvieno paciento situaciją. Čia didelis dėmesys skiriamas tiek procedūros tikslumui, tiek paciento savijautai prieš gydymą, jo metu ir po jo, siekiant patikimo bei ilgalaikio rezultato.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -191,13 +191,13 @@ export default function BurnosChirurgija() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/donataskubilius.jpg"
                     alt="Donatas Kubilius – burnos chirurgas Bangų klinikoje"
@@ -220,11 +220,11 @@ export default function BurnosChirurgija() {
           {/* KAS YRA BURNOS CHIRURGIJA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas yra burnos chirurgija?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Burnos chirurgija – tai odontologijos sritis, apimanti chirurginį dantų, burnos gleivinės, žandikaulių ir aplinkinių audinių gydymą. Ji taikoma tais atvejais, kai dantų ar burnos problemų neįmanoma išspręsti konservatyviais metodais, o chirurginė intervencija yra būtina siekiant užkirsti kelią ligos progresavimui ar atkurti normalias burnos funkcijas.
                 </p>
@@ -241,16 +241,16 @@ export default function BurnosChirurgija() {
           {/* KADA REIKALINGA KONSULTACIJA */}
           <motion.section id="kada-reikalinga" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kada reikalinga burnos chirurgo konsultacija?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Burnos chirurgo konsultacija reikalinga tuomet, kai dantų ar burnos audinių problemų neįmanoma išspręsti taikant įprastus gydymo metodus arba kai būtina tiksliai įvertinti situaciją prieš sudėtingesnį gydymą. Dažnai pacientai delsia kreiptis, nes skausmas būna nestiprus arba visai nejaučiamas, tačiau burnos ligos gali progresuoti tyliai ir nepastebimai.
               </p>
 
               <div className={innerCard + ' mb-6'}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+                <h3 className="font-semibold text-ink mb-4">
                   Į burnos chirurgą mūsų klinikoje Klaipėdoje rekomenduojama kreiptis šiais atvejais:
                 </h3>
 
@@ -263,15 +263,15 @@ export default function BurnosChirurgija() {
                     "prieš planuojamą dantų implantaciją ar sudėtingesnį protezavimą",
                     "nustačius cistas, darinius ar kitus patologinius pakitimus žandikaulio kaulo srityje"
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Laiku atlikta konsultacija leidžia tiksliai nustatyti problemos priežastį, įvertinti galimas gydymo alternatyvas ir parinkti optimalų sprendimą. Ankstyvas chirurginis gydymas dažnai padeda išvengti didesnių intervencijų ir sutrumpina gijimo laikotarpį.
               </p>
             </div>
@@ -280,16 +280,16 @@ export default function BurnosChirurgija() {
           {/* KOKIAS PROCEDŪRAS ATLIEKA */}
           <motion.section id="procedūros" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kokias procedūras atlieka burnos chirurgas?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Burnos chirurgas atlieka platų spektrą procedūrų, skirtų dantų, minkštųjų audinių ir žandikaulio kaulo patologijų gydymui. Procedūros parenkamos individualiai, atsižvelgiant į paciento burnos būklę, bendrą sveikatą ir ilgalaikius gydymo tikslus.
               </p>
 
               <div className={innerCard + ' mb-6'}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+                <h3 className="font-semibold text-ink mb-4">
                   Dažniausiai atliekamos burnos chirurginės procedūros:
                 </h3>
 
@@ -304,15 +304,15 @@ export default function BurnosChirurgija() {
                     "Sinuso dugno pakėlimas, kai viršutiniame žandikaulyje nepakanka kaulo implantams",
                     "Minkštųjų audinių chirurgija, skirta burnos gleivinės pakitimams koreguoti"
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Visos procedūros atliekamos laikantis griežtų saugumo ir higienos reikalavimų, taikant tinkamus nuskausminimo metodus. Patyręs burnos chirurgas ne tik atlieka pačią procedūrą, bet ir užtikrina, kad pacientas būtų tinkamai informuotas apie gijimo eigą bei tolimesnius gydymo etapus.
               </p>
             </div>
@@ -321,34 +321,34 @@ export default function BurnosChirurgija() {
           {/* KAIP ATLIEKAMA */}
           <motion.section id="kaip-atliekamas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip atliekamas burnos chirurginis gydymas?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Burnos chirurginis gydymas Bangų odontologijos klinikoje atliekamas pagal aiškią ir pacientui suprantamą eigą. Kiekvienas etapas yra kruopščiai suplanuotas tam, kad procedūra būtų saugi, efektyvi ir kiek įmanoma komfortiškesnė.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Konsultacija ir diagnostika</h3>
-                  <p className="text-sm text-slate-600">Vizito metu įvertinama burnos būklė, atliekama apžiūra, paskiriami rentgeno tyrimai. Sudaromas individualus planas.</p>
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Konsultacija ir diagnostika</h3>
+                  <p className="text-sm muted">Vizito metu įvertinama burnos būklė, atliekama apžiūra, paskiriami rentgeno tyrimai. Sudaromas individualus planas.</p>
                 </div>
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Pasiruošimas procedūrai</h3>
-                  <p className="text-sm text-slate-600">Supažindinama su eiga, parenkama vietinė nejautra, užtikrinanti, kad pacientas nejaustų skausmo.</p>
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Pasiruošimas procedūrai</h3>
+                  <p className="text-sm muted">Supažindinama su eiga, parenkama vietinė nejautra, užtikrinanti, kad pacientas nejaustų skausmo.</p>
                 </div>
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Chirurginė procedūra</h3>
-                  <p className="text-sm text-slate-600">Atliekama steriliai, tiksliai ir švelniai, naudojant modernius instrumentus, siekiant sumažinti audinių traumą.</p>
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Chirurginė procedūra</h3>
+                  <p className="text-sm muted">Atliekama steriliai, tiksliai ir švelniai, naudojant modernius instrumentus, siekiant sumažinti audinių traumą.</p>
                 </div>
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Pooperacinė priežiūra</h3>
-                  <p className="text-sm text-slate-600">Suteikiamos rekomendacijos dėl priežiūros, mitybos, vaistų. Aptariami tolimesni vizitai.</p>
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Pooperacinė priežiūra</h3>
+                  <p className="text-sm muted">Suteikiamos rekomendacijos dėl priežiūros, mitybos, vaistų. Aptariami tolimesni vizitai.</p>
                 </div>
               </div>
             </div>
@@ -357,11 +357,11 @@ export default function BurnosChirurgija() {
           {/* SAUGUMAS */}
           <motion.section id="ar-saugu" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ar burnos chirurginės procedūros yra saugios?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Šiuolaikinė burnos chirurgija yra saugi ir prognozuojama odontologijos sritis, kai procedūros atliekamos patyrusių specialistų ir laikantis medicininių standartų. Bangų odontologijos klinikoje didelis dėmesys skiriamas paciento saugumui kiekviename gydymo etape – nuo pirmosios konsultacijos iki visiško gijimo.
                 </p>
@@ -381,11 +381,11 @@ export default function BurnosChirurgija() {
           {/* DELSIMAS */}
           <motion.section id="kodel-atideti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas nutinka, jei reikalingas burnos chirurginis gydymas atidedamas?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Burnos chirurginis gydymas dažnai tampa būtinas ne iš karto pastebėjus problemą, o tuomet, kai ji jau yra pažengusi. Vis dėlto delsimas gali turėti neigiamų pasekmių, net jei simptomai iš pradžių atrodo nežymūs arba visai nejuntami. Daugelis burnos ligų progresuoja palaipsniui ir ilgą laiką gali vystytis be aiškaus skausmo.
                 </p>
@@ -402,18 +402,18 @@ export default function BurnosChirurgija() {
           {/* PRIEŠ IR PO */}
           <motion.section id="pries-po" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ką svarbu žinoti prieš ir po burnos chirurginės procedūros?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Tinkamas pasiruošimas ir pooperacinė priežiūra yra svarbi sėkmingo burnos chirurginio gydymo dalis. Prieš procedūrą pacientui suteikiama visa reikalinga informacija apie planuojamą gydymą, nuskausminimą ir galimus pojūčius, kad būtų užtikrintas ramus ir užtikrintas pasirengimas.
               </p>
 
               <div className="grid sm:grid-cols-2 gap-6 mb-6">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-4">Prieš burnos chirurginę procedūrą gali būti rekomenduojama:</h3>
-                  <ul className="list-disc pl-5 text-slate-700 space-y-2 text-sm">
+                  <h3 className="font-bold text-ink mb-4">Prieš burnos chirurginę procedūrą gali būti rekomenduojama:</h3>
+                  <ul className="list-disc pl-5 muted space-y-2 text-sm">
                     <li>laikytis gydytojo nurodymų dėl mitybos ar vaistų vartojimo</li>
                     <li>informuoti specialistą apie vartojamus vaistus ar lėtines ligas</li>
                     <li>vengti rūkymo, nes jis gali turėti neigiamos įtakos gijimo procesui</li>
@@ -421,8 +421,8 @@ export default function BurnosChirurgija() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-4">Po procedūros svarbu laikytis rekomendacijų:</h3>
-                  <ul className="list-disc pl-5 text-slate-700 space-y-2 text-sm">
+                  <h3 className="font-bold text-ink mb-4">Po procedūros svarbu laikytis rekomendacijų:</h3>
+                  <ul className="list-disc pl-5 muted space-y-2 text-sm">
                     <li>kurį laiką vengti intensyvaus fizinio krūvio</li>
                     <li>laikytis švelnios burnos higienos, neskubant dirginti operuotos vietos</li>
                     <li>rinktis minkštesnį, nekarštą maistą</li>
@@ -431,7 +431,7 @@ export default function BurnosChirurgija() {
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Laikantis individualių rekomendacijų, pooperacinis laikotarpis dažniausiai praeina sklandžiai, o pacientas gali greitai grįžti prie įprasto gyvenimo ritmo. Atsakingas pasiruošimas ir bendradarbiavimas su specialistu yra svarbi sėkmingo gydymo dalis.
               </p>
             </div>
@@ -440,11 +440,11 @@ export default function BurnosChirurgija() {
           {/* KODĖL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis burnos chirurgijos paslaugas itin svarbu pasitikėti ne tik procedūra, bet ir ją atliekančiu specialistu bei klinikos požiūriu į paciento saugumą. Bangų odontologijos klinikoje burnos chirurginis gydymas atliekamas laikantis aukštų medicininių standartų, derinant patirtį, šiuolaikines technologijas ir individualų dėmesį kiekvienam pacientui.
                 </p>

@@ -19,18 +19,18 @@ const item = {
 
 // UI helper klasės
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function SmileIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
     </svg>
   )
@@ -38,7 +38,7 @@ function SmileIcon() {
 
 function EyeOffIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
     </svg>
   )
@@ -46,7 +46,7 @@ function EyeOffIcon() {
 
 function SparklesIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
     </svg>
   )
@@ -54,7 +54,7 @@ function SparklesIcon() {
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -109,12 +109,12 @@ export default function DantuTiesinimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų tiesinimas Klaipėdoje ORDOLINE kapomis
             </h1>
 
             <div className={`${whiteCard} mb-8`}>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Taisyklinga dantų padėtis yra svarbi ne tik estetinei šypsenai, bet ir visai burnos sveikatai. Netaisyklingai išsidėstę dantys gali apsunkinti burnos higieną, didinti karieso ir dantenų ligų riziką, lemti netolygų dantų dilimą ar žandikaulio sąnarių diskomfortą. Dėl šių priežasčių vis daugiau pacientų renkasi dantų tiesinimą kaip ilgalaikę investiciją į savo sveikatą ir savijautą.
                 </p>
@@ -125,20 +125,20 @@ export default function DantuTiesinimas() {
             </div>
 
             <div className="flex justify-start">
-              <Link to="/kontaktai" className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/kontaktai" className="btn-ink">
                 Registruotis vizitui
               </Link>
             </div>
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantų tiesinimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Dantų tiesinimo kapomis kaina priklauso nuo individualios dantų padėties, sąkandžio sudėtingumo ir numatomos gydymo trukmės. Kiekvienam pacientui sudaromas asmeninis gydymo planas, todėl galutinė kaina nustatoma tik po konsultacijos ir diagnostikos.
                     </p>
                   </div>
@@ -148,22 +148,22 @@ export default function DantuTiesinimas() {
                   {[
                     ['Konsultacija dėl dantų tiesinimo', 'nuo 50 €'],
                   ].map(([name, price], i) => (
-                    <div key={i} className="flex justify-between items-center bg-white rounded-2xl px-5 py-3 border" style={{ borderColor: S }}>
-                      <span className="text-slate-700 text-sm font-medium">{name}</span>
+                    <div key={i} className="flex justify-between items-center bg-white rounded-card px-5 py-3 border" style={{ borderColor: 'var(--hairline-strong)' }}>
+                      <span className="muted text-sm font-medium">{name}</span>
                       <span className="font-extrabold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                     </div>
                   ))}
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Dantų tiesinimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Dantų tiesinimas ORDOLINE kapų sistema', '1800 – 4000 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -171,7 +171,7 @@ export default function DantuTiesinimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Kainos intervalas priklauso nuo reikalingo kapų skaičiaus, gydymo trukmės ir korekcijų sudėtingumo. Į gydymo kainą įeina individualus skaitmeninis planavimas, kapų gamyba, gydymo stebėsena ir kontroliniai vizitai.
                 </p>
               </div>
@@ -180,22 +180,22 @@ export default function DantuTiesinimas() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                    Kviečiame registruotis dantų tiesinimo konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu svarstote apie dantų tiesinimą Klaipėdoje ir norite sužinoti, ar skaidrios kapos tinka būtent Jums, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta Jūsų dantų ir sąkandžio būklė, aptarti galimi gydymo sprendimai ir sudarytas individualus gydymo planas.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad dantų tiesinimas būtų aiškus, patogus ir pritaikytas prie paciento gyvenimo būdo. Čia Jūsų laukia modernios technologijos, dėmesingas požiūris ir nuosekli priežiūra kiekviename gydymo etape. Registruokitės konsultacijai ir ženkite pirmą žingsnį link taisyklingos, pasitikėjimą suteikiančios šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -211,13 +211,13 @@ export default function DantuTiesinimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -240,11 +240,11 @@ export default function DantuTiesinimas() {
           {/* KAS YRA DANTŲ TIESINIMAS */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas yra dantų tiesinimas?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų tiesinimas – tai ortodontinis gydymas, kurio metu palaipsniui koreguojama dantų padėtis ir sąkandis. Šio gydymo tikslas – ne tik ištiesinti dantis, bet ir užtikrinti, kad jie taisyklingai kontaktuotų tarpusavyje, būtų patogūs kramtymui ir lengvai prižiūrimi kasdienėje burnos higienoje.
                 </p>
@@ -261,33 +261,33 @@ export default function DantuTiesinimas() {
           {/* ORDOLINE KAPOS */}
           <motion.section id="ordoline" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis skaidrias ORDOLINE kapas?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Skaidrios kapos yra modernus dantų tiesinimo sprendimas, vertinamas dėl estetikos, patogumo ir prognozuojamų rezultatų. Bangų odontologijos klinikoje naudojamos ORDOLINE kapos leidžia koreguoti dantų padėtį diskretiškai ir prisitaikant prie paciento kasdienio gyvenimo būdo.
               </p>
 
               <div className="grid gap-6 md:grid-cols-3 mb-6">
                 <div className={innerCard}>
                   <EyeOffIcon />
-                  <h3 className="font-bold text-darkblue-700 mb-2">Nematomumas kasdienybėje</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Nematomumas kasdienybėje</h3>
+                  <p className="text-sm muted leading-relaxed">
                     ORDOLINE kapos yra skaidrios, todėl beveik nepastebimos kalbant, šypsantis ar bendraujant. Tai ypač aktualu suaugusiesiems, kurie nori tiesinti dantis be ryškių ortodontinių aparatų ir išlaikyti pasitikėjimą savimi tiek profesinėje, tiek asmeninėje aplinkoje.
                   </p>
                 </div>
                 <div className={innerCard}>
                   <SmileIcon />
-                  <h3 className="font-bold text-darkblue-700 mb-2">Patogumas valgant</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Patogumas valgant</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kapos yra lengvai išimamos, todėl valgymo metu jų nereikia nešioti. Tai reiškia, kad nereikia atsisakyti mėgstamo maisto ar keisti mitybos įpročių.
                   </p>
                 </div>
                 <div className={innerCard}>
                   <SparklesIcon />
-                  <h3 className="font-bold text-darkblue-700 mb-2">Higieniškas sprendimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Higieniškas sprendimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Dėl galimybės kapas išimti, kasdienė burnos higiena tampa paprastesnė ir efektyvesnė, lyginant su fiksuotais ortodontiniais aparatais. Tai sumažina apnašų kaupimosi riziką.
                   </p>
                 </div>
@@ -295,14 +295,14 @@ export default function DantuTiesinimas() {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Prognozuojami rezultatai</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Prognozuojami rezultatai</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Prieš pradedant gydymą sudaromas skaitmeninis planas, leidžiantis tiksliai numatyti dantų judėjimą ir galutinį rezultatą. Tai suteikia pacientui aiškumą ir užtikrintumą viso gydymo metu.
                   </p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Trumpesnė gydymo trukmė</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Trumpesnė gydymo trukmė</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Daugeliu atvejų dantų tiesinimas kapomis trunka trumpiau nei tradiciniais metodais. Nuoseklus kapų keitimas ir tiksliai suplanuotas gydymo planas leidžia efektyviai pasiekti norimą rezultatą per optimalų laiką.
                   </p>
                 </div>
@@ -313,61 +313,61 @@ export default function DantuTiesinimas() {
           {/* KAIP VYKSTA */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip vyksta dantų tiesinimas ORDOLINE kapomis?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Dantų tiesinimas ORDOLINE kapomis Bangų odontologijos klinikoje atliekamas pagal aiškią ir pacientui suprantamą eigą. Kiekvienas etapas yra svarbus siekiant tikslaus ir ilgalaikio rezultato.
               </p>
 
               <div className="space-y-6">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2 flex items-center">
-                    <span className="bg-brand/10 text-brand w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">1</span>
+                  <h3 className="font-bold text-ink mb-2 flex items-center">
+                    <span className="bg-shell text-tide-text w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">1</span>
                     Pirmasis etapas – diagnostika ir skaitmeninis planavimas
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Dantų tiesinimas kapomis pradedamas nuo išsamios burnos būklės analizės. Klinikinės apžiūros metu įvertinama dantų padėtis, sąkandis, žandikaulių santykis bei bendroji burnos sveikata. Atliekami dantų atspaudai arba modernus skaitmeninis skenavimas, kuris leidžia itin tiksliai užfiksuoti esamą situaciją. Remiantis surinktais duomenimis sudaromas individualus skaitmeninis gydymo planas, kuriame suplanuojamas kiekvienas dantų judėjimo etapas. Toks planavimas leidžia užtikrinti prognozuojamą, kontroliuojamą ir saugų gydymą.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2 flex items-center">
-                    <span className="bg-brand/10 text-brand w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">2</span>
+                  <h3 className="font-bold text-ink mb-2 flex items-center">
+                    <span className="bg-shell text-tide-text w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">2</span>
                     Antrasis etapas – virtualus galutinio rezultato matymas
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Vienas didžiausių šio gydymo privalumų – galimybė dar prieš pradedant gydymą pamatyti, kaip keisis dantų padėtis laikui bėgant. Skaitmeninio planavimo metu pacientui pateikiama vizualizacija, kurioje matomas dantų tiesinimo progresas ir numatomas galutinis rezultatas. Tai padeda geriau suprasti gydymo eigą, jo trukmę ir tikslus, o taip pat suteikia papildomo pasitikėjimo priimant sprendimą dėl gydymo.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2 flex items-center">
-                    <span className="bg-brand/10 text-brand w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">3</span>
+                  <h3 className="font-bold text-ink mb-2 flex items-center">
+                    <span className="bg-shell text-tide-text w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">3</span>
                     Trečiasis etapas – kapų gamyba
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Patvirtinus gydymo planą, pagal individualius paciento duomenis pradedama kapų gamyba. Pagaminamas visas nuoseklus kapų rinkinys, kur kiekviena kapa atitinka konkretų dantų judėjimo etapą. Kapos yra preciziškai pritaikytos, lengvos ir patogios nešioti, todėl gydymas vyksta sklandžiai ir be nereikalingo diskomforto.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2 flex items-center">
-                    <span className="bg-brand/10 text-brand w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">4</span>
+                  <h3 className="font-bold text-ink mb-2 flex items-center">
+                    <span className="bg-shell text-tide-text w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">4</span>
                     Ketvirtasis etapas – kapų keitimas kas ~2 savaites
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Gydymo metu pacientas kapas keičia maždaug kas dvi savaites, laikydamasis odontologo nurodyto grafiko. Kiekviena nauja kapa palaipsniui koreguoja dantų padėtį, darydama nedidelį, bet tikslų spaudimą. Toks nuoseklus keitimas leidžia dantims judėti saugiai, be staigių apkrovų, ir artėti prie suplanuoto galutinio rezultato.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2 flex items-center">
-                    <span className="bg-brand/10 text-brand w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">5</span>
+                  <h3 className="font-bold text-ink mb-2 flex items-center">
+                    <span className="bg-shell text-tide-text w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">5</span>
                     Penktasis etapas – reguliarios kontrolės
                   </h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="muted leading-relaxed">
                     Viso gydymo metu numatomi reguliarūs kontroliniai vizitai klinikoje. Jų metu stebimas gydymo progresas, vertinama, ar dantys juda pagal planą, ir prireikus atliekami nedideli koregavimai. Reguliari priežiūra užtikrina, kad dantų tiesinimas vyktų sklandžiai, o pasiektas rezultatas būtų tikslus, stabilus ir ilgalaikis.
                   </p>
                 </div>
@@ -378,16 +378,16 @@ export default function DantuTiesinimas() {
           {/* KAM TINKA */}
           <motion.section id="kam-tinka" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kam tinka dantų tiesinimas kapomis?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Dantų tiesinimas kapomis yra universalus sprendimas, tinkantis daugeliui pacientų, kurie nori koreguoti dantų padėtį estetišku ir patogiu būdu. Šis metodas dažniausiai pasirenkamas tuomet, kai siekiama efektyvaus, bet kasdienio gyvenimo netrikdančio gydymo.
               </p>
 
               <div className={innerCard + ' mb-6'}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">Dantų tiesinimas kapomis tinka, jei:</h3>
+                <h3 className="font-semibold text-ink mb-4">Dantų tiesinimas kapomis tinka, jei:</h3>
                 <div className="grid sm:grid-cols-1 gap-3">
                   {[
                     "tarp dantų yra tarpai, kuriuos norima uždaryti",
@@ -396,15 +396,15 @@ export default function DantuTiesinimas() {
                     "dantys yra pasisukę ar pasvirę",
                     "norima pagerinti ne tik šypsenos estetiką, bet ir kramtymo funkciją"
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Šis gydymo būdas ypač populiarus tarp suaugusiųjų ir vyresnių paauglių, kurie vertina diskretiškumą ir lankstumą. Prieš pradedant gydymą visuomet atliekamas individualus įvertinimas, todėl galima tiksliai nustatyti, ar dantų tiesinimas kapomis yra tinkamas konkrečiu atveju.
               </p>
             </div>
@@ -414,10 +414,10 @@ export default function DantuTiesinimas() {
           <motion.section className="mb-12 space-y-8" variants={item}>
             <div id="trukme" className="scroll-mt-36 2xl:scroll-mt-24">
               <div className={whiteCard}>
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+                <h2 className="text-h2 font-extrabold text-ink mb-4">
                   Kiek laiko trunka dantų tiesinimas kapomis?
                 </h2>
-                <div className="text-slate-700 leading-relaxed space-y-4">
+                <div className="muted leading-relaxed space-y-4">
                   <p>
                     Dantų tiesinimo kapomis trukmė priklauso nuo dantų padėties, sąkandžio sudėtingumo ir individualių paciento tikslų. Kiekvienas gydymo planas sudaromas individualiai, todėl tiksli trukmė nustatoma tik po diagnostikos ir skaitmeninio planavimo.
                   </p>
@@ -433,10 +433,10 @@ export default function DantuTiesinimas() {
 
             <div>
               <div className={whiteCard}>
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+                <h2 className="text-h2 font-extrabold text-ink mb-4">
                   Ar dantų tiesinimas kapomis yra skausmingas?
                 </h2>
-                <div className="text-slate-700 leading-relaxed space-y-4">
+                <div className="muted leading-relaxed space-y-4">
                   <p>
                     Daugeliui pacientų aktualu, ar dantų tiesinimas kapomis sukelia skausmą. Šis gydymo metodas laikomas vienu komfortiškiausių ortodontinių sprendimų. Kapos dantis veikia palaipsniui, todėl diskomfortas dažniausiai yra minimalus.
                   </p>
@@ -455,10 +455,10 @@ export default function DantuTiesinimas() {
           <motion.section className="mb-12 space-y-8" variants={item}>
             <div id="kasdienybe" className="scroll-mt-36 2xl:scroll-mt-24">
               <div className={whiteCard}>
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+                <h2 className="text-h2 font-extrabold text-ink mb-4">
                   Ką svarbu žinoti nešiojant skaidrias kapas kasdienybėje?
                 </h2>
-                <div className="text-slate-700 leading-relaxed space-y-4">
+                <div className="muted leading-relaxed space-y-4">
                   <p>
                     Norint pasiekti suplanuotą dantų tiesinimo rezultatą, labai svarbu laikytis gydytojo pateiktų rekomendacijų ir kapų nešiojimo režimo. Skaidrios kapos yra sukurtos taip, kad būtų patogios kasdienėje veikloje, tačiau gydymo sėkmė tiesiogiai priklauso nuo paciento įsitraukimo.
                   </p>
@@ -477,10 +477,10 @@ export default function DantuTiesinimas() {
 
             <div id="rezultatai" className="scroll-mt-36 2xl:scroll-mt-24">
               <div className={whiteCard}>
-                <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+                <h2 className="text-h2 font-extrabold text-ink mb-4">
                   Dantų tiesinimo kapomis rezultatai ir jų išlaikymas
                 </h2>
-                <div className="text-slate-700 leading-relaxed space-y-4">
+                <div className="muted leading-relaxed space-y-4">
                   <p>
                     Dantų tiesinimo kapomis rezultatai dažniausiai yra pastebimi palaipsniui, tačiau labai aiškiai – dantys tampa tiesesni, sąkandis taisyklingesnis, o šypsena estetiškesnė. Kadangi gydymas planuojamas skaitmeniniu būdu, galutinis rezultatas yra prognozuojamas ir atitinkantis iš anksto suderintus tikslus.
                   </p>
@@ -501,34 +501,34 @@ export default function DantuTiesinimas() {
           {/* MITAI */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Dažniausi mitai apie dantų tiesinimą kapomis
               </h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Dantų tiesinimas kapomis vis dar kelia nemažai klausimų ir abejonių, ypač pacientams, kurie su šiuo gydymo metodu susiduria pirmą kartą. Daugelis nuogąstavimų kyla iš pasenusių įsitikinimų ar netikslios informacijos, todėl svarbu juos aiškiai išsklaidyti.
               </p>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #1: kapos tinka tik nedidelėms estetinėms korekcijoms.</h3>
-                  <p className="text-slate-600 text-sm">Iš tiesų kapomis galima koreguoti ne tik smulkius dantų nelygumus, bet ir tarpus, susigrūdimą ar tam tikrus sąkandžio pakitimus. Gydymo galimybės visuomet įvertinamos individualiai, remiantis diagnostika ir skaitmeniniu planavimu.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #1: kapos tinka tik nedidelėms estetinėms korekcijoms.</h3>
+                  <p className="muted text-sm">Iš tiesų kapomis galima koreguoti ne tik smulkius dantų nelygumus, bet ir tarpus, susigrūdimą ar tam tikrus sąkandžio pakitimus. Gydymo galimybės visuomet įvertinamos individualiai, remiantis diagnostika ir skaitmeniniu planavimu.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #2: dantų tiesinimas kapomis neveiksmingas.</h3>
-                  <p className="text-slate-600 text-sm">Kapos veikia palaipsniui, tačiau labai tiksliai. Kiekviena kapa yra sukurta konkrečiam dantų judėjimo etapui, todėl laikantis nešiojimo režimo galima pasiekti aiškiai prognozuojamus ir stabilius rezultatus.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #2: dantų tiesinimas kapomis neveiksmingas.</h3>
+                  <p className="muted text-sm">Kapos veikia palaipsniui, tačiau labai tiksliai. Kiekviena kapa yra sukurta konkrečiam dantų judėjimo etapui, todėl laikantis nešiojimo režimo galima pasiekti aiškiai prognozuojamus ir stabilius rezultatus.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #3: kapas nepatogu nešioti kasdien.</h3>
-                  <p className="text-slate-600 text-sm">Skaidrios kapos yra lengvos, plonos ir pritaikytos individualiai, todėl dauguma pacientų prie jų pripranta gana greitai. Kadangi kapos yra išimamos, jos netrukdo nei valgant, nei atliekant kasdienę burnos higieną.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #3: kapas nepatogu nešioti kasdien.</h3>
+                  <p className="muted text-sm">Skaidrios kapos yra lengvos, plonos ir pritaikytos individualiai, todėl dauguma pacientų prie jų pripranta gana greitai. Kadangi kapos yra išimamos, jos netrukdo nei valgant, nei atliekant kasdienę burnos higieną.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #4: kapos nuolat krenta ar pasimeta.</h3>
-                  <p className="text-slate-600 text-sm">Tinkamai pritaikytos kapos tvirtai laikosi ant dantų. Jei laikomasi rekomendacijų ir kapos laikomos specialioje dėžutėje, kai jos nenešiojamos, jų praradimo ar pažeidimo rizika yra minimali.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #4: kapos nuolat krenta ar pasimeta.</h3>
+                  <p className="muted text-sm">Tinkamai pritaikytos kapos tvirtai laikosi ant dantų. Jei laikomasi rekomendacijų ir kapos laikomos specialioje dėžutėje, kai jos nenešiojamos, jų praradimo ar pažeidimo rizika yra minimali.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas #5: dantys po gydymo greitai grįš į pradinę padėtį.</h3>
-                  <p className="text-slate-600 text-sm">Kaip ir po bet kokio ortodontinio gydymo, labai svarbus yra palaikomasis etapas. Naudojant retencines kapas ir laikantis gydytojo nurodymų, pasiektas rezultatas išlieka stabilus ilgą laiką.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas #5: dantys po gydymo greitai grįš į pradinę padėtį.</h3>
+                  <p className="muted text-sm">Kaip ir po bet kokio ortodontinio gydymo, labai svarbus yra palaikomasis etapas. Naudojant retencines kapas ir laikantis gydytojo nurodymų, pasiektas rezultatas išlieka stabilus ilgą laiką.</p>
                 </div>
               </div>
             </div>
@@ -537,11 +537,11 @@ export default function DantuTiesinimas() {
           {/* KODĖL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis dantų tiesinimo paslaugas svarbu ne tik estetiškas galutinis rezultatas, bet ir visas gydymo procesas – nuo pirmos konsultacijos iki palaikomojo etapo. Bangų odontologijos klinikoje Klaipėdoje dantų tiesinimas atliekamas taikant šiuolaikinius, pacientui patogius ir moksliškai pagrįstus sprendimus, leidžiančius pasiekti prognozuojamą ir ilgalaikį rezultatą.
                 </p>

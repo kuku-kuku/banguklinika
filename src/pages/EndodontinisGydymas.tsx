@@ -24,19 +24,19 @@ const item = {
 
 // UI helpers
 const sectionWrap = "mb-12 scroll-mt-36 2xl:scroll-mt-24"
-const whiteCard = "bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft"
-const whiteCardTight = "bg-brand-50 p-6 rounded-2xl border border-brand/20 shadow-soft"
-const innerCard = "bg-white p-5 rounded-xl border border-slate-200 shadow-sm"
+const whiteCard = 'svc-section'
+const whiteCardTight = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -44,7 +44,7 @@ function CheckIcon() {
 
 function MicroscopeIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -104,12 +104,12 @@ export default function EndodontinisGydymas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               {wrapName('Endodontinis (šaknų kanalų) gydymas Klaipėdoje')}
             </h1>
 
             <div className="mb-8">
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Stiprus, pulsuojantis danties skausmas, ilgai nepraeinantis jautrumas karščiui ar šalčiui, patinimas ar
                   nemalonus spaudimo pojūtis dažnai signalizuoja apie gilesnius danties pažeidimus. Tokiais atvejais įprasto
@@ -136,7 +136,7 @@ export default function EndodontinisGydymas() {
             <div className="flex justify-start">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -145,43 +145,43 @@ export default function EndodontinisGydymas() {
 
           {/* KAINOS */}
           <motion.section id="kainos" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
-                  <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                     Endodontinės (pirminės) pagalbos kainos
                   </h2>
-                  <p className="text-slate-600">
+                  <p className="muted">
                     Pirminės endodontinės pagalbos kaina priklauso nuo konkrečios klinikinės situacijos, danties būklės ir reikalingų paruošiamųjų procedūrų apimties. Kadangi kiekvienas atvejis yra individualus, prieš pradedant gydymą visada atliekama konsultacija ir diagnostika, leidžianti tiksliai įvertinti situaciją ir parinkti tinkamiausią sprendimą.
                   </p>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-5">
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                   <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Pirminė pagalba</h3>
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-hairline">
                     {[
                       ['Pirminė endodontinė pagalba', 'nuo 70 €'],
                       ['Kanalų vaistai', 'nuo 30 €'],
                     ].map(([name, price], i) => (
                       <div key={i} className="flex justify-between items-center py-2.5">
-                        <span className="text-slate-600 text-sm">{name}</span>
+                        <span className="muted text-sm">{name}</span>
                         <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                   <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Kanalų paruošimas</h3>
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-hairline">
                     {[
                       ['Vieno danties šaknies kanalo chemomechaninis paruošimas', 'nuo 35 €'],
                       ['Vieno danties šaknies kanalo plombavimas (paruošiamasis)', 'nuo 35 €'],
                     ].map(([name, price], i) => (
                       <div key={i} className="flex justify-between items-center py-2.5">
-                        <span className="text-slate-600 text-sm">{name}</span>
+                        <span className="muted text-sm">{name}</span>
                         <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                       </div>
                     ))}
@@ -189,7 +189,7 @@ export default function EndodontinisGydymas() {
                 </div>
               </div>
 
-              <p className="text-slate-500 text-sm mt-6">
+              <p className="muted text-sm mt-6">
                 Svarbu pabrėžti, kad tai yra paruošiamųjų procedūrų kainos. Galutinė pilno endodontinio gydymo kaina nustatoma gydymo įstaigoje, kurioje atliekamas visas šaknų kanalų gydymas. Skaidri kainodara leidžia pacientams aiškiai suprasti, už ką mokama kiekviename gydymo etape, ir ramiai planuoti tolimesnį gydymą.
               </p>
             </div>
@@ -199,22 +199,22 @@ export default function EndodontinisGydymas() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -230,13 +230,13 @@ export default function EndodontinisGydymas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -259,11 +259,11 @@ export default function EndodontinisGydymas() {
           {/* KAS YRA ENDODONTIJA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 {wrapName('Kas yra endodontinis (šaknų kanalų) gydymas?')}
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Endodontinis gydymas – tai odontologinė procedūra, kurios metu gydomi danties šaknų kanalai. Šių kanalų viduje
                   yra pulpa – minkštasis audinys, sudarytas iš nervų, kraujagyslių ir jungiamojo audinio. Pulpa atlieka svarbų
@@ -295,11 +295,11 @@ export default function EndodontinisGydymas() {
           {/* KADA REIKALINGAS */}
           <motion.section id="kada-reikalingas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kada reikalingas endodontinis gydymas?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4 mb-6">
+              <div className="muted leading-relaxed space-y-4 mb-6">
                 <p>
                   Endodontinis gydymas reikalingas tuomet, kai danties pažeidimas pasiekia gilesnius audinius ir infekcija apima pulpos
                   sritį. Tokiais atvejais paviršinis gydymas ar paprastas plombavimas nebegali pašalinti problemos priežasties, todėl
@@ -313,7 +313,7 @@ export default function EndodontinisGydymas() {
               </div>
 
               <div className="mb-6">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+                <h3 className="font-semibold text-ink mb-4">
                   Endodontinis gydymas dažniausiai reikalingas, jei:
                 </h3>
 
@@ -326,17 +326,17 @@ export default function EndodontinisGydymas() {
                     "profilaktikos metu ar rentgeno nuotraukoje nustatomi uždegiminiai pakitimai ties danties šaknimi",
                     "po danties traumos simptomai pasireiškia vėliau, nors dantis iš išorės atrodo nepažeistas",
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Svarbu žinoti, kad ne visais atvejais endodontinio gydymo poreikį lydi stiprus skausmas. Kartais pulpa žūsta
                   palaipsniui, o infekcija vystosi be ryškių simptomų. Tokiais atvejais problema dažnai nustatoma profilaktinio
@@ -353,11 +353,11 @@ export default function EndodontinisGydymas() {
           {/* PASLAUGA KLINIKOJE */}
           <motion.section id="paslauga" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kokia endodontinio gydymo dalis atliekama Bangų odontologijos klinikoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bangų odontologijos klinikoje atliekama pirminė endodontinė pagalba, kurios tikslas – stabilizuoti situaciją,
                   sumažinti skausmą ir paruošti dantį tolimesniam specializuotam šaknų kanalų gydymui. Šiuo metu klinikoje nėra
@@ -390,11 +390,11 @@ export default function EndodontinisGydymas() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip atliekama pirminė endodontinė pagalba Bangų odontologijos klinikoje?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Pirminė endodontinė pagalba Bangų odontologijos klinikoje atliekama siekiant greitai ir saugiai stabilizuoti danties
                 būklę bei paruošti jį tolimesniam šaknų kanalų gydymui. Šis procesas yra nuoseklus ir orientuotas į paciento savijautos
                 pagerinimą bei infekcijos kontrolę.
@@ -434,13 +434,13 @@ export default function EndodontinisGydymas() {
                   },
                 ].map((s) => (
                   <div key={s.n} className={innerCard}>
-                    <h3 className="font-bold text-darkblue-700 mb-2 flex items-center">
-                      <span className="bg-brand/10 text-brand w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">
+                    <h3 className="font-bold text-ink mb-2 flex items-center">
+                      <span className="bg-shell text-tide-text w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">
                         {s.n}
                       </span>
                       {wrapName(s.t)}
                     </h3>
-                    <p className="text-slate-600 leading-relaxed">{s.d}</p>
+                    <p className="muted leading-relaxed">{s.d}</p>
                   </div>
                 ))}
               </div>
@@ -449,11 +449,11 @@ export default function EndodontinisGydymas() {
           {/* KODĖL SVARBU KREIPTIS LAIKU, NET JEI GYDYMAS BUS ATLIEKAMAS KITUR */}
           <motion.section id="kodel-laiku-kitur" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl svarbu laiku kreiptis, net jei pilnas endodontinis gydymas atliekamas kitur?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Daugelis pacientų mano, kad jei pilnas šaknų kanalų gydymas bus atliekamas pas kitą specialistą, pirminė pagalba nėra būtina.
                   Tačiau praktikoje būtent ankstyvas įsikišimas dažnai lemia, ar dantį pavyks išsaugoti, ar gydymas taps sudėtingesnis.
@@ -487,11 +487,11 @@ export default function EndodontinisGydymas() {
           {/* AR SKAUSMINGA */}
           <motion.section id="ar-skausminga" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ar pirminė endodontinė pagalba yra skausminga?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Vienas dažniausių pacientų klausimų – ar procedūra bus skausminga. Šiuolaikinėje odontologijoje pirminė endodontinė
                   pagalba atliekama taikant veiksmingą vietinę nejautrą, todėl procedūros metu skausmas nejaučiamas. Daugeliu atvejų
@@ -521,11 +521,11 @@ export default function EndodontinisGydymas() {
           {/* KODEL NEVILKINTI */}
           <motion.section id="kodel-atideti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas nutinka, jei šaknų kanalų gydymas atidedamas?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Šaknų kanalų infekcija savaime neišnyksta. Nors kartais skausmas gali laikinai sumažėti ar visai praeiti, tai
                   nereiškia, kad problema išsisprendė. Priešingai – tokiais atvejais dažnai pulpa jau būna žuvusi, o infekcija toliau
@@ -555,12 +555,12 @@ export default function EndodontinisGydymas() {
 
           {/* KADA NEPADEDA */}
           <motion.section id="kada-negali" className={sectionWrap} variants={item}>
-            <div className="bg-red-50 p-6 sm:p-8 rounded-2xl border border-red-200 shadow-soft">
-              <h2 className="text-xl sm:text-2xl font-semibold text-red-900 mb-4">
+            <div className="bg-red-50 p-6 sm:p-8 rounded-card border border-red-200">
+              <h2 className="text-h3 font-bold text-red-900 mb-4">
                 Kada endodontinis gydymas gali nebepadėti?
               </h2>
 
-              <p className="text-slate-700 mb-4 leading-relaxed">
+              <p className="muted mb-4 leading-relaxed">
                 Nors endodontinis gydymas daugeliu atvejų leidžia sėkmingai išsaugoti natūralų dantį, tam tikrose situacijose jis gali
                 būti neefektyvus arba neturėti prognozuojamos ilgalaikės sėkmės. Tokiais atvejais sprendimas priimamas įvertinus danties
                 būklę, pažeidimo mastą ir galimą naudą pacientui.
@@ -577,13 +577,13 @@ export default function EndodontinisGydymas() {
                 </li>
               </ul>
 
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Svarbu pabrėžti, kad sprendimas atsisakyti endodontinio gydymo niekada nepriimamas skubotai. Pirmiausia įvertinamos visos
                 galimybės išsaugoti dantį, dažnai konsultuojantis su endodontais. Tik tuomet, kai prognozė nepalanki, pacientui pasiūlomi
                 alternatyvūs sprendimai – pavyzdžiui, danties šalinimas ir vėlesnis atkūrimas implantais.
               </p>
 
-              <p className="text-slate-700 leading-relaxed mt-2">
+              <p className="muted leading-relaxed mt-2">
                 Atviras situacijos įvertinimas ir aiškus gydymo plano paaiškinimas leidžia pacientui priimti informuotą sprendimą ir
                 pasirinkti tokį sprendimą, kuris ilgainiui užtikrintų komfortą, funkcionalumą ir burnos sveikatą.
               </p>
@@ -593,11 +593,11 @@ export default function EndodontinisGydymas() {
           {/* KODEL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta kreiptis į Bangų odontologijos kliniką dėl pirminės endodontinės pagalbos?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis, kur kreiptis dėl danties skausmo ar įtariamo šaknų kanalų pažeidimo, svarbiausia yra greita reakcija, aiškus
                   situacijos įvertinimas ir sąžiningas gydymo plano pateikimas. Bangų odontologijos klinikoje Klaipėdoje pirminė endodontinė
@@ -630,11 +630,11 @@ export default function EndodontinisGydymas() {
           {/* PABAIGOS CTA */}
           <motion.section className="mt-8 mb-12" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis pirminiam endodontiniam gydymui Bangų klinikoje
               </h2>
 
-              <p className="text-slate-700 mb-8 max-w-3xl leading-relaxed">
+              <p className="muted mb-8 max-w-3xl leading-relaxed">
                 Jeigu jaučiate stiprų danties skausmą, pastebėjote patinimą, ilgalaikį jautrumą ar gavote rekomendaciją dėl šaknų kanalų
                 gydymo, kviečiame nedelsti ir registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta Jūsų danties
                 būklė, suteikta pirminė endodontinė pagalba ir aiškiai paaiškinti tolimesni gydymo žingsniai.
@@ -652,7 +652,7 @@ export default function EndodontinisGydymas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

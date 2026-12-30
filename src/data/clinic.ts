@@ -12,3 +12,11 @@ export const CLINIC = {
     { day: "VI–VII", time: "Nedirbame" }
   ]
 }
+
+const LV_DAYS = ["Pr–Ct", "Pk", "Se–Sv"]
+
+/** Darbo laikas puslapio kalba. */
+export const clinicHours = (lang: "lt" | "lv") =>
+  lang === "lt"
+    ? CLINIC.hours
+    : CLINIC.hours.map((h, i) => ({ day: LV_DAYS[i], time: h.time === "Nedirbame" ? "Slēgts" : h.time }))

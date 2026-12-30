@@ -17,16 +17,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -79,12 +79,12 @@ export default function DantenuUzdegimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantenų uždegimas – gingivitas Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Kraujuojančios, paraudusios ar patinusios dantenos nėra sveikos burnos būklės požymis. Tokie
                   pokyčiai gali rodyti gingivitą – dantenų uždegimą, dažniausiai susijusį su bakterinių apnašų
@@ -103,7 +103,7 @@ export default function DantenuUzdegimas() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -111,13 +111,13 @@ export default function DantenuUzdegimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantenų uždegimo gydymo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Dantenų uždegimo gydymo kaina priklauso nuo uždegimo intensyvumo, dantų akmenų kiekio ir gydymo
                       apimties. Tiksli kaina nustatoma įvertinus klinikinę situaciją.
                     </p>
@@ -125,14 +125,14 @@ export default function DantenuUzdegimas() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Dantenų uždegimo gydymas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Gingivito gydymas', '40 – 80 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -140,7 +140,7 @@ export default function DantenuUzdegimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli dantenų uždegimo gydymo Klaipėdoje kaina aptariama individualios konsultacijos metu,
                   atsižvelgiant į konkrečią klinikinę situaciją.
                 </p>
@@ -150,24 +150,24 @@ export default function DantenuUzdegimas() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis
                     konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime
                     į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios
                     konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -183,12 +183,12 @@ export default function DantenuUzdegimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -208,9 +208,9 @@ export default function DantenuUzdegimas() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra gingivitas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra gingivitas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Gingivitas – tai dantenų uždegimas, dažniausiai prasidedantis dėl ties dantenų kraštu susikaupusio
                   bakterinio biofilmo. Dantų apnašos yra prie paviršiaus prisitvirtinusi plėvelė, kurioje gausu
@@ -237,8 +237,8 @@ export default function DantenuUzdegimas() {
                 </p>
               </div>
 
-              <h3 className="font-semibold text-darkblue-700 mt-6 mb-3">Kas didina gingivito riziką?</h3>
-              <p className="text-slate-700 leading-relaxed">
+              <h3 className="font-semibold text-ink mt-6 mb-3">Kas didina gingivito riziką?</h3>
+              <p className="muted leading-relaxed">
                 Dantenų reakciją ir apnašų kaupimąsi gali sustiprinti rūkymas, burnos sausumas, nekontroliuojamas
                 cukrinis diabetas, hormonų pokyčiai, tam tikri vaistai, dantų susigrūdimas, ortodontiniai aparatai ar
                 netikslūs plombų ir protezų kraštai. Tačiau dažniausia gingivito priežastis išlieka nepakankamai
@@ -250,15 +250,15 @@ export default function DantenuUzdegimas() {
           {/* SIMPTOMAI */}
           <motion.section id="simptomai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokie simptomai gali rodyti dantenų uždegimą?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokie simptomai gali rodyti dantenų uždegimą?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Gingivito simptomai gali būti nežymūs, todėl liga kartais pastebima tik profilaktinės apžiūros ar
                 profesionalios burnos higienos metu. Skausmo nebuvimas nereiškia, kad dantenos yra sveikos.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dažniausi dantenų uždegimo požymiai:</h3>
+                <h3 className="font-semibold text-ink">Dažniausi dantenų uždegimo požymiai:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -271,15 +271,15 @@ export default function DantenuUzdegimas() {
                     'nemalonus skonis burnoje',
                     'matomos apnašos ar dantų akmenys ties dantenų kraštu'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Sveikos dantenos neturėtų reguliariai kraujuoti. Vienkartinį kraujavimą gali sukelti mechaninis
                   sužeidimas, tačiau dažnai pasikartojantis kraujavimas paprastai rodo uždegimą arba netinkamą valymo
@@ -304,9 +304,9 @@ export default function DantenuUzdegimas() {
           {/* GYDYMAS */}
           <motion.section id="gydymas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip gydomas dantenų uždegimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip gydomas dantenų uždegimas?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Gingivito gydymas pradedamas nuo jo priežasties nustatymo. Dažniausiai svarbiausia pašalinti bakterines
                 apnašas ir dantų akmenis, pagerinti kasdienę burnos higieną bei kontroliuoti veiksnius, kurie skatina
                 apnašų kaupimąsi.
@@ -314,9 +314,9 @@ export default function DantenuUzdegimas() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dantenų ir burnos būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Dantenų ir burnos būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Apžiūrimos dantenos, dantys, tarpdančiai ir esamos restauracijos. Vertinama dantenų spalva,
                     patinimas, kraujavimas, apnašų ir akmenų kiekis. Taip pat aptariami paciento higienos įpročiai,
                     rūkymas, vartojami vaistai ir bendrosios ligos. Prireikus matuojamos periodonto kišenės ir
@@ -326,9 +326,9 @@ export default function DantenuUzdegimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Apnašų ir dantų akmenų pašalinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Apnašų ir dantų akmenų pašalinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Profesionalios burnos higienos metu pašalinamos minkštosios apnašos, virš dantenų susidarę akmenys
                     ir paviršinė pigmentacija. Dantų paviršiai nuvalomi ir, kai reikia, poliruojami, kad pacientui būtų
                     lengviau palaikyti tinkamą higieną namuose. Jei nustatomas gilesnis periodonto pažeidimas ir po
@@ -338,9 +338,9 @@ export default function DantenuUzdegimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Individualių burnos higienos įpročių koregavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Individualių burnos higienos įpročių koregavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientui parodoma, kaip taisyklingai valyti dantis ties dantenų kraštu ir tarpdančiuose. Priemonės
                     parenkamos pagal dantų padėtį, tarpdančių dydį, esamus implantus, protezus ar ortodontinius
                     aparatus. Dantis svarbu valyti du kartus per dieną, tačiau vien šepetėlio nepakanka. Tarpdančiai
@@ -351,9 +351,9 @@ export default function DantenuUzdegimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Uždegimą palaikančių veiksnių kontrolė</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Uždegimą palaikančių veiksnių kontrolė</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Įvertinama, ar apnašų kaupimosi neskatina netikslūs plombų kraštai, prastai pritaikyti protezai,
                     dantų susigrūdimas, breketai ar burnos sausumas. Prireikus planuojamas restauracijų koregavimas ar
                     kitas papildomas gydymas. Burnos skalavimo skystis ar antiseptinės priemonės gali būti skiriamos
@@ -363,9 +363,9 @@ export default function DantenuUzdegimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kontrolinis dantenų būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Kontrolinis dantenų būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Po gydymo vertinama, ar sumažėjo kraujavimas, patinimas ir apnašų kiekis. Jei simptomai išlieka
                     nepaisant geros higienos, gali reikėti papildomo ištyrimo dėl periodontito, vaistų poveikio,
                     sisteminių ligų ar retesnių dantenų būklių.
@@ -373,7 +373,7 @@ export default function DantenuUzdegimas() {
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Gydymo trukmė priklauso nuo uždegimo intensyvumo, dantų akmenų kiekio, paciento higienos įpročių ir
                 kitų rizikos veiksnių. Vieno universalaus termino, per kurį dantenos turi visiškai pasveikti, nėra.
               </p>
@@ -383,9 +383,9 @@ export default function DantenuUzdegimas() {
           {/* PRIEŽIŪRA */}
           <motion.section id="prieziura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip prižiūrėti dantenas po gydymo ir išvengti uždegimo pasikartojimo?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip prižiūrėti dantenas po gydymo ir išvengti uždegimo pasikartojimo?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantenų uždegimo gydymas nesibaigia profesionaliu apnašų pašalinimu. Jei kasdienė higiena išlieka
                   nepakankama, bakterinis biofilmas vėl pradeda kauptis ir gingivitas gali pasikartoti.
@@ -415,36 +415,36 @@ export default function DantenuUzdegimas() {
           {/* MITAI */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Dažniausi mitai apie gingivitą</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Dažniausi mitai apie gingivitą</h2>
 
               <div className="grid gap-4 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kraujuojančių dantenų negalima valyti</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Kraujuojančių dantenų negalima valyti</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Netiesa. Dažniausiai kraujavimą sukelia apnašų palaikomas uždegimas. Nustojus valyti dantis ir
                     tarpdančius, apnašų kiekis didėja. Valyti reikia švelniai, tačiau kruopščiai.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gingivitas visada sukelia skausmą</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Gingivitas visada sukelia skausmą</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gingivitas dažnai yra neskausmingas. Pirmieji požymiai paprastai būna kraujavimas, paraudimas,
                     patinimas ar nemalonus burnos kvapas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Burnos skalavimo skystis gali išgydyti gingivitą</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Burnos skalavimo skystis gali išgydyti gingivitą</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Skalavimo priemonė gali būti papildoma gydymo dalis, tačiau ji nepašalina prie dantų prilipusio
                     biofilmo ir dantų akmenų. Pagrindinis gydymas yra mechaninis apnašų pašalinimas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gingivitas visada pereina į periodontitą</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Gingivitas visada pereina į periodontitą</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Negydomas gingivitas gali sudaryti sąlygas periodontitui vystytis, tačiau progresavimas nėra
                     vienodas visiems pacientams. Tam įtakos turi apnašų kontrolė, rūkymas, bendroji sveikata ir
                     individualus polinkis.
@@ -457,44 +457,44 @@ export default function DantenuUzdegimas() {
           {/* FAQ */}
           <motion.section id="faq" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Dažniausiai užduodami klausimai apie dantenų uždegimą</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Dažniausiai užduodami klausimai apie dantenų uždegimą</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ar gingivitas yra išgydomas?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Ar gingivitas yra išgydomas?</h3>
+                  <p className="muted leading-relaxed">
                     Apnašų sukeltas gingivitas dažniausiai yra grįžtamas. Pašalinus apnašas ir dantų akmenis bei
                     pagerinus kasdienę higieną, dantenų būklė gali reikšmingai pagerėti.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ar dantenų uždegimas gali praeiti savaime?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Ar dantenų uždegimas gali praeiti savaime?</h3>
+                  <p className="muted leading-relaxed">
                     Jei apnašos ir akmenys nepašalinami, uždegimas dažniausiai išlieka. Laikinas kraujavimo sumažėjimas
                     nebūtinai reiškia, kad dantenos pasveiko.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ar gingivitas gali pereiti į periodontitą?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Ar gingivitas gali pereiti į periodontitą?</h3>
+                  <p className="muted leading-relaxed">
                     Taip, negydomas uždegimas daliai pacientų gali progresuoti į periodontitą. Jo metu pažeidžiami
                     dantį laikantys audiniai ir kaulas, todėl ankstyva diagnostika yra svarbi.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Ar gingivitas yra tas pats, kas danties šaknies uždegimas?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Ar gingivitas yra tas pats, kas danties šaknies uždegimas?</h3>
+                  <p className="muted leading-relaxed">
                     Ne. Gingivitas pažeidžia dantenas, o danties šaknies uždegimas dažniausiai susijęs su infekcija
                     danties pulpoje, šaknų kanaluose ar aplink šaknies viršūnę. Šių būklių gydymas skiriasi.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kada dėl dantenų uždegimo reikia kreiptis skubiai?</h3>
-                  <p className="text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-2">Kada dėl dantenų uždegimo reikia kreiptis skubiai?</h3>
+                  <p className="muted leading-relaxed">
                     Skubi pagalba reikalinga, jei atsiranda stiprus skausmas, pūliai, ryškus lokalus ar veido
                     patinimas, karščiavimas, bendras silpnumas, sunku ryti, kvėpuoti ar išsižioti. Tokie simptomai
                     nėra būdingi paprastam gingivitui.
@@ -507,11 +507,11 @@ export default function DantenuUzdegimas() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Gydant dantenų uždegimą svarbu ne tik sumažinti kraujavimą, patinimą ar kitus simptomus, bet ir
                   nustatyti priežastis, kurios palaiko uždegiminį procesą. Bangų odontologijos klinikoje Klaipėdoje
@@ -538,11 +538,11 @@ export default function DantenuUzdegimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis dantenų uždegimo gydymui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu pastebėjote dantenų kraujavimą, patinimą ar kitus uždegimo požymius, kviečiame registruotis
                   konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta Jūsų dantenų būklė ir
@@ -555,7 +555,7 @@ export default function DantenuUzdegimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

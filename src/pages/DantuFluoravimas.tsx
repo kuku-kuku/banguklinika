@@ -17,16 +17,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -77,12 +77,12 @@ export default function DantuFluoravimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų fluoravimas Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų emalį kasdien veikia burnos bakterijų gaminamos rūgštys, maistas, gėrimai ir individualūs
                   burnos priežiūros įpročiai. Rūgščių poveikio metu iš emalio gali pasišalinti dalis mineralų – šis
@@ -106,7 +106,7 @@ export default function DantuFluoravimas() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -114,13 +114,13 @@ export default function DantuFluoravimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantų fluoravimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Dantų fluoravimo kaina priklauso nuo apdorojamų dantų skaičiaus ir naudojamos priemonės. Tiksli
                       kaina nustatoma įvertinus klinikinę situaciją.
                     </p>
@@ -128,14 +128,14 @@ export default function DantuFluoravimas() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Dantų fluoravimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['1 dantis', '10 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -143,7 +143,7 @@ export default function DantuFluoravimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli dantų fluoravimo Klaipėdoje kaina aptariama individualios konsultacijos metu, atsižvelgiant į
                   konkrečią klinikinę situaciją.
                 </p>
@@ -153,24 +153,24 @@ export default function DantuFluoravimas() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis
                     konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime
                     į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios
                     konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -186,12 +186,12 @@ export default function DantuFluoravimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -211,9 +211,9 @@ export default function DantuFluoravimas() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra dantų fluoravimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra dantų fluoravimas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų fluoravimas – tai procedūra, kurios metu dantų paviršiai padengiami fluoro turinčia priemone.
                   Klinikoje gali būti naudojamas fluoro lakas, gelis ar kita profesionaliam naudojimui skirta medžiaga.
@@ -242,15 +242,15 @@ export default function DantuFluoravimas() {
           {/* KADA VERTA */}
           <motion.section id="kada-verta" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada verta rinktis dantų fluoravimą?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada verta rinktis dantų fluoravimą?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų fluoravimas gali būti rekomenduojamas pacientams, kuriems nustatyta didesnė ėduonies rizika.
                 Sprendimas priimamas ne vien pagal amžių, bet ir pagal individualius burnos sveikatos veiksnius.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dantų padengimas fluoro laku gali būti svarstomas, kai:</h3>
+                <h3 className="font-semibold text-ink">Dantų padengimas fluoro laku gali būti svarstomas, kai:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -263,15 +263,15 @@ export default function DantuFluoravimas() {
                     'nustatytas padidėjęs dantų jautrumas',
                     'vaikui ar suaugusiajam nustatyta padidėjusi ėduonies rizika'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Vaikams fluoro lakas gali būti naudojamas tiek pieniniams, tiek nuolatiniams dantims. Procedūra
                   ypač aktuali, kai burnos higiena nepakankama, jau yra buvę ėduonies pažeidimų arba sunku išvalyti
@@ -293,18 +293,18 @@ export default function DantuFluoravimas() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip vyksta fluoravimo procedūra klinikoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip vyksta fluoravimo procedūra klinikoje?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų fluoravimas yra trumpa procedūra, tačiau prieš ją svarbu įvertinti burnos būklę ir parinkti
                 tinkamą priemonę.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dantų ir emalio būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Dantų ir emalio būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gydytojas odontologas arba burnos higienistas apžiūri dantis, dantenas, esamas restauracijas ir
                     galimas emalio demineralizacijos vietas. Įvertinama burnos higiena, ankstesni ėduonies pažeidimai,
                     jautrumas, seilėtekis ir kiti rizikos veiksniai.
@@ -312,9 +312,9 @@ export default function DantuFluoravimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dantų paviršių paruošimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Dantų paviršių paruošimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Dantų paviršiai apžiūrimi ir prireikus nuvalomi bei nusausinami. Jei burnoje yra daug apnašų ar
                     dantų akmenų, gali būti rekomenduojama profesionali burnos higiena. Atskirai poliruoti dantis prieš
                     kiekvieną fluoro aplikaciją nebūtina.
@@ -322,27 +322,27 @@ export default function DantuFluoravimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Fluoro priemonės parinkimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Fluoro priemonės parinkimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Fluoro lakas, gelis ar kita priemonė parenkama pagal paciento amžių, ėduonies riziką, dantų būklę
                     ir procedūros tikslą. Taip pat atsižvelgiama į konkretaus produkto sudėtį bei galimas alergijas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Fluoro lako užtepimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Fluoro lako užtepimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Nedideliu šepetėliu fluoro lakas plonu sluoksniu užtepamas ant pasirinktų arba visų dantų
                     paviršių. Priemonė greitai prilimpa prie emalio ir pradeda palaipsniui išskirti fluoridus.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Individualios priežiūros rekomendacijos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Individualios priežiūros rekomendacijos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Po procedūros pacientui paaiškinama, kada galima valgyti, gerti ir valytis dantis. Rekomendacijos
                     gali skirtis priklausomai nuo naudotos priemonės, todėl svarbu vadovautis klinikoje pateiktais
                     nurodymais.
@@ -355,9 +355,9 @@ export default function DantuFluoravimas() {
           {/* REZULTATAI */}
           <motion.section id="rezultatai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokių rezultatų galima tikėtis po fluoravimo?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokių rezultatų galima tikėtis po fluoravimo?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų fluoravimo tikslas – padėti emaliui tapti atsparesniam rūgščių poveikiui ir mažinti ėduonies
                   riziką. Procedūra gali prisidėti prie ankstyvų, dar ertmės nesudariusių emalio pažeidimų kontrolės,
@@ -386,11 +386,11 @@ export default function DantuFluoravimas() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų fluoravimas turėtų būti atliekamas tik įvertinus individualią paciento ėduonies riziką ir
                   burnos būklę. Bangų odontologijos klinikoje pirmiausia nustatoma, ar dantų padengimas fluoro laku
@@ -417,11 +417,11 @@ export default function DantuFluoravimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis dantų fluoravimui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu norite pasirūpinti dantų emalio atsparumu ar sumažinti ėduonies riziką, kviečiame registruotis
                   konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta burnos būklė ir parinkta
@@ -434,7 +434,7 @@ export default function DantuFluoravimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

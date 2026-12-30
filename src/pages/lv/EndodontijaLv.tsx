@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -82,12 +82,12 @@ export default function EndodontijaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Endodontiskā (kanālu) ārstniecība Klaipēdā
             </h1>
 
             <div className="mb-8">
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Stipras, pulsējošas zobu sāpes, ilgstoša jutīgums pret karstumu vai aukstumu, pietūkums vai nepatīkama spiediena sajūta bieži liecina par dziļākiem zoba bojājumiem. Šādos gadījumos parasta plombēšana vairs nepietiek, jo problēma atrodas nevis zoba virsmā, bet tā iekšpusē. Tieši tad ir nepieciešama endodontiskā ārstniecība — kanālu ārstniecība, kuras mērķis ir novērst infekciju un saglabāt dabīgo zobu.
                 </p>
@@ -101,7 +101,7 @@ export default function EndodontijaLv() {
             </div>
 
             <div className="flex justify-start">
-              <Link to="/lv/kontakti" className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/lv/kontakti" className="btn-ink">
                 Pierakstīties vizītei
               </Link>
             </div>
@@ -109,43 +109,43 @@ export default function EndodontijaLv() {
 
           {/* CENAS */}
           <motion.section id="cenas" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
-                  <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                     Pirmējās endodontiskās palīdzības cenas
                   </h2>
-                  <p className="text-slate-600">
+                  <p className="muted">
                     Pirmējās endodontiskās palīdzības cena ir atkarīga no konkrētās klīniskās situācijas, zoba stāvokļa un nepieciešamo sagatavošanas procedūru apjoma. Tā kā katrs gadījums ir individuāls, pirms ārstniecības uzsākšanas vienmēr tiek veikta konsultācija un diagnostika, kas ļauj precīzi novērtēt situāciju un izvēlēties piemērotāko risinājumu.
                   </p>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-5">
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                   <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Pirmējā palīdzība</h3>
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-hairline">
                     {[
                       ['Pirmējā endodontiskā palīdzība', 'no 70 €'],
                       ['Kanālu zāles', 'no 30 €'],
                     ].map(([name, price], i) => (
                       <div key={i} className="flex justify-between items-center py-2.5">
-                        <span className="text-slate-600 text-sm">{name}</span>
+                        <span className="muted text-sm">{name}</span>
                         <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                   <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Kanālu sagatavošana</h3>
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-hairline">
                     {[
                       ['Viena zoba saknes kanāla ķīmismehāniskā sagatavošana', 'no 35 €'],
                       ['Viena zoba saknes kanāla plombēšana (sagatavošanas)', 'no 35 €'],
                     ].map(([name, price], i) => (
                       <div key={i} className="flex justify-between items-center py-2.5">
-                        <span className="text-slate-600 text-sm">{name}</span>
+                        <span className="muted text-sm">{name}</span>
                         <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                       </div>
                     ))}
@@ -153,7 +153,7 @@ export default function EndodontijaLv() {
                 </div>
               </div>
 
-              <p className="text-slate-500 text-sm mt-6">
+              <p className="muted text-sm mt-6">
                 Svarīgi uzsvērt, ka šīs ir sagatavošanas procedūru cenas. Galīgā pilnās endodontiskās ārstniecības cena tiek noteikta ārstniecības iestādē, kur tiek veikta visa kanālu ārstniecība. Caurspīdīga cenu veidošana ļauj pacientiem skaidri saprast, par ko tiek maksāts katrā ārstniecības posmā, un mierīgi plānot turpmāko ārstniecību.
               </p>
             </div>
@@ -161,21 +161,21 @@ export default function EndodontijaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā novērtēsim jūsu mutes veselības stāvokli, atbildēsim uz jūsu jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs cenšamies, lai katrs pacients justos droši — no pirmās konsultācijas līdz gala rezultātam. Pierakstieties un speriet pirmo soli ceļā uz veselīgu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts detalizēts klīniskais novērtējums',
                         'tiek apspriesti iespējamie ārstēšanas veidi',
@@ -191,12 +191,12 @@ export default function EndodontijaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -216,11 +216,11 @@ export default function EndodontijaLv() {
           {/* KAS IR */}
           <motion.section id="kas-ir" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas ir endodontiskā (kanālu) ārstniecība?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Endodontiskā ārstniecība ir zobārstniecības procedūra, kuras laikā tiek ārstēti zoba saknes kanāli. Šo kanālu iekšpusē atrodas pulpa — mīkstais auds, kas sastāv no nerviem, asinsvadiem un saistaudiem. Pulpa veic svarīgu lomu zoba attīstības laikā, taču pieauguša cilvēka zobam tās galvenā funkcija ir maņu uztvere.
                 </p>
@@ -240,11 +240,11 @@ export default function EndodontijaLv() {
           {/* KAD NEPIECIEŠAMA */}
           <motion.section id="kad-nepieciesama" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kad nepieciešama endodontiskā ārstniecība?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4 mb-6">
+              <div className="muted leading-relaxed space-y-4 mb-6">
                 <p>
                   Endodontiskā ārstniecība nepieciešama tad, kad zoba bojājums sasniedzis dziļākos audus un infekcija skārusi pulpas zonu. Šādos gadījumos virsmas ārstniecība vai vienkārša plombēšana vairs nevar novērst problēmas cēloni, tāpēc neārstēta infekcija turpina progresēt un var izraisīt nopietnākas komplikācijas.
                 </p>
@@ -254,7 +254,7 @@ export default function EndodontijaLv() {
               </div>
 
               <div className="mb-6">
-                <h3 className="font-semibold text-darkblue-700 mb-4">
+                <h3 className="font-semibold text-ink mb-4">
                   Endodontiskā ārstniecība visbiežāk nepieciešama, ja:
                 </h3>
 
@@ -267,15 +267,15 @@ export default function EndodontijaLv() {
                     "profilakses laikā vai rentgenogrammā konstatētas iekaisuma izmaiņas pie zoba saknes",
                     "pēc zoba traumas simptomi parādās vēlāk, lai gan zobs no ārpuses izskatās nebojāts",
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Svarīgi zināt, ka ne visos gadījumos endodontiskās ārstniecības nepieciešamību pavada stipras sāpes. Dažreiz pulpa iet bojā pakāpeniski, un infekcija attīstās bez izteiktiem simptomiem. Šādos gadījumos problēmu bieži nosaka profilaktiskās pārbaudes laikā vai veicot rentgena izmeklēšanu.
                 </p>
@@ -289,11 +289,11 @@ export default function EndodontijaLv() {
           {/* KO VEICAM KLĪNIKĀ */}
           <motion.section id="ka-notiek-klinika" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāda endodontiskās ārstniecības daļa tiek veikta Bangų zobārstniecības klīnikā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bangų zobārstniecības klīnikā tiek sniegta pirmējā endodontiskā palīdzība, kuras mērķis — stabilizēt situāciju, mazināt sāpes un sagatavot zobu turpmākai specializētai kanālu ārstniecībai. Šobrīd klīnikā nav ārsta, kas specializētos tikai pilnā endodontiskajā ārstniecībā, tādēļ pacienti, kuriem nepieciešama sarežģīta vai pilna kanālu ārstniecība, tiek nosūtīti pie uzticamiem speciālistiem citās ārstniecības iestādēs.
                 </p>
@@ -313,11 +313,11 @@ export default function EndodontijaLv() {
           {/* PROCEDŪRAS GAITA */}
           <motion.section id="ka-notiek" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kā tiek veikta pirmējā endodontiskā palīdzība Bangų klīnikā?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Pirmējā endodontiskā palīdzība Bangų zobārstniecības klīnikā tiek veikta, lai ātri un droši stabilizētu zoba stāvokli un sagatavotu to turpmākajai kanālu ārstniecībai. Šis process ir secīgs un orientēts uz pacienta pašsajūtas uzlabošanu un infekcijas kontroli.
               </p>
 
@@ -330,13 +330,13 @@ export default function EndodontijaLv() {
                   { n: 5, t: "Pagaidu aizsardzība un turpmākais plāns", d: "Procedūra tiek pabeigta ar pagaidu risinājumu, kas pasargā zobu no turpmākas baktēriju iekļūšanas. Pirmējās endodontiskās palīdzības mērķis nav pabeigt visu kanālu ārstniecību, bet radīt drošus un labvēlīgus apstākļus turpmākai, pilnai endodontiskai ārstniecībai." },
                 ].map((s) => (
                   <div key={s.n} className={innerCard}>
-                    <h3 className="font-bold text-darkblue-700 mb-2 flex items-center">
-                      <span className="bg-brand/10 text-brand w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">
+                    <h3 className="font-bold text-ink mb-2 flex items-center">
+                      <span className="bg-shell text-tide-text w-8 h-8 flex items-center justify-center rounded-full mr-3 text-sm">
                         {s.n}
                       </span>
                       {s.t}
                     </h3>
-                    <p className="text-slate-600 leading-relaxed">{s.d}</p>
+                    <p className="muted leading-relaxed">{s.d}</p>
                   </div>
                 ))}
               </div>
@@ -346,11 +346,11 @@ export default function EndodontijaLv() {
           {/* KĀPĒC SVARĪGI LAICĪGI */}
           <motion.section id="kapec-laiku" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc svarīgi vērsties laicīgi, pat ja pilna endodontiskā ārstniecība tiek veikta citur?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Daudzi pacienti domā, ka ja pilna kanālu ārstniecība tiks veikta pie cita speciālista, pirmējā palīdzība nav nepieciešama. Taču praksē tieši agrīna iejaukšanās bieži nosaka, vai zobu izdosies saglabāt, vai ārstniecība kļūs sarežģītāka.
                 </p>
@@ -373,11 +373,11 @@ export default function EndodontijaLv() {
           {/* VAI SĀPĪGA */}
           <motion.section id="ar-sapiga" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Vai pirmējā endodontiskā palīdzība ir sāpīga?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Viens no biežākajiem pacientu jautājumiem — vai procedūra būs sāpīga. Mūsdienu zobārstniecībā pirmējā endodontiskā palīdzība tiek veikta, pielietojot efektīvu vietējo nejutību, tādēļ procedūras laikā sāpes netiek izjustas. Vairākumā gadījumu pati ārstniecība ir daudz komfortablāka nekā sāpes, ko izraisa neārstēts zoba iekaisums.
                 </p>
@@ -397,11 +397,11 @@ export default function EndodontijaLv() {
           {/* KĀPĒC NEATLIKT */}
           <motion.section id="kavesanas-risks" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas notiek, ja kanālu ārstniecība tiek atlikta?
               </h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4">
+              <div className="muted leading-relaxed space-y-4">
                 <p>
                   Kanālu infekcija pati no sevis nepāriet. Lai gan dažreiz sāpes var uz laiku mazināties vai izzust, tas nenozīmē, ka problēma ir atrisināta. Bieži vien tādos gadījumos pulpa jau ir gājusi bojā, bet infekcija turpina izplatīties nemanāmi.
                 </p>
@@ -420,12 +420,12 @@ export default function EndodontijaLv() {
 
           {/* KAD NEPALĪDZ */}
           <motion.section id="kad-nepalid" className={sectionWrap} variants={item}>
-            <div className="bg-red-50 p-6 sm:p-8 rounded-2xl border border-red-200 shadow-soft">
-              <h2 className="text-xl sm:text-2xl font-semibold text-red-900 mb-4">
+            <div className="bg-red-50 p-6 sm:p-8 rounded-card border border-red-200">
+              <h2 className="text-h3 font-bold text-red-900 mb-4">
                 Kad endodontiskā ārstniecība var vairs nepalīdzēt?
               </h2>
 
-              <p className="text-slate-700 mb-4 leading-relaxed">
+              <p className="muted mb-4 leading-relaxed">
                 Lai gan endodontiskā ārstniecība vairākumā gadījumu ļauj veiksmīgi saglabāt dabīgo zobu, noteiktās situācijās tā var būt neefektīva vai nenodrošināt prognozējamus ilgtermiņa panākumus. Šādos gadījumos lēmums tiek pieņemts, novērtējot zoba stāvokli, bojājuma apjomu un iespējamo ieguvumu pacientam.
               </p>
 
@@ -438,11 +438,11 @@ export default function EndodontijaLv() {
                 <li>iepriekšējā kanālu ārstniecība veikta nekvalificēti, bet atkārtotajai ārstniecībai vairs nav pietiekamas panākumu iespējas</li>
               </ul>
 
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Svarīgi uzsvērt, ka lēmums atteikties no endodontiskās ārstniecības nekad netiek pieņemts steigā. Vispirms tiek izvērtētas visas iespējas saglabāt zobu, bieži konsultējoties ar endodontiem. Tikai tad, kad prognoze ir nelabvēlīga, pacientam tiek piedāvāti alternatīvi risinājumi — piemēram, zoba ekstrakcija un vēlāka atjaunošana ar implantiem.
               </p>
 
-              <p className="text-slate-700 leading-relaxed mt-2">
+              <p className="muted leading-relaxed mt-2">
                 Atklāts situācijas novērtējums un skaidrs ārstniecības plāna izskaidrojums ļauj pacientam pieņemt informētu lēmumu un izvēlēties tādu risinājumu, kas ilgtermiņā nodrošinātu komfortu, funkcionalitāti un mutes veselību.
               </p>
             </div>
@@ -451,11 +451,11 @@ export default function EndodontijaLv() {
           {/* KĀPĒC MĒS */}
           <motion.section id="kapec-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc vērts vērsties Bangų zobārstniecības klīnikā pēc pirmējās endodontiskās palīdzības?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties, kur vērsties zobu sāpju vai iespējama kanālu bojājuma gadījumā, vissvarīgākais ir ātra reaģēšana, skaidrs situācijas novērtējums un godīgs ārstniecības plāna izklāsts. Bangų zobārstniecības klīnikā Klaipēdā pirmējā endodontiskā palīdzība tiek sniegta atbildīgi, orientējoties uz pacienta pašsajūtas uzlabošanu un drošu turpmākās ārstniecības plānošanu.
                 </p>
@@ -475,11 +475,11 @@ export default function EndodontijaLv() {
           {/* CTA */}
           <motion.section className="mt-8 mb-12" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties pirmējai endodontiskajai ārstniecībai Bangų klīnikā
               </h2>
 
-              <p className="text-slate-700 mb-8 max-w-3xl leading-relaxed">
+              <p className="muted mb-8 max-w-3xl leading-relaxed">
                 Ja jūtat stipras zobu sāpes, pamanījāt pietūkumu, ilgstošu jutīgumu vai saņēmāt ieteikumu par kanālu ārstniecību, aicinām nekavējoties pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā tiks novērtēts jūsu zoba stāvoklis, sniegta pirmējā endodontiskā palīdzība un skaidri izskaidroti turpmākie ārstniecības soļi.
                 <br /><br />
                 Savlaicīgi sniegta palīdzība ļauj mazināt sāpes, apturēt infekcijas progresēšanu un radīt labvēlīgus apstākļus turpmākajai ārstniecībai pie endodonta vai citiem uzticamiem speciālistiem. Pat ja pilna kanālu ārstniecība tiek veikta citā ārstniecības iestādē, pirmais solis ir ārkārtīgi svarīgs visas ārstniecības panākumiem.
@@ -489,7 +489,7 @@ export default function EndodontijaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

@@ -1,3 +1,4 @@
+import { useLang } from '../../context/LanguageContext'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Picture from '../Picture'
@@ -22,6 +23,7 @@ import Picture from '../Picture'
 
 export type ServiceCard = {
   id: string
+  to: string
   title: string
   desc: string
   image: string
@@ -39,7 +41,7 @@ type Props = {
 function Card({ item, readMoreLabel }: { item: ServiceCard; readMoreLabel: string }) {
   return (
     <Link
-      to={`/paslaugos/${item.id}`}
+      to={item.to}
       className="group flex w-[78vw] shrink-0 snap-start flex-col sm:w-[46vw] lg:w-[25rem]"
       data-service-card
     >
@@ -79,6 +81,7 @@ function Card({ item, readMoreLabel }: { item: ServiceCard; readMoreLabel: strin
 }
 
 export default function ServicesTrack({ items, readMoreLabel, heading }: Props) {
+  const isLv = useLang() === 'lv'
   const railRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(0)
   const [atStart, setAtStart] = useState(true)
@@ -138,10 +141,10 @@ export default function ServicesTrack({ items, readMoreLabel, heading }: Props) 
           {/* Arrows sit with the heading, where they are reachable without
               hunting for a control over the rail. */}
           <div className="hidden shrink-0 gap-3 sm:flex">
-            <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label="Ankstesnė paslauga" className={arrowClass}>
+            <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label={isLv ? 'Iepriekšējais pakalpojums' : 'Ankstesnė paslauga'} className={arrowClass}>
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M15 18l-6-6 6-6" /></svg>
             </button>
-            <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label="Kita paslauga" className={arrowClass}>
+            <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label={isLv ? 'Nākamais pakalpojums' : 'Kita paslauga'} className={arrowClass}>
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M9 18l6-6-6-6" /></svg>
             </button>
           </div>
@@ -166,15 +169,15 @@ export default function ServicesTrack({ items, readMoreLabel, heading }: Props) 
             key={item.id}
             type="button"
             onClick={() => toIndex(i)}
-            className="rounded-pill transition-all duration-mid"
-            style={{
-              width: i === index ? 20 : 7,
-              height: 7,
-              background: i === index ? 'var(--tide)' : 'var(--hairline-strong)',
-            }}
+            className="flex h-6 min-w-6 items-center justify-center"
             aria-label={item.title}
             aria-current={i === index}
-          />
+          >
+            <span
+              className="block h-[7px] rounded-pill transition-all duration-mid"
+              style={{ width: i === index ? 20 : 7, background: i === index ? 'var(--tide)' : 'var(--hairline-strong)' }}
+            />
+          </button>
         ))}
       </div>
     </>

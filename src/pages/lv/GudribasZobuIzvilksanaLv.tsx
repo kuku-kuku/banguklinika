@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -86,12 +86,12 @@ export default function GudribasZobuIzvilksanaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Gudrības zobu izvilkšana Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Gudrības zobu izšķilšanās ir viens no biežākajiem vēlīnajiem zobu attīstības posmiem, kas nereti
                   izraisa dažādas komplikācijas. Vietas trūkuma dēļ žoklī šie zobi bieži izšķiļas nepareizi, ir daļēji
@@ -111,7 +111,7 @@ export default function GudribasZobuIzvilksanaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -119,13 +119,13 @@ export default function GudribasZobuIzvilksanaLv() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Gudrības zobu izvilkšanas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Gudrības zobu izvilkšanas cena ir atkarīga no zoba stāvokļa, sakņu struktūras un procedūras
                       sarežģītības. Pirms procedūras veikšanas vienmēr tiek veikta apskate, kuras laikā tiek
                       novērtēta situācija un izvēlēta drošākā un piemērotākā zoba izvilkšanas metode.
@@ -134,14 +134,14 @@ export default function GudribasZobuIzvilksanaLv() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Gudrības zobu izvilkšana</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Gudrības zobu izvilkšana', '150 – 300 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -149,7 +149,7 @@ export default function GudribasZobuIzvilksanaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza gudrības zobu izvilkšanas cena Klaipēdā tiek apspriesta individuālas konsultācijas laikā,
                   ņemot vērā konkrēto klīnisko situāciju. Caurspīdīga cenu politika un profesionāla pieeja ļauj
                   pacientiem justies droši un pieņemt informētu lēmumu.
@@ -160,21 +160,21 @@ export default function GudribasZobuIzvilksanaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā novērtēsim Jūsu mutes stāvokli, atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs tiecamies, lai katrs pacients justos droši – no pirmās konsultācijas līdz galīgajam rezultātam. Pierakstieties un speriet pirmo soli veselīga smaida virzienā.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikta detalizēta klīniskā izvērtēšana',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -190,12 +190,12 @@ export default function GudribasZobuIzvilksanaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -215,9 +215,9 @@ export default function GudribasZobuIzvilksanaLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir gudrības zobu izvilkšana un kāpēc tā tiek veikta?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir gudrības zobu izvilkšana un kāpēc tā tiek veikta?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Gudrības zobu izvilkšana ir ķirurģiska zobārstniecības procedūra, kuras laikā tiek izvilkti trešie
                   molārie zobi, ko dēvē arī par gudrības zobiem. Tie parasti izšķiļas pēdējie, tāpēc žoklī tiem
@@ -241,16 +241,16 @@ export default function GudribasZobuIzvilksanaLv() {
           {/* INDIKACIJOS */}
           <motion.section id="indikacijos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kad nepieciešams izvilkt gudrības zobus?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kad nepieciešams izvilkt gudrības zobus?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Lēmums par gudrības zobu izvilkšanu tiek pieņemts tikai pēc detalizētas klīniskās apskates un
                 radioloģiskās izmeklēšanas. Ne visi gudrības zobi ir jāizvelk, tomēr noteiktās situācijās tie kļūst
                 par skaidru riska faktoru mutes veselībai.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Biežākās indikācijas gudrības zobu izvilkšanai:</h3>
+                <h3 className="font-semibold text-ink">Biežākās indikācijas gudrības zobu izvilkšanai:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -261,18 +261,18 @@ export default function GudribasZobuIzvilksanaLv() {
                     'kariesa bojājumi, kurus nav iespējams kvalitatīvi ārstēt',
                     'sagatavošanās ortodontiskajai ārstēšanai vai sakodiena korekcijai'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
+              <div className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                <p className="text-sm muted leading-relaxed">
                   Svarīgi saprast, ka pat asimptomātiski gudrības zobi nākotnē var radīt risku. Tāpēc ārsts vienmēr
                   vērtē ne tikai pašreizējo situāciju, bet arī iespējamo ilgtermiņa prognozi. Ja zobi ir pilnībā
                   izšķīlušies, stabili un nerada nekādas sūdzības, tos var atstāt novērošanai, regulāri kontrolējot
@@ -285,9 +285,9 @@ export default function GudribasZobuIzvilksanaLv() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā tiek veikta gudrības zobu izvilkšana?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā tiek veikta gudrības zobu izvilkšana?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Gudrības zobu izvilkšana ir rūpīgi plānota ķirurģiska procedūra, kuras gaita ir atkarīga no zoba
                 stāvokļa, sakņu formas un apkārtējo audu stāvokļa. Katrs gadījums ir individuāls, tāpēc pirms
                 procedūras tiek veikta detalizēta diagnostika, kas ļauj precīzi novērtēt iespējamos sarežģītības
@@ -296,9 +296,9 @@ export default function GudribasZobuIzvilksanaLv() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Diagnostika un plānošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Diagnostika un plānošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pirms gudrības zobu izvilkšanas tiek veikta klīniskā apskate un rentgenoloģiskā vai 3D datortomogrāfijas
                     izmeklēšana. Šie dati ļauj novērtēt zoba stāvokli attiecībā pret kaulu, sakņu struktūru, nervu
                     kanālu tuvumu un iespējamos riskus. Pamatojoties uz šo informāciju, tiek sastādīts individuāls
@@ -307,9 +307,9 @@ export default function GudribasZobuIzvilksanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Anestēzija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Anestēzija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Procedūra tiek veikta, izmantojot vietējo anestēziju, kas nodrošina, ka pacients procedūras laikā
                     nejūt sāpes. Sarežģītāku gadījumu vai paaugstinātas trauksmes gadījumā var tikt piemērotas
                     papildu sāpju mazināšanas metodes, lai nodrošinātu pilnīgu komfortu.
@@ -317,9 +317,9 @@ export default function GudribasZobuIzvilksanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zoba izvilkšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Zoba izvilkšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Zobs uzmanīgi tiek atbrīvots un izvilkts no kaula alveolas. Ja zobs ir retinēts vai sarežģītā
                     stāvoklī, var tikt piemērota daļēja izvilkšana, kas ļauj samazināt audu traumu un nodrošināt
                     kontrolētu procedūras gaitu. Šāda taktika palīdz saglabāt apkārtējos audus un samazināt dzīšanas
@@ -328,9 +328,9 @@ export default function GudribasZobuIzvilksanaLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Brūces sakārtošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Brūces sakārtošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pēc zoba izvilkšanas brūce tiek rūpīgi iztīrīta, nepieciešamības gadījumā tiek uzlikti šuves vai
                     izmantoti hemostatiskie līdzekļi. Tas palīdz nodrošināt pareizu asins receklīša veidošanos, kas
                     ir nepieciešams raitai dzīšanai.
@@ -343,9 +343,9 @@ export default function GudribasZobuIzvilksanaLv() {
           {/* GIJIMAS */}
           <motion.section id="gijimas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā notiek dzīšana pēc gudrības zobu izvilkšanas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā notiek dzīšana pēc gudrības zobu izvilkšanas?</h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4 mb-6">
+              <div className="muted leading-relaxed space-y-4 mb-6">
                 <p>
                   Dzīšana pēc gudrības zobu izvilkšanas ir dabisks organisma process, kas norit pa posmiem. Tās
                   ilgums ir atkarīgs no procedūras sarežģītības, individuālajām pacienta īpašībām un no tā, kā tiek
@@ -360,7 +360,7 @@ export default function GudribasZobuIzvilksanaLv() {
               </div>
 
               <div className={innerCard + ' mb-6'}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">Tipisks dzīšanas process:</h3>
+                <h3 className="font-semibold text-ink mb-4">Tipisks dzīšanas process:</h3>
                 <ul className="space-y-3">
                   {[
                     '1 diena – receklīša veidošanās, iespējama viegla asiņošana',
@@ -372,13 +372,13 @@ export default function GudribasZobuIzvilksanaLv() {
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Lai nodrošinātu raitu dzīšanu, pirmajās dienās ieteicams izvairīties no karsta ēdiena, fiziskās
                   slodzes, smēķēšanas un intensīvas mutes skalošanas. Tāpat svarīgi ievērot individuālos ārsta
@@ -391,16 +391,16 @@ export default function GudribasZobuIzvilksanaLv() {
           {/* KOMPLIKACIJOS */}
           <motion.section id="komplikacijos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kādas ir iespējamās komplikācijas pēc gudrības zobu izvilkšanas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kādas ir iespējamās komplikācijas pēc gudrības zobu izvilkšanas?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Lai gan gudrības zobu izvilkšana tiek uzskatīta par drošu un ierastu ķirurģisku procedūru, tāpat kā
                 jebkura iejaukšanās, tā var izraisīt noteiktas iespējamās komplikācijas. Visbiežāk tās ir īslaicīgas
                 un viegli pārvaldāmas, ja pacients ievēro pēcoperācijas ieteikumus.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Iespējamās komplikācijas:</h3>
+                <h3 className="font-semibold text-ink">Iespējamās komplikācijas:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -410,17 +410,17 @@ export default function GudribasZobuIzvilksanaLv() {
                     'žokļa sastingums vai ierobežota mutes atvēršana',
                     'retos gadījumos – infekcijas procesi'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Alveolīts ir viena no biežākajām komplikācijām, kas izpaužas kā spēcīgākas sāpes, kuras var
                   izplatīties uz auss vai deniņu apvidu. Šādā gadījumā nepieciešama ārsta apskate un vietēja
@@ -437,11 +437,11 @@ export default function GudribasZobuIzvilksanaLv() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku gudrības zobu izvilkšanai?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Gudrības zobu izvilkšana prasa ne tikai ķirurģisko pieredzi, bet arī precīzu plānošanu un atbildīgu
                   diagnostisko izvērtēšanu. Tāpēc svarīgi izvēlēties klīniku, kurā katrs gadījums tiek vērtēts
@@ -471,11 +471,11 @@ export default function GudribasZobuIzvilksanaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties gudrības zoba izvilkšanai Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja jūtat sāpes, diskomfortu izšķiļoša gudrības zoba dēļ vai saņēmāt ieteikumu to izvilkt, aicinām
                   pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā tiks novērtēts Jūsu mutes
@@ -495,7 +495,7 @@ export default function GudribasZobuIzvilksanaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

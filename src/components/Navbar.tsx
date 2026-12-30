@@ -404,9 +404,8 @@ export default function Navbar() {
           className="lg:hidden btn-ghost text-[15px] font-medium"
           onClick={() => setOpenMobile((v) => !v)}
           aria-expanded={openMobile}
-          aria-label="Meniu"
         >
-          Meniu
+          {isLv ? 'Izvēlne' : 'Meniu'}
         </button>
       </div>
 

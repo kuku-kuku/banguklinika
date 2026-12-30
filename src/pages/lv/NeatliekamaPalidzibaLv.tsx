@@ -18,12 +18,12 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -83,12 +83,12 @@ export default function NeatliekamaPalidzibaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Neatliekamā zobārstniecības palīdzība Klaipēdā
             </h1>
 
             <div className={`mb-8`}>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Pēkšņas zobu sāpes vai negaidīti radusies mutes dobuma problēma var būtiski traucēt ikdienas dzīvi.
                   Šādos gadījumos vissvarīgākais ir pēc iespējas ātrāk vērsties pie zobārsta, kurš var noteikt sāpju cēloni un
@@ -110,7 +110,7 @@ export default function NeatliekamaPalidzibaLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -124,11 +124,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kad nepieciešama neatliekamā zobārstniecības palīdzība?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Neatliekamā zobārstniecības palīdzība ir nepieciešama tad, kad mutes dobumā parādās pēkšņi simptomi, kurus nedrīkst
                   ignorēt. Visbiežāk pacienti vēršas stipru zobu sāpju, pietūkuma, infekcijas vai traumas dēļ.
@@ -151,11 +151,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 No kā atkarīga neatliekamās zobārstniecības palīdzības cena?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Neatliekamās zobārstniecības palīdzības cena var atšķirties atkarībā no vairākiem svarīgiem faktoriem. Vispirms tā
                   ir atkarīga no problēmas sarežģītības un nepieciešamā ārstēšanas veida. Piemēram, vienkārša zoba plombēšana var
@@ -183,22 +183,22 @@ export default function NeatliekamaPalidzibaLv() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim Jūsu mutes dobuma stāvokli, atbildēsim uz interesējošajiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā tiecamies, lai katrs pacients justos droši – no pirmās konsultācijas līdz galīgajam rezultātam. Pierakstieties un speriet pirmo soli uz veselīgu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikta detalizēta klīniskā izvērtēšana',
                         'tiek pārrunātas iespējamās ārstēšanas metodes',
@@ -214,13 +214,13 @@ export default function NeatliekamaPalidzibaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Odeta-light%20LV.jpg"
                     alt="Odeta Balsienė – zobārste Bangų klīnikā"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -246,11 +246,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Biežākās situācijas, kad nepieciešama neatliekamā palīdzība
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Neatliekamā zobārstniecības palīdzība visbiežāk ir nepieciešama tad, kad rodas negaidīti simptomi vai mutes dobuma
                 bojājumi, kurus nevar atlikt. Šādās situācijās svarīgi pēc iespējas ātrāk vērsties pie zobārsta, jo agrīna
                 ārstēšana bieži palīdz izvairīties no nopietnākām komplikācijām.
@@ -284,8 +284,8 @@ export default function NeatliekamaPalidzibaLv() {
                   },
                 ].map((s, i) => (
                   <div key={i} className={innerCard}>
-                    <h3 className="font-bold text-darkblue-700 mb-2">{s.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{s.text}</p>
+                    <h3 className="font-bold text-ink mb-2">{s.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{s.text}</p>
                   </div>
                 ))}
               </div>
@@ -299,11 +299,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc nevajadzētu atlikt vizīti pie zobārsta?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Daudzi cilvēki mēdz atlikt vizīti pie zobārsta, cerot, ka sāpes pāries pašas no sevis. Tomēr
                   visbiežāk tā ir tikai īslaicīga atvieglošanās, bet pati problēma paliek un var progresēt.
@@ -333,11 +333,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kā notiek neatliekamās palīdzības vizīte?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Neatliekamās zobārstniecības palīdzības vizīte vispirms ir paredzēta, lai ātri noteiktu problēmas cēloni un mazinātu
                 pacienta piedzīvotās sāpes. Bangų zobārstniecības klīnikā katra situācija tiek izvērtēta individuāli, tāpēc
                 ārsti cenšas pēc iespējas ātrāk sniegt nepieciešamo palīdzību un izvēlēties piemērotāko ārstēšanas risinājumu.
@@ -345,33 +345,33 @@ export default function NeatliekamaPalidzibaLv() {
 
               <div className="grid gap-6 md:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Primārā apskate un diagnostika</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Primārā apskate un diagnostika</h3>
+                  <p className="text-sm muted">
                     Zobārsts veic mutes dobuma apskati un izvērtē simptomus. Ja nepieciešams, tiek veikts rentgena izmeklējums.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Sāpju mazināšana</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Sāpju mazināšana</h3>
+                  <p className="text-sm muted">
                     Vispirms tiek pielietoti pasākumi sāpju mazināšanai – vietējā anestēzija vai citas procedūras.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Problēmas risinājums</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Problēmas risinājums</h3>
+                  <p className="text-sm muted">
                     Tiek veikta nepieciešamā procedūra vai pagaidu ārstēšana, kas stabilizē stāvokli līdz plānveida ārstēšanai.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Turpmākās ārstēšanas plāns</h3>
-                  <p className="text-sm text-slate-600">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Turpmākās ārstēšanas plāns</h3>
+                  <p className="text-sm muted">
                     Tiek sastādīts turpmākās ārstēšanas plāns, kas palīdz atrisināt problēmu galīgi un nodrošināt ilgtermiņa mutes veselību.
                   </p>
                 </div>
@@ -386,11 +386,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kā mazināt zobu sāpes līdz vizītei pie zobārsta?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pēkšņas zobu sāpes var būt ļoti nepatīkamas, tāpēc daudzi pacienti meklē veidus, kā atvieglot stāvokli
                   līdz apmeklējumam pie zobārsta. Lai gan mājas līdzekļi nevar atrisināt pamata problēmas cēloni, tie var
@@ -404,16 +404,16 @@ export default function NeatliekamaPalidzibaLv() {
                     'Ja parādījies pietūkums, likt aukstu kompresi uz vaiga ārpuses.',
                     'Lietot ārsta ieteiktos pretsāpju līdzekļus.',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    <span className="font-semibold text-darkblue-700">Svarīgi:</span>{' '}
+                <div className="mt-4 rounded-card border border-hairline-strong bg-white p-4">
+                  <p className="text-sm muted leading-relaxed">
+                    <span className="font-semibold text-ink">Svarīgi:</span>{' '}
                     Tie ir tikai pagaidu risinājumi. Jo agrāk tiek noteikts zobu sāpju cēlonis, jo vienkāršāka un ātrāka
                     var būt ārstēšana.
                   </p>
@@ -429,11 +429,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ko darīt, piedzīvojot zoba traumu?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zoba trauma var notikt dažādu iemeslu dēļ – sporta, negadījuma vai stipra sitiena rezultātā. Šādās
                   situācijās ļoti svarīgi reaģēt ātri un pareizi, jo no tā bieži ir atkarīgs, vai izdosies saglabāt
@@ -467,11 +467,11 @@ export default function NeatliekamaPalidzibaLv() {
             variants={item}
           >
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties zobārstniecības klīniku neatliekamai palīdzībai, vissvarīgākais ir profesionalitāte, pieredze un ātra reakcija.
                   Bangų zobārstniecības klīnikā pacientiem tiek sniegta kvalificēta palīdzība, orientēta uz ātru problēmas risinājumu
@@ -495,11 +495,11 @@ export default function NeatliekamaPalidzibaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties neatliekamai zobārstniecības palīdzībai Bangų klīnikā
               </h2>
 
-              <p className="text-slate-700 max-w-3xl leading-relaxed mb-8">
+              <p className="muted max-w-3xl leading-relaxed mb-8">
                 Ja jūtat stipras zobu sāpes, esat pamanījuši pietūkumu vai piedzīvojuši zoba traumu, svarīgi nekavēties un pēc
                 iespējas ātrāk vērsties pie speciālistiem. Laikus sniegta neatliekamā zobārstniecības palīdzība var palīdzēt mazināt sāpes,
                 apturēt iekaisumu un saglabāt dabiskos zobus.
@@ -512,7 +512,7 @@ export default function NeatliekamaPalidzibaLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

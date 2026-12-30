@@ -23,9 +23,9 @@ export default function BeforeAfterSlider({
   if (missing) {
     return (
       <div
-        className={`relative w-full overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 ${className}`}
+        className={`relative w-full overflow-hidden rounded-card border border-dashed border-hairline-strong bg-shell ${className}`}
       >
-        <div className={`flex w-full items-center justify-center text-sm text-slate-400 ${heightClass}`}>
+        <div className={`flex w-full items-center justify-center text-sm muted ${heightClass}`}>
           Nuotrauka ruošiama
         </div>
       </div>
@@ -39,7 +39,7 @@ export default function BeforeAfterSlider({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm select-none ${className}`}
+      className={`relative w-full overflow-hidden rounded-card border border-hairline-strong bg-white select-none ${className}`}
     >
       <div
         className={`relative w-full ${heightClass}`}
@@ -80,11 +80,11 @@ export default function BeforeAfterSlider({
         </div>
 
         {/* Labeliai */}
-        <span className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow">
+        <span className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold muted shadow">
           Prieš
         </span>
 
-        <span className="absolute top-3 right-3 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white shadow">
+        <span className="absolute top-3 right-3 rounded-full bg-tide px-3 py-1 text-xs font-semibold text-ink">
           Po
         </span>
 
@@ -99,10 +99,10 @@ export default function BeforeAfterSlider({
           className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-10"
           style={{ left: `${sliderX}%` }}
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white shadow-lg">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-white">
             <svg
               viewBox="0 0 24 24"
-              className="h-5 w-5 text-slate-700"
+              className="h-5 w-5 muted"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"

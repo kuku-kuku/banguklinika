@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -89,12 +89,12 @@ export default function ZobuBalinesanaLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Zobu balināšana Klaipēdā
             </h1>
 
             <div className="mb-8">
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p>
                   Zobu krāsa laika gaitā var mainīties dažādu iemeslu dēļ — uztura ieradumu, smēķēšanas, vecuma vai atsevišķu medikamentu iedarbības dēļ. Pat rūpīga ikdienas mutes kopšana ne vienmēr ļauj atjaunot dabisku zobu baltumu, tāpēc profesionāla zobu balināšana kļūst par vienu no efektīvākajiem estētiskajiem risinājumiem.
                 </p>
@@ -105,50 +105,50 @@ export default function ZobuBalinesanaLv() {
             </div>
 
             <div className="flex justify-start">
-              <Link to="/lv/kontakti" className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/lv/kontakti" className="btn-ink">
                 Reģistrēties vizītei
               </Link>
             </div>
 
             {/* CENAS */}
             <motion.section id="cenas" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Zobu balināšanas cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Zobu balināšanas cena atkarīga no izvēlētās balināšanas metodes, procedūras apjoma un individuālām pacienta vajadzībām. Pirms balināšanas vienmēr ieteicama konsultācija, kuras laikā tiek novērtēts zobu stāvoklis un izvēlēts vispiemērotākais risinājums, kas ļauj sasniegt drošu un ilgtermiņa rezultātu.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Balināšana klīnikā</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Ofisā veikta zobu balināšana ar BEYOND® sistēmu', 'no 250 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Balināšana mājās un papildu</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Balināšanas kapu nospiedumi', 'no 30 €'],
                         ['Balināšanas kapas ar gelu (2 gab. + gels)', 'no 200 €'],
                         ['Zoba rotas nostiprināšana', 'no 50 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -156,7 +156,7 @@ export default function ZobuBalinesanaLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīzu zobu balināšanas cenu apspriež individuālas konsultācijas laikā, ņemot vērā izvēlēto metodi, zobu stāvokli un vēlamo rezultātu. Caurredzama cenu politika ļauj pacientiem pieņemt pārliecinātu lēmumu par zobu balināšanu Klaipēdā.
                 </p>
               </div>
@@ -165,21 +165,21 @@ export default function ZobuBalinesanaLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām reģistrēties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām reģistrēties konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā novērtēsim Jūsu mutes stāvokli, atbildēsim uz jautājumiem un palīdzēsim saprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā mēs cenšamies, lai katrs pacients justos pārliecināti — no pirmās konsultācijas līdz galīgajam rezultātam. Reģistrējieties un speriet pirmo soli uz veselīgu smaidu.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts izsmeļošs klīniskais novērtējums',
                         'tiek apspriestas iespējamās ārstēšanas metodes',
@@ -195,12 +195,12 @@ export default function ZobuBalinesanaLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Reģistrēties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Rūta_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -220,11 +220,11 @@ export default function ZobuBalinesanaLv() {
           {/* KAS IR BALINĀŠANA */}
           <motion.section id="kas-ir" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas ir zobu balināšana?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu balināšana ir estētiska zobārstniecības procedūra, kuras laikā ar īpašām ierīcēm tiek noņemti zobu emaljā uzkrājušies pigmenti, kas rada zobu aptumšošanos vai iedzelteošanos. Atšķirībā no virsmas aplikumu noņemšanas, balināšanas laikā tiek iedarbots uz dziļāku zoba struktūru, tāpēc rezultāts ir izteiktāks un ilgstošāks.
                 </p>
@@ -243,10 +243,10 @@ export default function ZobuBalinesanaLv() {
             <div className={whiteCard}>
               <div className="flex flex-col md:flex-row gap-8 items-start">
                 <div className="flex-1">
-                  <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Zobu balināšana ar BEYOND® sistēmu
                   </h2>
-                  <div className="space-y-4 text-slate-700 leading-relaxed">
+                  <div className="space-y-4 muted leading-relaxed">
                     <p>
                       Ofisā veikta zobu balināšana ar BEYOND® sistēmu tiek veikta zobārsta kabinetā un tiek uzskatīta par vienu no progresīvākajām profesionālās balināšanas metodēm. Procedūras laikā tiek izmantots speciāls balinošais gels un BEYOND® ACCELERATOR halogēna lampa, kas aktivizē balināšanas procesu, vienlaikus nodrošinot maksimālu drošību zobu emaljai.
                     </p>
@@ -265,11 +265,11 @@ export default function ZobuBalinesanaLv() {
           {/* KĀPĒC IZVĒLĒTIES BEYOND */}
           <motion.section id="beyond-priekshrocibas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kāpēc izvēlēties BEYOND® zobu balināšanu?
               </h2>
 
-              <p className="text-slate-700 mb-6 leading-relaxed">
+              <p className="muted mb-6 leading-relaxed">
                 BEYOND® sistēma pasaulē tiek atzīta kā viena no vadošajām zobu estētikas jomā. Šī balināšanas metode tiek izvēlēta uzticamības, prognozējama rezultāta un komforta procedūras laikā dēļ.
               </p>
 
@@ -282,15 +282,15 @@ export default function ZobuBalinesanaLv() {
                   "Procedūra vienkārša un nesāpīga (apmēram 45 min.)",
                   "Ilgtermiņa efekts — rezultāti bieži saglabājas līdz 2 gadiem"
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1"><CheckIcon /></span>
-                    <span className="text-slate-700 text-sm">{text}</span>
+                    <span className="muted text-sm">{text}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                <p className="text-slate-700 text-sm">
+              <div className="bg-shell p-4 rounded-card border border-hairline-strong">
+                <p className="muted text-sm">
                   <strong>Svarīgi:</strong> Pēc BEYOND® zobu balināšanas ļoti svarīgi ievērot speciālista ieteikumus. Pirmās 24 stundas pēc procedūras ir ieteicams izvairīties no kafijas, tabakas, krāsojošiem dzērieniem un ēdiena, kā arī no krāsotām zobu pastām vai mutes skalošanas šķīdumiem. Tas palīdz saglabāt sasniegto rezultātu un nodrošina vienmērīgāku zobu nokrāsu.
                 </p>
               </div>
@@ -300,11 +300,11 @@ export default function ZobuBalinesanaLv() {
           {/* BALINĀŠANA MĀJĀS */}
           <motion.section id="majas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Zobu balināšana ar kapām mājās
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pacientiem, kuri vēlas balināt zobus pakāpeniski un elastīgāk, Bangų zobārstniecības klīnikā tiek piedāvāta zobu balināšana ar kapām mājās. Šī metode ļauj sasniegt vienmērīgu rezultātu ilgākā laika periodā, veicot balināšanu ērti mājas apstākļos.
                 </p>
@@ -313,8 +313,8 @@ export default function ZobuBalinesanaLv() {
                 </p>
 
                 <div className={innerCard + ' my-4'}>
-                  <h3 className="font-semibold text-darkblue-700 mb-2">Šī balināšanas metode bieži tiek izvēlēta pacientu, kuri:</h3>
-                  <ul className="list-disc pl-5 space-y-1 text-slate-700">
+                  <h3 className="font-semibold text-ink mb-2">Šī balināšanas metode bieži tiek izvēlēta pacientu, kuri:</h3>
+                  <ul className="list-disc pl-5 space-y-1 muted">
                     <li>vēlas pakāpenisku un kontrolētu rezultātu</li>
                     <li>ir jutīgāki zobi</li>
                     <li>vēlas saglabāt vai pastiprināt jau veiktās ofisā balināšanas efektu</li>
@@ -331,11 +331,11 @@ export default function ZobuBalinesanaLv() {
           {/* DROŠĪBA */}
           <motion.section id="vai-drosi" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Vai zobu balināšana ir droša?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Mūsdienu profesionāla zobu balināšana, ko veic zobārsta uzraudzībā, tiek uzskatīta par drošu procedūru, ja tiek ievēroti noteikti protokoli un individuāli izvēlēta metode. Bangų zobārstniecības klīnikā tiek izmantotas uzticamas, klīniski pārbaudītas balināšanas sistēmas, tādas kā BEYOND®, kas veidotas tā, lai maksimāli aizsargātu zobu emalju.
                 </p>
@@ -352,34 +352,34 @@ export default function ZobuBalinesanaLv() {
           {/* PROCESS */}
           <motion.section id="process" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kā notiek zobu balināšanas procedūra klīnikā?
               </h2>
 
-              <p className="text-slate-700 mb-6 leading-relaxed">
+              <p className="muted mb-6 leading-relaxed">
                 Lai sasniegtu drošu un prognozējamu rezultātu, zobu balināšana Bangų zobārstniecības klīnikā tiek veikta pēc skaidras un pacientam saprotamas gaitas. Pirms konkrētās balināšanas metodes izvēles vienmēr tiek novērtēts individuālais mutes stāvoklis.
               </p>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">1. Konsultācija un novērtējums</h3>
-                  <p className="text-sm text-slate-600">Zobārsts apskata zobus, novērtē emaljas stāvokli, restaurācijas un piemērotību. Tiek apspriestas vēlmes.</p>
+                  <h3 className="font-bold text-ink mb-2">1. Konsultācija un novērtējums</h3>
+                  <p className="text-sm muted">Zobārsts apskata zobus, novērtē emaljas stāvokli, restaurācijas un piemērotību. Tiek apspriestas vēlmes.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">2. Sagatavošanās balināšanai</h3>
-                  <p className="text-sm text-slate-600">Ja nepieciešams, tiek veikta profesionāla higiēna aplikumu noņemšanai un vienmērīgam efektam.</p>
+                  <h3 className="font-bold text-ink mb-2">2. Sagatavošanās balināšanai</h3>
+                  <p className="text-sm muted">Ja nepieciešams, tiek veikta profesionāla higiēna aplikumu noņemšanai un vienmērīgam efektam.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">3. Balināšanas procedūra</h3>
-                  <p className="text-sm text-slate-600">Tiek veikta ofisā BEYOND® procedūra vai izsniegtas kapas ar instrukcijām.</p>
+                  <h3 className="font-bold text-ink mb-2">3. Balināšanas procedūra</h3>
+                  <p className="text-sm muted">Tiek veikta ofisā BEYOND® procedūra vai izsniegtas kapas ar instrukcijām.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-2">4. Ieteikumi pēc balināšanas</h3>
-                  <p className="text-sm text-slate-600">Tiek sniegtas instrukcijas, kā kopt zobus, lai rezultāts būtu ilgmūžīgs.</p>
+                  <h3 className="font-bold text-ink mb-2">4. Ieteikumi pēc balināšanas</h3>
+                  <p className="text-sm muted">Tiek sniegtas instrukcijas, kā kopt zobus, lai rezultāts būtu ilgmūžīgs.</p>
                 </div>
               </div>
 
-              <p className="text-slate-700 mt-6 leading-relaxed">
+              <p className="muted mt-6 leading-relaxed">
                 Šāds secīgs process ļauj nodrošināt, ka zobu balināšana Klaipēdā ir ne tikai efektīva, bet arī droša un pielāgota katram pacientam.
               </p>
             </div>
@@ -388,11 +388,11 @@ export default function ZobuBalinesanaLv() {
           {/* PĒC BALINĀŠANAS */}
           <motion.section id="pec-balinesanas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kas svarīgi zināt pēc zobu balināšanas?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Pēc profesionālas zobu balināšanas zobi kļūst manāmi gaišāki, taču pirmajās dienās pēc procedūras emalja var būt jutīgāka pret ārējiem faktoriem. Tā ir normāla un īslaicīga reakcija, kas visbiežāk pāriet īsā laikā. Lai saglabātu sasniegto balināšanas rezultātu un samazinātu iespējamo jutīgumu, svarīgi ievērot zobārsta sniegtos ieteikumus.
                 </p>
@@ -412,11 +412,11 @@ export default function ZobuBalinesanaLv() {
           {/* REZULTĀTA ILGUMS */}
           <motion.section id="rezultats" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Cik ilgi saglabājas zobu balināšanas rezultāts?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu balināšanas rezultāta saglabāšanās ir atkarīga no vairākiem faktoriem, tāpēc katra pacienta pieredze var atšķirties. Vidēji profesionālas balināšanas rezultāts saglabājas no viena līdz diviem gadiem, taču pareiza kopšana var pagarināt šo laika periodu.
                 </p>
@@ -436,16 +436,16 @@ export default function ZobuBalinesanaLv() {
           {/* KAM NEPIEMĒROTA */}
           <motion.section id="kam-nav-piemerota" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kam zobu balināšana nav piemērota?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Lai gan zobu balināšana ir droša un efektīva estētiska procedūra, tā ne vienmēr piemērota katram pacientam. Pirms balināšanas veikšanas Bangų zobārstniecības klīnikā vienmēr tiek novērtēts individuālais mutes stāvoklis, lai procedūra būtu ne tikai efektīva, bet arī droša.
                 </p>
 
-                <div className="bg-red-50 p-6 rounded-2xl border border-red-200 shadow-soft">
+                <div className="bg-red-50 p-6 rounded-card border border-red-200">
                   <h3 className="font-semibold text-red-800 mb-2">Zobu balināšana var būt neieteicama vai atlikta, ja:</h3>
                   <ul className="list-disc pl-5 space-y-2 text-red-900/80">
                     <li>ir konstatēts aktīvs kariess vai citas neārstētas zobu slimības</li>
@@ -466,30 +466,30 @@ export default function ZobuBalinesanaLv() {
           {/* MĪTI */}
           <motion.section id="miti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Biežākie mīti par zobu balināšanu
               </h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mīts #1: pēc balināšanas zobi kļūst vājāki</h3>
-                  <p className="text-slate-600 text-sm">Balināšana nemaina zoba izturību vai stiprumu. Pareizi veikta procedūra nevājina zobus, un izmantotās papildu kopšanas ierīces var pat palīdzēt pastiprināt emaljas virsmu.</p>
+                  <h3 className="font-bold text-ink mb-2">Mīts #1: pēc balināšanas zobi kļūst vājāki</h3>
+                  <p className="muted text-sm">Balināšana nemaina zoba izturību vai stiprumu. Pareizi veikta procedūra nevājina zobus, un izmantotās papildu kopšanas ierīces var pat palīdzēt pastiprināt emaljas virsmu.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mīts #2: zobu balināšana bojā zobu emalju</h3>
-                  <p className="text-slate-600 text-sm">Profesionāla zobu balināšana, ko veic zobārsta uzraudzībā, nebojā zobu emalju. Mūsdienu balināšanas sistēmas, tādas kā BEYOND®, ir veidotas tā, lai iedarbotos uz pigmentiem, bet saglabātu dabisko emaljas struktūru.</p>
+                  <h3 className="font-bold text-ink mb-2">Mīts #2: zobu balināšana bojā zobu emalju</h3>
+                  <p className="muted text-sm">Profesionāla zobu balināšana, ko veic zobārsta uzraudzībā, nebojā zobu emalju. Mūsdienu balināšanas sistēmas, tādas kā BEYOND®, ir veidotas tā, lai iedarbotos uz pigmentiem, bet saglabātu dabisko emaljas struktūru.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mīts #3: zobu balināšana vienmēr ir sāpīga</h3>
-                  <p className="text-slate-600 text-sm">Vairums pacientu zobu balināšanu apraksta kā ērtu procedūru. Mūsdienu metodes ļauj samazināt diskomfortu, un ja jutīgums arī izpaužas, tas visbiežāk ir īslaicīgs.</p>
+                  <h3 className="font-bold text-ink mb-2">Mīts #3: zobu balināšana vienmēr ir sāpīga</h3>
+                  <p className="muted text-sm">Vairums pacientu zobu balināšanu apraksta kā ērtu procedūru. Mūsdienu metodes ļauj samazināt diskomfortu, un ja jutīgums arī izpaužas, tas visbiežāk ir īslaicīgs.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mīts #4: visu cilvēku zobi balinās vienādi</h3>
-                  <p className="text-slate-600 text-sm">Rezultāts ir individuāls un atkarīgs no sākotnējās krāsas, emaljas struktūras un pigmentācijas izcelsmes. Pirms procedūras vienmēr tiek apspriestas reālas cerības.</p>
+                  <h3 className="font-bold text-ink mb-2">Mīts #4: visu cilvēku zobi balinās vienādi</h3>
+                  <p className="muted text-sm">Rezultāts ir individuāls un atkarīgs no sākotnējās krāsas, emaljas struktūras un pigmentācijas izcelsmes. Pirms procedūras vienmēr tiek apspriestas reālas cerības.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mīts #5: balināšana ietekmē plombas un kronīšus</h3>
-                  <p className="text-slate-600 text-sm">Balināšanas ierīces iedarbojas tikai uz dabīgo zoba audu — plombas, kronīši vai lāminas nebalinās. Tāpēc svarīgi novērtēt restaurācijas pirms balināšanas.</p>
+                  <h3 className="font-bold text-ink mb-2">Mīts #5: balināšana ietekmē plombas un kronīšus</h3>
+                  <p className="muted text-sm">Balināšanas ierīces iedarbojas tikai uz dabīgo zoba audu — plombas, kronīši vai lāminas nebalinās. Tāpēc svarīgi novērtēt restaurācijas pirms balināšanas.</p>
                 </div>
               </div>
             </div>
@@ -498,10 +498,10 @@ export default function ZobuBalinesanaLv() {
           {/* KĀPĒC MĒS */}
           <motion.section className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Izvēloties zobu balināšanas pakalpojumus, svarīgs ir ne tikai pats rezultāts, bet arī procedūras drošība, izmantotās tehnoloģijas un speciālistu pieredze. Bangų zobārstniecības klīnikā zobu balināšana tiek veikta, izmantojot modernas un uzticamas metodes, kas nodrošina estētisku, taču zobu emaljai drošu rezultātu.
                 </p>
@@ -518,15 +518,15 @@ export default function ZobuBalinesanaLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām reģistrēties zobu balināšanai Bangų klīnikā
               </h2>
-              <p className="text-slate-700 mb-8 max-w-3xl leading-relaxed">
+              <p className="muted mb-8 max-w-3xl leading-relaxed">
                 Ja meklējat uzticamu un profesionālu zobārstniecības klīniku, kurā tiek veikta droša un efektīva zobu balināšana Klaipēdā, aicinām apmeklēt Bangų zobārstniecības klīniku. Mūsu pacienti novērtē ne tikai redzamas estētiskas izmaiņas, bet arī skaidras konsultācijas, uzmanīgu pieeju un ilgtermiņa rezultātu, ko apstiprina viņu atsauksmes.
                 <br /><br />
                 Bangų zobārstniecības klīnikā Jūs sagaida modernas balināšanas tehnoloģijas, pieredzējuši speciālisti un individuāli risinājumi, pielāgoti katram pacientam. Reģistrējieties konsultācijai un speriet pirmo soli uz gaišāku, pašpārliecinātību sniedzošu smaidu.
               </p>
-              <Link to="/lv/kontakti" className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1">
+              <Link to="/lv/kontakti" className="btn-ink">
                 Reģistrēties vizītei
               </Link>
             </div>

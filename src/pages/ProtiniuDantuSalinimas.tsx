@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -82,12 +82,12 @@ export default function ProtiniuDantuSalinimas() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Protinių dantų šalinimas Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Protinių dantų dygimas yra vienas dažniausių vėlyvojo dantų vystymosi etapų, kuris neretai sukelia
                   įvairių komplikacijų. Dėl vietos stokos žandikaulyje šie dantys dažnai išdygsta netaisyklingai, būna
@@ -107,7 +107,7 @@ export default function ProtiniuDantuSalinimas() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -115,13 +115,13 @@ export default function ProtiniuDantuSalinimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Protinių dantų šalinimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Protinių dantų šalinimo kaina priklauso nuo danties padėties, šaknų struktūros ir procedūros sudėtingumo.
                       Prieš atliekant procedūrą visuomet atliekama apžiūra, kurios metu įvertinama situacija ir parenkamas
                       saugiausias bei tinkamiausias danties šalinimo metodas.
@@ -130,14 +130,14 @@ export default function ProtiniuDantuSalinimas() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Protinių dantų šalinimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Protinių dantų šalinimas', '150 – 300 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -145,7 +145,7 @@ export default function ProtiniuDantuSalinimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli protinių dantų šalinimo Klaipėdoje kaina aptariama individualios konsultacijos metu, atsižvelgiant į
                   konkrečią klinikinę situaciją. Skaidri kainodara ir profesionalus požiūris leidžia pacientams jaustis
                   užtikrintai ir priimti informuotą sprendimą.
@@ -158,22 +158,22 @@ export default function ProtiniuDantuSalinimas() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -189,13 +189,13 @@ export default function ProtiniuDantuSalinimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -218,9 +218,9 @@ export default function ProtiniuDantuSalinimas() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra protinių dantų šalinimas ir kodėl jis atliekamas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra protinių dantų šalinimas ir kodėl jis atliekamas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Protinių dantų šalinimas – tai chirurginė odontologinė procedūra, kurios metu pašalinami tretieji
                   krūminiai dantys, dar vadinami protiniais dantimis. Jie dažniausiai išdygsta paskutiniai, todėl
@@ -244,16 +244,16 @@ export default function ProtiniuDantuSalinimas() {
           {/* INDIKACIJOS */}
           <motion.section id="indikacijos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada būtina šalinti protinius dantis?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada būtina šalinti protinius dantis?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Sprendimas dėl protinių dantų šalinimo priimamas tik atlikus išsamią klinikinę apžiūrą ir
                 radiologinius tyrimus. Ne visi protiniai dantys turi būti šalinami, tačiau tam tikrose situacijose
                 jie tampa aiškiu rizikos veiksniu burnos sveikatai.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dažniausios indikacijos protinių dantų šalinimui:</h3>
+                <h3 className="font-semibold text-ink">Dažniausios indikacijos protinių dantų šalinimui:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -264,18 +264,18 @@ export default function ProtiniuDantuSalinimas() {
                     'karieso pažeidimai, kurių neįmanoma kokybiškai gydyti',
                     'pasiruošimas ortodontiniam gydymui ar sąkandžio korekcijai'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
+              <div className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                <p className="text-sm muted leading-relaxed">
                   Svarbu suprasti, kad net ir besimptomiai protiniai dantys gali kelti riziką ateityje. Dėl to
                   gydytojas visada vertina ne tik esamą situaciją, bet ir galimą ilgalaikę prognozę. Kai dantys yra
                   pilnai išdygę, stabilūs ir nesukelia jokių nusiskundimų, jie gali būti paliekami stebėjimui,
@@ -288,9 +288,9 @@ export default function ProtiniuDantuSalinimas() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekamas protinių dantų šalinimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekamas protinių dantų šalinimas?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Protinių dantų šalinimas yra kruopščiai suplanuota chirurginė procedūra, kurios eiga priklauso nuo
                 danties padėties, šaknų formos ir aplinkinių audinių būklės. Kiekvienas atvejis yra individualus,
                 todėl prieš procedūrą atliekama išsami diagnostika, leidžianti tiksliai įvertinti galimus
@@ -299,9 +299,9 @@ export default function ProtiniuDantuSalinimas() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Diagnostika ir planavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Diagnostika ir planavimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Prieš protinių dantų šalinimą atliekama klinikinė apžiūra ir rentgenologinis arba 3D
                     kompiuterinės tomografijos tyrimas. Šie duomenys leidžia įvertinti danties padėtį kaulo
                     atžvilgiu, šaknų struktūrą, nervų kanalų artumą bei galimas rizikas. Remiantis šia informacija
@@ -310,9 +310,9 @@ export default function ProtiniuDantuSalinimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Nuskausminimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Nuskausminimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Procedūra atliekama taikant vietinę nejautrą, kuri užtikrina, kad pacientas procedūros metu
                     nejaus skausmo. Esant sudėtingesniems atvejams ar padidėjusiam nerimui, gali būti taikomi
                     papildomi nuskausminimo metodai, siekiant užtikrinti visišką komfortą.
@@ -320,9 +320,9 @@ export default function ProtiniuDantuSalinimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Danties pašalinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Danties pašalinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Dantis atsargiai atlaisvinamas ir pašalinamas iš kaulo alveolės. Jei dantis yra retinuotas ar
                     sudėtingos padėties, gali būti taikomas dalinis šalinimas, leidžiantis sumažinti audinių traumą
                     ir užtikrinti kontroliuojamą procedūros eigą. Tokia taktika padeda išsaugoti aplinkinius
@@ -331,9 +331,9 @@ export default function ProtiniuDantuSalinimas() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Žaizdos sutvarkymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Žaizdos sutvarkymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Po danties pašalinimo žaizda kruopščiai išvaloma, prireikus uždedami siūlai arba naudojamos
                     hemostazinės priemonės. Tai padeda užtikrinti tinkamą kraujo krešulio formavimąsi, kuris yra
                     būtinas sklandžiam gijimui.
@@ -346,9 +346,9 @@ export default function ProtiniuDantuSalinimas() {
           {/* GIJIMAS */}
           <motion.section id="gijimas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip vyksta gijimas po protinių dantų šalinimo?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip vyksta gijimas po protinių dantų šalinimo?</h2>
 
-              <div className="text-slate-700 leading-relaxed space-y-4 mb-6">
+              <div className="muted leading-relaxed space-y-4 mb-6">
                 <p>
                   Gijimas po protinių dantų šalinimo yra natūralus organizmo procesas, kuris vyksta etapais. Jo
                   trukmė priklauso nuo procedūros sudėtingumo, individualių paciento savybių ir to, kaip laikomasi
@@ -363,7 +363,7 @@ export default function ProtiniuDantuSalinimas() {
               </div>
 
               <div className={innerCard + ' mb-6'}>
-                <h3 className="font-semibold text-darkblue-700 mb-4">Tipinis gijimo procesas:</h3>
+                <h3 className="font-semibold text-ink mb-4">Tipinis gijimo procesas:</h3>
                 <ul className="space-y-3">
                   {[
                     '1 diena – krešulio formavimasis, galimas lengvas kraujavimas',
@@ -375,13 +375,13 @@ export default function ProtiniuDantuSalinimas() {
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Siekiant užtikrinti sklandų gijimą, rekomenduojama vengti karšto maisto, fizinio krūvio, rūkymo ir
                   intensyvaus burnos skalavimo pirmosiomis dienomis. Taip pat svarbu laikytis individualių gydytojo
@@ -394,16 +394,16 @@ export default function ProtiniuDantuSalinimas() {
           {/* KOMPLIKACIJOS */}
           <motion.section id="komplikacijos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokios galimos komplikacijos po protinių dantų šalinimo?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokios galimos komplikacijos po protinių dantų šalinimo?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Nors protinių dantų šalinimas laikomas saugia ir įprasta chirurgine procedūra, kaip ir bet kuri
                 intervencija, jis gali turėti tam tikrų galimų komplikacijų. Dažniausiai jos yra laikinos ir lengvai
                 valdomos, jei pacientas laikosi pooperacinių rekomendacijų.
               </p>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Galimos komplikacijos:</h3>
+                <h3 className="font-semibold text-ink">Galimos komplikacijos:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -413,17 +413,17 @@ export default function ProtiniuDantuSalinimas() {
                     'žandikaulio sustingimas ar ribotas išsižiojimas',
                     'retais atvejais – infekciniai procesai'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Alveolitas yra viena dažniausių komplikacijų, pasireiškianti stipresniu skausmu, kuris gali plisti
                   į ausies ar smilkinio sritį. Tokiu atveju reikalinga gydytojo apžiūra ir vietinis gydymas, kuris
@@ -441,11 +441,11 @@ export default function ProtiniuDantuSalinimas() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką protinių dantų šalinimui?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Protinių dantų šalinimas reikalauja ne tik chirurginės patirties, bet ir tikslaus planavimo bei
                   atsakingo diagnostinio įvertinimo. Todėl svarbu rinktis kliniką, kurioje kiekvienas atvejis
@@ -474,11 +474,11 @@ export default function ProtiniuDantuSalinimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis protinio danties šalinimui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu jaučiate skausmą, diskomfortą dėl dygstančio protinio danties ar gavote rekomendaciją jį
                   pašalinti, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu bus
@@ -498,7 +498,7 @@ export default function ProtiniuDantuSalinimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

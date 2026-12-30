@@ -119,30 +119,8 @@
 .btn { @apply inline-flex items-center justify-center rounded-xl font-medium transition px-4 py-2; }
 /* White on primary-600 is 4.2:1 — fails AA. Charcoal/white is 15.67:1 and
    matches .btn-ink, so the legacy and new buttons read as one system. */
-.btn-primary { @apply btn text-white shadow-soft; background: var(--ink); }
-.btn-primary:hover { background: #121618; color: #fff; }
 .btn-ghost { @apply btn bg-white text-primary-700 hover:bg-primary-50 border border-primary-100; }
 .btn-outline { @apply btn border border-gray-300 hover:bg-gray-50; }
-
-/* CTA pulse – ring expands & fades, no scale so text stays pixel-perfect */
-@keyframes btn-glow-pulse {
-  0%, 100% {
-    box-shadow:
-      0 0 0 0    rgba(6,182,212,0.60),
-      0 4px 14px -2px rgba(6,182,212,0.30);
-  }
-  50% {
-    box-shadow:
-      0 0 0 11px rgba(6,182,212,0),
-      0 4px 32px  4px rgba(6,182,212,0.55);
-  }
-}
-.btn-glow {
-  animation: btn-glow-pulse 2.2s ease-in-out infinite;
-  transition: color 150ms, background-color 150ms !important;
-  will-change: box-shadow;
-  &:hover { animation-play-state: paused; }
-}
 
 .chip { @apply inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full bg-primary-50 text-primary-800; }
 
@@ -285,7 +263,7 @@
   margin-bottom: 0.75rem;
 }
 .prose-article p {
-  color: #475569;
+  color: var(--text-mute);
   line-height: 1.8;
   margin-bottom: 1.1rem;
   font-size: 1rem;
@@ -370,7 +348,7 @@
 }
 .on-ink :is(h1, h2, h3) { color: var(--text-on-ink); }
 .on-ink .muted { color: var(--text-mute-on-ink); }
-.on-ink a { color: var(--tide-bright); }
+.on-ink a:not([class*='btn-']) { color: var(--tide-bright); }
 
 /* ---- Layout helpers ----------------------------------------------------- */
 .shell-bg { background: var(--shell); }
@@ -410,6 +388,17 @@
   transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
 }
 .btn-line:hover { background: var(--tide); border-color: var(--tide); color: var(--ink); }
+
+/* The same pair on charcoal: white fill and white outline. */
+.btn-paper, .btn-line-ink {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+  font-weight: 700; font-size: var(--fs-body);
+  padding: 0.875rem 1.6875rem; border-radius: var(--r-pill); border: 1.5px solid #fff;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.btn-paper { background: #fff; color: var(--ink); }
+.btn-line-ink { background: transparent; color: #fff; }
+.btn-paper:hover, .btn-line-ink:hover { background: var(--tide); border-color: var(--tide); color: var(--ink); }
 
 /* Arrow that slides on hover, replacing the literal "→" glyph spans. */
 .btn-arrow { transition: transform var(--t-fast) var(--ease-out); }
@@ -478,6 +467,20 @@ a[aria-current='page'] .nav-ind { transform: scaleX(1); }
 /* ---- Dark footer link colour -------------------------------------------
    The base `a` colour is --tide-text, which is tuned for light surfaces and
    drops to 3.25:1 on the charcoal footer. --tide-bright is 8.10:1 there. */
-.footer-dark a { color: var(--tide-bright); }
+.footer-dark a:not([class*='btn-']) { color: var(--tide-bright); }
+.footer-heading { color: #fff; font-size: var(--fs-body); font-weight: 700; line-height: 1.4; }
 .footer-dark a.footer-link { color: rgb(255 255 255 / 0.9); }
 .footer-dark a.footer-link:hover { color: #fff; }
+
+/* ---- Paslaugų puslapiai -------------------------------------------------
+   Tekstinės sekcijos skiriamos linija, ne dėžute: fonas ir rėmelis lieka tik
+   tam, kas tikrai yra kortelė (kainos, žingsniai, registracija). */
+.svc-section { border-top: 1px solid var(--hairline-strong); padding-top: clamp(1.75rem, 3vw, 2.75rem); }
+.svc-section > p, .svc-section > div:not([class*="grid"]) > p { max-width: var(--measure); }
+.bg-shell .svc-section { border-top: 0; padding-top: 0; }
+
+
+/* Balta kortelė tamsioje sekcijoje grąžina šviesaus fono spalvas. */
+.on-ink .on-paper { color: var(--ink); }
+.on-ink .on-paper .muted { color: var(--text-mute); }
+.on-ink .on-paper a:not([class*='btn-']) { color: var(--tide-text); }

@@ -11,7 +11,7 @@ import offers from '../content/offers.json'
 const allOn4 = (offers as any).offers[1]
 
 const CheckIcon = () => (
-  <svg className="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <svg className="w-5 h-5 text-tide-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
   </svg>
 )
@@ -53,46 +53,46 @@ export default function AllOn4Implants() {
         animate="visible"
       >
         <motion.header className="mb-6" variants={item}>
-          <p className="text-sm uppercase tracking-wide text-brand font-semibold">
+          <p className="text-sm text-tide-text font-semibold">
             Ypatingas pasiūlymas
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700">
+          <h1 className="text-h1 font-black text-ink">
             Pilnas žandikaulio atkūrimas ant 4 implantų Klaipėdoje
           </h1>
-          <p className="mt-2 text-slate-700 max-w-2xl">
+          <p className="mt-2 muted max-w-2xl">
             {allOn4.intro}
           </p>
         </motion.header>
 
         <motion.section
           variants={item}
-          className="relative overflow-hidden rounded-2xl ring-1 ring-brand bg-white shadow-sm mb-10"
+          className="relative overflow-hidden rounded-card ring-1 ring-hairline-strong bg-white mb-10"
         >
-          <div className="pointer-events-none absolute -top-12 -left-10 -z-10 w-72 h-72 rounded-full bg-brand-100/50 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-14 -right-12 -z-10 w-72 h-72 rounded-full bg-brand-100/40 blur-3xl" />
+          <div className="pointer-events-none absolute -top-12 -left-10 -z-10 w-72 h-72 rounded-full bg-shell blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-14 -right-12 -z-10 w-72 h-72 rounded-full bg-shell blur-3xl" />
 
           <div className="relative grid gap-6 p-6 sm:p-8 md:grid-cols-2 items-stretch">
             {/* LEFT */}
             <div className="flex flex-col justify-between">
               <div className="space-y-3">
                 {allOn4.label && (
-                  <p className="text-sm uppercase tracking-wide text-brand font-semibold">
+                  <p className="text-sm text-tide-text font-semibold">
                     {allOn4.label}
                   </p>
                 )}
 
-                <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-darkblue-700">
+                <h2 className="text-h2 font-extrabold text-ink">
                   {allOn4.title}
                 </h2>
 
                 {allOn4.intro && (
-                  <p className="text-slate-700">
+                  <p className="muted">
                     {allOn4.intro}
                   </p>
                 )}
 
                 {Array.isArray(allOn4.bulletsTop) && (
-                  <ul className="text-slate-700 space-y-1 mt-2">
+                  <ul className="muted space-y-1 mt-2">
                     {allOn4.bulletsTop.map((t: string, i: number) => (
                       <li key={i}>• {t}</li>
                     ))}
@@ -100,30 +100,30 @@ export default function AllOn4Implants() {
                 )}
 
                 {allOn4.suitableFor && (
-                  <p className="text-slate-700 mt-3">
+                  <p className="muted mt-3">
                     {allOn4.suitableFor}
                   </p>
                 )}
 
                 {allOn4.note && (
-                  <p className="text-slate-500 text-sm mt-2">
+                  <p className="muted text-sm mt-2">
                     {allOn4.note}
                   </p>
                 )}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100">
+              <div className="mt-6 pt-4 border-t border-hairline-strong">
                 {(allOn4.priceNow || allOn4.priceWas) && (
                   <>
-                    <div className="text-sm text-slate-500">Dabar tik</div>
+                    <div className="text-sm muted">Dabar tik</div>
                     <div className="flex items-baseline gap-3 mt-1">
                       {allOn4.priceNow && (
-                        <span className="text-3xl sm:text-4xl font-extrabold text-darkblue-700">
+                        <span className="text-3xl sm:text-4xl font-extrabold text-ink">
                           {allOn4.priceNow}&nbsp;€
                         </span>
                       )}
                       {allOn4.priceWas && (
-                        <span className="text-slate-400 line-through">
+                        <span className="muted line-through">
                           {allOn4.priceWas}&nbsp;€
                         </span>
                       )}
@@ -134,13 +134,13 @@ export default function AllOn4Implants() {
                 <div className="flex flex-wrap gap-3 mt-4">
                   <a
                     href={`tel:${CLINIC.phone}`}
-                    className="btn-primary rounded-full px-6 py-3 font-semibold"
+                    className="btn-ink"
                   >
                     Skambinti: {CLINIC.phone}
                   </a>
                   <Link
                     to="/kontaktai#registracija"
-                    className="btn-primary rounded-full px-6 py-3 font-semibold"
+                    className="btn-ink"
                   >
                     Registruotis konsultacijai
                   </Link>
@@ -179,22 +179,22 @@ export default function AllOn4Implants() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -210,13 +210,13 @@ export default function AllOn4Implants() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -239,7 +239,7 @@ export default function AllOn4Implants() {
         <motion.div variants={item} className="mt-4">
           <Link
             to="/ypatingi-pasiulymai"
-            className="text-sm text-brand hover:text-darkblue-700 underline-offset-4 hover:underline"
+            className="text-sm text-tide-text hover:text-ink underline-offset-4 hover:underline"
           >
             ← Grįžti į visus ypatingus pasiūlymus
           </Link>

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { PRICING, type PriceGroup, type PriceItem } from '../data/pricing'
+import type { PriceGroup, PriceItem } from '../data/pricing'
 import { TableOfContents, type TocSection } from './TableOfContents'
 import { wrapName as renderName } from '../utils/wrapName'
 import clsx from 'clsx'
@@ -39,11 +39,11 @@ function fold(s: string) {
     .replace(/[̀-ͯ]/g, '')
 }
 
-function fmtItem(p: PriceItem) {
+function fmtItem(p: PriceItem, fromLabel: string) {
   const { from, to, exact } = p
   if (from == null) return '—'
   if (to != null) return `€${from}–${to}`
-  return exact ? `€${from}` : `nuo €${from}`
+  return exact ? `€${from}` : `${fromLabel} €${from}`
 }
 
 function groupRange(items: PriceItem[]) {
@@ -74,7 +74,7 @@ function SearchIcon() {
 }
 
 /* ─── One group ───────────────────────────────────────────────────────────── */
-function Group({ group, items }: { group: PriceGroup; items: PriceItem[] }) {
+function Group({ group, items, fromLabel }: { group: PriceGroup; items: PriceItem[]; fromLabel: string }) {
   /* Two columns only when the group is long enough to earn them, and done
      with CSS columns so the browser balances the two heights. Splitting the
      array in JS left one column ending ~200px above the other, because row
@@ -88,10 +88,7 @@ function Group({ group, items }: { group: PriceGroup; items: PriceItem[] }) {
     >
       <header className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-hairline pb-3">
         <h2 className="text-h3 font-extrabold">{renderName(group.title)}</h2>
-        <p className="muted shrink-0 text-micro">
-          <span className="font-bold tabular-nums text-tide-text">{rangeLabel(items)}</span>
-          <span className="ml-2">{items.length} kainos</span>
-        </p>
+        <p className="shrink-0 text-micro font-bold tabular-nums text-tide-text">{rangeLabel(items)}</p>
       </header>
 
       <dl className={clsx('w-full', twoCols && 'md:columns-2 md:gap-x-10')}>
@@ -105,7 +102,7 @@ function Group({ group, items }: { group: PriceGroup; items: PriceItem[] }) {
               {p.note && <span className="muted mt-1 block text-micro leading-relaxed">{p.note}</span>}
             </dt>
             <dd className="shrink-0 whitespace-nowrap text-small font-bold tabular-nums text-tide-text">
-              {fmtItem(p)}
+              {fmtItem(p, fromLabel)}
             </dd>
           </div>
         ))}
@@ -114,7 +111,27 @@ function Group({ group, items }: { group: PriceGroup; items: PriceItem[] }) {
   )
 }
 
-export default function PricingCards() {
+const COPY = {
+  lt: {
+    toc: 'Kainoraštis', book: 'Registruotis vizitui', bookTo: '/kontaktai#registracija', from: 'nuo',
+    searchLabel: 'Ieškoti paslaugos kainoraštyje', placeholder: 'Ieškokite paslaugos, pvz. „balinimas“',
+    found: (n: number, q: string) => `Pagal „${q}“ rasta kainų: ${n}`,
+    none: (q: string) => `Pagal „${q}“ nieko nerasta`,
+    total: (n: number, g: number) => `Kainų: ${n}, grupių: ${g}`,
+    retry: 'Pabandykite kitą žodį arba', reset: 'peržiūrėkite visą kainoraštį',
+  },
+  lv: {
+    toc: 'Cenrādis', book: 'Pieteikties vizītei', bookTo: '/lv/kontakti#registracija', from: 'no',
+    searchLabel: 'Meklēt pakalpojumu cenrādī', placeholder: 'Meklējiet pakalpojumu, piem., „balināšana”',
+    found: (n: number, q: string) => `Pēc „${q}” atrastas cenas: ${n}`,
+    none: (q: string) => `Pēc „${q}” nekas nav atrasts`,
+    total: (n: number, g: number) => `Cenas: ${n}, grupas: ${g}`,
+    retry: 'Pamēģiniet citu vārdu vai', reset: 'apskatiet visu cenrādi',
+  },
+}
+
+export default function PricingCards({ groups: all, lang }: { groups: PriceGroup[]; lang: 'lt' | 'lv' }) {
+  const t = COPY[lang]
   const pageRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
 
@@ -123,16 +140,16 @@ export default function PricingCards() {
      drop out entirely rather than sitting there empty. */
   const groups = useMemo(() => {
     const q = fold(query.trim())
-    if (!q) return PRICING.map((g) => ({ group: g as PriceGroup, items: g.items }))
+    if (!q) return all.map((g) => ({ group: g, items: g.items }))
 
-    return PRICING.map((g) => {
+    return all.map((g) => {
       const groupHit = fold(g.title).includes(q)
       const items = groupHit
         ? g.items
         : g.items.filter((p) => fold(p.name).includes(q) || (p.note ? fold(p.note).includes(q) : false))
-      return { group: g as PriceGroup, items }
+      return { group: g, items }
     }).filter((g) => g.items.length > 0)
-  }, [query])
+  }, [query, all])
 
   const matchCount = useMemo(() => groups.reduce((n, g) => n + g.items.length, 0), [groups])
 
@@ -148,16 +165,16 @@ export default function PricingCards() {
       {sections.length > 1 && (
         <TableOfContents
           sections={sections}
-          title="Kainoraštis"
+          title={t.toc}
           rootRef={pageRef}
-          cta={{ label: 'Registruotis vizitui', to: '/kontaktai' }}
+          cta={{ label: t.book, to: t.bookTo }}
         />
       )}
 
       <div className="min-w-0 flex-1">
         <div className="mb-10">
           <label className="relative block">
-            <span className="sr-only">Ieškoti paslaugos kainoraštyje</span>
+            <span className="sr-only">{t.searchLabel}</span>
             <span className="muted pointer-events-none absolute left-4 top-1/2 -translate-y-1/2">
               <SearchIcon />
             </span>
@@ -165,7 +182,7 @@ export default function PricingCards() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ieškokite paslaugos, pvz. „balinimas“"
+              placeholder={t.placeholder}
               className="w-full rounded-pill border border-hairline bg-paper py-3.5 pl-11 pr-4 text-small outline-none transition-colors duration-fast placeholder:text-[var(--text-mute)] focus:border-tide"
             />
           </label>
@@ -173,28 +190,28 @@ export default function PricingCards() {
           <p className="muted mt-3 text-micro" aria-live="polite">
             {query.trim()
               ? matchCount > 0
-                ? `Rasta ${matchCount} kainų pagal „${query.trim()}“`
-                : `Pagal „${query.trim()}“ nieko nerasta`
-              : `Iš viso ${matchCount} kainų ${PRICING.length} grupėse`}
+                ? t.found(matchCount, query.trim())
+                : t.none(query.trim())
+              : t.total(matchCount, all.length)}
           </p>
         </div>
 
         {groups.length === 0 ? (
           <p className="muted text-body">
-            Pabandykite kitą žodį arba{' '}
+            {t.retry}{' '}
             <button
               type="button"
               onClick={() => setQuery('')}
               className="font-bold text-tide-text underline underline-offset-2"
             >
-              peržiūrėkite visą kainoraštį
+              {t.reset}
             </button>
             .
           </p>
         ) : (
           <div className="space-y-14">
             {groups.map(({ group, items }) => (
-              <Group key={group.title} group={group} items={items} />
+              <Group key={group.title} group={group} items={items} fromLabel={t.from} />
             ))}
           </div>
         )}

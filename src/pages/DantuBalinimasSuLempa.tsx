@@ -17,16 +17,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P = '#002045'
-const S = '#006b5f'
-const SL = '#ecf5fb'
+const P = 'var(--ink)'
+const S = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -112,11 +112,11 @@ export default function DantuBalinimasSuLempa() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų balinimas su lempa Klaipėdoje
             </h1>
 
-            <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+            <div className="prose prose-slate max-w-none muted leading-relaxed space-y-4">
               <p>
                 Dantų spalva laikui bėgant gali keistis dėl natūralių senėjimo procesų, kavos, arbatos, tabako,
                 pigmentuojančių maisto produktų ar kitų kasdienių įpročių. Atspalviui įtakos turi ne tik ant
@@ -135,13 +135,13 @@ export default function DantuBalinimasSuLempa() {
             <div className="flex flex-wrap gap-3 mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
               <a
                 href="#kainos"
-                className="rounded-full px-7 py-3 font-semibold text-base inline-block border border-brand/20 text-darkblue-700 hover:bg-brand-50 transition"
+                className="btn-line"
               >
                 Žiūrėti kainą
               </a>
@@ -150,12 +150,12 @@ export default function DantuBalinimasSuLempa() {
 
           {/* KAINA */}
           <motion.section id="kainos" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+            <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
               <div className="mb-8">
-                <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                   Dantų balinimo su lempa kaina
                 </h2>
-                <p className="text-slate-600">
+                <p className="muted">
                   Dantų balinimo su LED lempa kaina priklauso nuo naudojamos sistemos, procedūros apimties ir
                   prieš balinimą reikalingo paruošimo. Tiksli kaina nurodoma po burnos būklės įvertinimo.
                 </p>
@@ -163,21 +163,21 @@ export default function DantuBalinimasSuLempa() {
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div
-                  className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all"
-                  style={{ borderColor: S }}
+                  className="bg-white p-6 sm:p-8 rounded-image border transition-all"
+                  style={{ borderColor: 'var(--hairline-strong)' }}
                 >
                   <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>
                     Kabinetinis balinimas su lempa
                   </h3>
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-hairline">
                     {[['Dantų balinimas su LED lempa', '270 €']].map(([name, price], i) => (
                       <div key={i} className="flex justify-between items-center py-2.5">
-                        <span className="text-slate-600 text-sm">{name}</span>
+                        <span className="muted text-sm">{name}</span>
                         <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                       </div>
                     ))}
                   </div>
-                  <p className="text-slate-500 text-xs mt-4">
+                  <p className="muted text-xs mt-4">
                     Prireikus prieš balinimą gali būti rekomenduojama profesionali burnos higiena ar kitas
                     paruošiamasis gydymas – jis apmokestinamas atskirai.
                   </p>
@@ -188,24 +188,24 @@ export default function DantuBalinimasSuLempa() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie dantų balinimą su lempa, kviečiame
                     registruotis konsultacijai. Vizito metu įvertinsime Jūsų dantų būklę, atsakysime į rūpimus
                     klausimus ir padėsime suprasti visą procedūros eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki
                     galutinio rezultato.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi balinimo sprendimai',
@@ -221,12 +221,12 @@ export default function DantuBalinimasSuLempa() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -247,10 +247,10 @@ export default function DantuBalinimasSuLempa() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kas yra dantų balinimas su lempa?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų balinimas su lempa – tai odontologijos klinikoje atliekama estetinė procedūra. Ant
                   natūralių dantų paviršiaus užtepama profesionaliam naudojimui skirta balinamoji medžiaga,
@@ -280,11 +280,11 @@ export default function DantuBalinimasSuLempa() {
           {/* KAM TINKA */}
           <motion.section id="kam-tinka" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kam tinka dantų balinimas su lempa?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Dantų balinimas LED lempa gali būti tinkamas pacientams, norintiems pašviesinti natūralių
                   dantų spalvą per klinikoje atliekamą procedūrą. Jis dažniausiai svarstomas, kai dantys
@@ -302,7 +302,7 @@ export default function DantuBalinimasSuLempa() {
                 </p>
               </div>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">
+              <h3 className="font-semibold text-ink mb-4">
                 Procedūrą gali reikėti atidėti arba rinktis kitą sprendimą, kai:
               </h3>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -314,14 +314,14 @@ export default function DantuBalinimasSuLempa() {
                   'pacientė laukiasi arba maitina krūtimi',
                   'tikimasi pakeisti plombų, vainikėlių ar laminačių spalvą',
                 ].map((t, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1"><CheckIcon /></span>
-                    <span className="text-slate-700">{t}</span>
+                    <span className="muted">{t}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Jei patamsėjęs vienas anksčiau šaknų kanalais gydytas dantis, išorinis dantų balinimas lempa
                 gali nesuteikti tolygaus rezultato. Tokiu atveju gali būti svarstomas vidinis danties balinimas
                 arba kitas estetinis gydymas.
@@ -332,10 +332,10 @@ export default function DantuBalinimasSuLempa() {
           {/* PROCEDURA */}
           <motion.section id="procedura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kaip atliekamas dantų balinimas su lempa?
               </h2>
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Tiksli procedūros eiga ir trukmė priklauso nuo naudojamos balinimo sistemos, gelio aplikacijų
                 skaičiaus, pasiruošimo ir paciento reakcijos.
               </p>
@@ -343,14 +343,14 @@ export default function DantuBalinimasSuLempa() {
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {steps.map((s) => (
                   <div key={s.n} className={innerCard}>
-                    <div className="text-4xl font-bold text-brand/20 mb-2">{s.n}</div>
-                    <h3 className="font-bold text-darkblue-700 mb-2">{s.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{s.text}</p>
+                    <div className="text-h2 font-black text-tide-text mb-2">{s.n}</div>
+                    <h3 className="font-bold text-ink mb-2">{s.title}</h3>
+                    <p className="text-sm muted leading-relaxed">{s.text}</p>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Kai kuriems pacientams vienos procedūros rezultato pakanka. Kitais atvejais gali būti
                 svarstomas papildomas kabinetinis arba palaikomasis balinimas individualiomis kapomis.
               </p>
@@ -360,10 +360,10 @@ export default function DantuBalinimasSuLempa() {
           {/* PO PROCEDŪROS */}
           <motion.section id="po-procedūros" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Ką svarbu žinoti po dantų balinimo?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Po procedūros gali pasireikšti laikinas dantų jautrumas šalčiui, šilumai ar orui. Jo stiprumas
                   ir trukmė individualūs. Jei jautrumas ryškus, specialistas gali rekomenduoti jautrumą
@@ -394,10 +394,10 @@ export default function DantuBalinimasSuLempa() {
           {/* KODĖL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Profesionalus dantų balinimas turėtų būti atliekamas tik įvertinus burnos būklę ir paciento
                   estetinius lūkesčius. Bangų odontologijos klinikoje pirmiausia nustatoma, ar dantų balinimas
@@ -429,16 +429,16 @@ export default function DantuBalinimasSuLempa() {
           {/* FINAL CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Registruokitės dantų balinimo procedūrai
               </h2>
-              <p className="text-slate-700 max-w-3xl leading-relaxed mb-6">
+              <p className="muted max-w-3xl leading-relaxed mb-6">
                 Vizito metu bus įvertinta Jūsų burnos būklė, aptartos galimos balinimo galimybės ir suplanuota
                 individuali procedūros eiga.
               </p>
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -87,12 +87,12 @@ export default function DantuKarunieles() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Dantų karūnėlės Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų pažeidimai, nusidėvėjimas ar stipresnis danties audinių praradimas yra dažnos priežastys,
                   dėl kurių pacientams prireikia protezavimo sprendimų. Tokiais atvejais danties struktūra tampa
@@ -115,7 +115,7 @@ export default function DantuKarunieles() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -123,28 +123,28 @@ export default function DantuKarunieles() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Dantų karūnėlių kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Dantų karūnėlės kaina priklauso nuo pasirinktos medžiagos, danties padėties ir to, ar karūnėlė tvirtinama ant natūralaus danties, ar ant implanto. Prieš gamybą visuomet atliekama konsultacija, kurios metu aptariamos visos galimybės ir parenkamas tinkamiausias sprendimas.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Dantų karūnėlės</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Karūnėlė ant danties', '430 €'],
                         ['Karūnėlė ant implanto', '480 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -152,7 +152,7 @@ export default function DantuKarunieles() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Paruošiamieji darbai, tokie kaip vainiko atstatymas, danties šlifavimas ar atspaudų ėmimas, skaičiuojami atskirai.
                 </p>
               </div>
@@ -163,22 +163,22 @@ export default function DantuKarunieles() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -194,13 +194,13 @@ export default function DantuKarunieles() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -223,9 +223,9 @@ export default function DantuKarunieles() {
           {/* KAS YRA KARŪNĖLĖS */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra dantų karūnėlės (dantų vainikėliai)?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra dantų karūnėlės (dantų vainikėliai)?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų karūnėlės, dar vadinamos dantų vainikėliais, yra fiksuotas dantų protezavimo sprendimas,
                   skirtas atkurti stipriai pažeisto ar nusilpusio danties struktūrą. Tai individualiai gaminamas
@@ -251,16 +251,16 @@ export default function DantuKarunieles() {
           {/* TAIKYMO SITUACIJOS */}
           <motion.section id="taikymo-situacijos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada reikalingos dantų karūnėlės?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada reikalingos dantų karūnėlės?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų karūnėlės taikomos tada, kai natūralaus danties audinių nebeužtenka pilnavertei funkcijai
                 užtikrinti. Tai nėra pirmo pasirinkimo procedūra – ji rekomenduojama tik tuomet, kai paprastas
                 plombavimas nebegali suteikti ilgalaikio sprendimo.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Dažniausios situacijos:</h3>
+                <h3 className="font-semibold text-ink">Dažniausios situacijos:</h3>
                 <div className="grid gap-3">
                   {[
                     'stipriai pažeistas dantis dėl ėduonies',
@@ -271,17 +271,17 @@ export default function DantuKarunieles() {
                     'estetinis danties formos ar spalvos koregavimas',
                     'danties atkūrimas ant implanto',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed">
+              <p className="muted leading-relaxed">
                 Kiekvienu atveju sprendimas priimamas individualiai, įvertinus danties šaknies būklę ir bendrą
                 burnos situaciją. Svarbiausias tikslas – išsaugoti natūralų dantį tiek, kiek tai mediciniškai
                 įmanoma.
@@ -292,9 +292,9 @@ export default function DantuKarunieles() {
           {/* PROBLEMOS */}
           <motion.section id="problemos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokias problemas padeda išspręsti dantų karūnėlės?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokias problemas padeda išspręsti dantų karūnėlės?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų karūnėlės yra vienas universaliausių protezavimo sprendimų odontologijoje, nes leidžia vienu
                 metu atkurti tiek danties funkciją, tiek estetiką, tiek struktūrinį tvirtumą. Jos taikomos tais
                 atvejais, kai natūralaus danties audinių nebeužtenka patikimam kramtymo krūvio atlaikymui, tačiau
@@ -303,40 +303,40 @@ export default function DantuKarunieles() {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Stipriai pažeistas dantis</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Stipriai pažeistas dantis</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kai dantis yra pažeistas ėduonies arba traumos, o likę audiniai yra silpni, karūnėlė sustiprina
                     dantį ir apsaugo jį nuo tolesnio lūžimo ar skilimo.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Dantis po šaknų kanalų gydymo</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Dantis po šaknų kanalų gydymo</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Endodontiškai gydyti dantys tampa trapūs, todėl karūnėlė padeda atkurti jų atsparumą ir
                     prailginti tarnavimo laiką.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Nuskilę ar nudilę dantys</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Nuskilę ar nudilę dantys</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Dantų vainikėlis atkuria natūralią danties formą, leidžia tolygiai paskirstyti kramtymo krūvį ir
                     atkuria pilnavertę funkciją.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Estetiniai dantų defektai</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Estetiniai dantų defektai</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kai danties spalva, forma ar proporcijos neatitinka šypsenos linijos, karūnėlė leidžia pasiekti
                     natūralų ir harmoningą estetinį vaizdą.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Dantų atkūrimas ant implantų</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Dantų atkūrimas ant implantų</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Karūnėlės naudojamos kaip galutinis protezas ant implantų, atkuriant tiek funkciją, tiek estetiką.
                   </p>
                 </div>
@@ -347,9 +347,9 @@ export default function DantuKarunieles() {
           {/* MEDŽIAGOS */}
           <motion.section id="medziagos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Iš kokių medžiagų gaminamos dantų karūnėlės?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Iš kokių medžiagų gaminamos dantų karūnėlės?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų karūnėlės gaminamos iš skirtingų medžiagų, kurios parenkamos individualiai, atsižvelgiant į
                 danties būklę, jo vietą burnoje, sąkandžio apkrovą ir estetinius paciento lūkesčius. Tinkamas
                 medžiagos pasirinkimas yra vienas svarbiausių veiksnių, užtikrinančių ilgaamžišką rezultatą.
@@ -357,8 +357,8 @@ export default function DantuKarunieles() {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Cirkonio keramika</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Cirkonio keramika</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tai viena moderniausių ir dažniausiai naudojamų medžiagų. Ji pasižymi itin dideliu tvirtumu,
                     atsparumu kramtymo apkrovoms ir natūralia estetika. Cirkonio karūnėlės tinka tiek priekiniams,
                     tiek krūminiams dantims, nes leidžia išlaikyti balansą tarp estetikos ir funkcijos.
@@ -366,8 +366,8 @@ export default function DantuKarunieles() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Bemetalė keramika (E-MAX)</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Bemetalė keramika (E-MAX)</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tai itin estetiškas sprendimas, pasižymintis natūraliu šviesos pralaidumu. Dėl šios savybės
                     dantis atrodo labai artimas natūraliam emaliui, todėl ši medžiaga dažniausiai naudojama
                     priekinėje dantų srityje, kur estetika yra svarbiausia.
@@ -375,8 +375,8 @@ export default function DantuKarunieles() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Metalo keramika</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Metalo keramika</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tai patikimas ir tvirtas, tačiau ekonomiškesnis sprendimas. Ji dažniausiai taikoma krūminių
                     dantų srityje, kur svarbiausia yra atsparumas kramtymo apkrovoms, o estetiniai reikalavimai yra
                     mažesni.
@@ -384,8 +384,8 @@ export default function DantuKarunieles() {
                 </div>
 
                 <div className={innerCard}>
-                  <h3 className="font-bold text-darkblue-700 mb-3">Laikinos karūnėlės</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <h3 className="font-bold text-ink mb-3">Laikinos karūnėlės</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gaminamos iš plastiko ar kompozito ir naudojamos pereinamuoju gydymo laikotarpiu, kol
                     pagaminamas galutinis protezas. Jos apsaugo dantį ir palaiko estetiką gydymo metu.
                   </p>
@@ -397,9 +397,9 @@ export default function DantuKarunieles() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip atliekamas dantų karūnėlių protezavimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip atliekamas dantų karūnėlių protezavimas?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų karūnėlių protezavimas yra nuoseklus, etapais pagrįstas procesas, kuris planuojamas
                 individualiai kiekvienam pacientui. Toks nuoseklumas leidžia užtikrinti tikslų pritaikymą, komfortą
                 ir ilgalaikį rezultatą.
@@ -407,9 +407,9 @@ export default function DantuKarunieles() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Konsultacija ir diagnostika</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Konsultacija ir diagnostika</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pirmojo vizito metu įvertinama bendra burnos būklė, danties pažeidimo laipsnis ir sąkandžio
                     ypatumai. Atliekamas tyrimas ir sudaromas individualus gydymo planas, atsižvelgiant į funkcinius
                     ir estetinius poreikius.
@@ -417,9 +417,9 @@ export default function DantuKarunieles() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Danties paruošimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Danties paruošimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Dantis yra minimaliai nušlifuojamas tam, kad būtų sudaryta vieta karūnėlei. Jei reikia, prieš
                     tai atliekamas šaknų kanalų gydymas ar kiti paruošiamieji gydymo etapai, užtikrinantys stabilų
                     pagrindą protezui.
@@ -427,9 +427,9 @@ export default function DantuKarunieles() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Nuskaitymas ir gamyba</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Nuskaitymas ir gamyba</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atliekamas skaitmeninis dantų nuskaitymas arba atspaudas, pagal kurį dantų technikų
                     laboratorijoje gaminama individuali karūnėlė. Šiame etape atkuriama tiksli danties forma,
                     spalva ir anatomija, siekiant natūralaus rezultato.
@@ -437,9 +437,9 @@ export default function DantuKarunieles() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Tvirtinimas ir korekcija</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Tvirtinimas ir korekcija</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pagamintas danties vainikėlis yra tvirtinamas prie danties arba implanto. Esant poreikiui,
                     atliekami minimalūs koregavimai, kad būtų užtikrintas komfortiškas sukandimas ir natūralus
                     pojūtis burnoje.
@@ -452,9 +452,9 @@ export default function DantuKarunieles() {
           {/* SKAUSMAS */}
           <motion.section id="skausmas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ar dantų karūnėlės yra skausmingos?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ar dantų karūnėlės yra skausmingos?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų karūnėlių protezavimas yra atliekamas taikant vietinę nejautrą, todėl pati procedūra
                   pacientui nesukelia skausmo. Tai vienas iš dažniausiai pacientų užduodamų klausimų, todėl svarbu
@@ -484,9 +484,9 @@ export default function DantuKarunieles() {
           {/* PRIEŽIŪRA IR TARNAVIMO LAIKAS */}
           <motion.section id="prieziura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip prižiūrėti dantų karūnėles?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip prižiūrėti dantų karūnėles?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Tinkama dantų karūnėlių priežiūra yra esminė sąlyga, siekiant užtikrinti jų ilgaamžiškumą ir
                   stabilų funkcionalumą. Nors pati karūnėlė yra pagaminta iš atsparių medžiagų, aplinkiniai audiniai
@@ -515,16 +515,16 @@ export default function DantuKarunieles() {
           {/* KADA NEGALIMA */}
           <motion.section id="kada-negalima" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada danties jau nebeįmanoma atkurti tik karūnėle?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada danties jau nebeįmanoma atkurti tik karūnėle?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Nors dantų karūnėlės yra vienas efektyviausių būdų atkurti stipriai pažeistus dantis, ne visais
                 atvejais jos gali būti taikomos kaip vienintelis sprendimas. Karūnėlė reikalauja stabilaus danties
                 pagrindo, todėl kai kuriose situacijose natūralaus danties išsaugojimo galimybės tampa ribotos.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Danties atkūrimas karūnėle gali nebebūti įmanomas, kai:</h3>
+                <h3 className="font-semibold text-ink">Danties atkūrimas karūnėle gali nebebūti įmanomas, kai:</h3>
                 <div className="grid gap-3">
                   {[
                     'dantis yra stipriai suiręs žemiau dantenų linijos ir nebelieka pakankamo audinio protezui tvirtinti',
@@ -532,17 +532,17 @@ export default function DantuKarunieles() {
                     'aplink danties šaknį yra labai išplitęs uždegimas, o kaulo praradimas yra per didelis',
                     'dantis yra nebepritaikomas atstatymui net po endodontinio gydymo ar chirurginio paruošimo',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Tokiais atvejais vien karūnėlė negali užtikrinti ilgalaikio rezultato, nes ji neturi pakankamo
                   atraminio pagrindo. Sprendimas visada priimamas individualiai, įvertinus danties išsaugojimo
@@ -561,9 +561,9 @@ export default function DantuKarunieles() {
           {/* MITAI */}
           <motion.section id="mitai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Dažniausi mitai apie dantų karūnėles</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Dažniausi mitai apie dantų karūnėles</h2>
 
-              <p className="text-slate-700 leading-relaxed max-w-4xl mb-6">
+              <p className="muted leading-relaxed max-w-4xl mb-6">
                 Dantų karūnėlės yra dažnai atliekama procedūra, tačiau apie ją vis dar egzistuoja nemažai klaidingų
                 įsitikinimų, kurie gali sukelti nereikalingą pacientų nerimą ar paskatinti atidėti reikalingą
                 gydymą. Tinkamas informavimas padeda suprasti realią procedūros eigą ir priimti pagrįstus sprendimus
@@ -572,24 +572,24 @@ export default function DantuKarunieles() {
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas: „Karūnėlės atrodo nenatūraliai.“</h3>
-                  <p className="text-slate-600 text-sm">Šiuolaikinės dantų karūnėlės gaminamos iš estetiškų medžiagų, kurios tiksliai atkartoja natūralaus danties spalvą, skaidrumą ir formą. Tinkamai pritaikytas vainikėlis vizualiai nesiskiria nuo natūralių dantų ir yra pritaikomas prie bendros šypsenos linijos.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas: „Karūnėlės atrodo nenatūraliai.“</h3>
+                  <p className="muted text-sm">Šiuolaikinės dantų karūnėlės gaminamos iš estetiškų medžiagų, kurios tiksliai atkartoja natūralaus danties spalvą, skaidrumą ir formą. Tinkamai pritaikytas vainikėlis vizualiai nesiskiria nuo natūralių dantų ir yra pritaikomas prie bendros šypsenos linijos.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas: „Tai laikinas sprendimas.“</h3>
-                  <p className="text-slate-600 text-sm">Nors karūnėlė yra protezavimo konstrukcija, ji yra ilgalaikis gydymo sprendimas. Tinkamai pagaminta ir prižiūrima karūnėlė gali tarnauti daugelį metų, o kai kuriais atvejais – net kelis dešimtmečius.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas: „Tai laikinas sprendimas.“</h3>
+                  <p className="muted text-sm">Nors karūnėlė yra protezavimo konstrukcija, ji yra ilgalaikis gydymo sprendimas. Tinkamai pagaminta ir prižiūrima karūnėlė gali tarnauti daugelį metų, o kai kuriais atvejais – net kelis dešimtmečius.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas: „Procedūra labai skausminga.“</h3>
-                  <p className="text-slate-600 text-sm">Danties paruošimas atliekamas taikant vietinę nejautrą, todėl pacientas skausmo nejaučia. Diskomfortas po procedūros yra laikinas ir lengvai kontroliuojamas.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas: „Procedūra labai skausminga.“</h3>
+                  <p className="muted text-sm">Danties paruošimas atliekamas taikant vietinę nejautrą, todėl pacientas skausmo nejaučia. Diskomfortas po procedūros yra laikinas ir lengvai kontroliuojamas.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas: „Karūnėlės lengvai iškrenta.“</h3>
-                  <p className="text-slate-600 text-sm">Tinkamai pritvirtintos karūnėlės yra stabilios ir patikimos. Atsiskyrimo rizika yra minimali ir dažniausiai susijusi tik su nepakankama burnos higiena ar papildomais veiksniais.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas: „Karūnėlės lengvai iškrenta.“</h3>
+                  <p className="muted text-sm">Tinkamai pritvirtintos karūnėlės yra stabilios ir patikimos. Atsiskyrimo rizika yra minimali ir dažniausiai susijusi tik su nepakankama burnos higiena ar papildomais veiksniais.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Mitas: „Užtenka bet kokios medžiagos.“</h3>
-                  <p className="text-slate-600 text-sm">Iš tiesų medžiagos pasirinkimas yra kritiškai svarbus. Nuo jo priklauso tiek estetika, tiek ilgaamžiškumas, tiek karūnėlės atsparumas kramtymo apkrovai.</p>
+                  <h3 className="font-bold text-ink mb-2">Mitas: „Užtenka bet kokios medžiagos.“</h3>
+                  <p className="muted text-sm">Iš tiesų medžiagos pasirinkimas yra kritiškai svarbus. Nuo jo priklauso tiek estetika, tiek ilgaamžiškumas, tiek karūnėlės atsparumas kramtymo apkrovai.</p>
                 </div>
               </div>
             </div>
@@ -598,32 +598,32 @@ export default function DantuKarunieles() {
           {/* DUK */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">DUK – dažniausiai užduodami klausimai apie dantų karūnėles</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">DUK – dažniausiai užduodami klausimai apie dantų karūnėles</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kiek laiko tarnauja dantų karūnėlės?</h3>
-                  <p className="text-slate-600 text-sm">Dantų karūnėlių tarnavimo laikas priklauso nuo pasirinktos medžiagos, burnos higienos ir paciento įpročių. Vidutiniškai jos tarnauja nuo 5 iki 15 metų, tačiau tinkamai prižiūrimos gali išlikti dar ilgiau. Cirkonio ir keraminės karūnėlės dažnai pasižymi ilgesniu tarnavimo laikotarpiu dėl savo atsparumo nusidėvėjimui.</p>
+                  <h3 className="font-bold text-ink mb-2">Kiek laiko tarnauja dantų karūnėlės?</h3>
+                  <p className="muted text-sm">Dantų karūnėlių tarnavimo laikas priklauso nuo pasirinktos medžiagos, burnos higienos ir paciento įpročių. Vidutiniškai jos tarnauja nuo 5 iki 15 metų, tačiau tinkamai prižiūrimos gali išlikti dar ilgiau. Cirkonio ir keraminės karūnėlės dažnai pasižymi ilgesniu tarnavimo laikotarpiu dėl savo atsparumo nusidėvėjimui.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Nuo ko priklauso dantų karūnėlės kaina?</h3>
-                  <p className="text-slate-600 text-sm">Dantų karūnėlės kaina priklauso nuo kelių pagrindinių veiksnių: pasirinktos medžiagos, danties padėties burnoje, gydymo sudėtingumo bei papildomų procedūrų poreikio. Taip pat įtakos turi tai, ar karūnėlė tvirtinama ant natūralaus danties, ar ant implanto.</p>
+                  <h3 className="font-bold text-ink mb-2">Nuo ko priklauso dantų karūnėlės kaina?</h3>
+                  <p className="muted text-sm">Dantų karūnėlės kaina priklauso nuo kelių pagrindinių veiksnių: pasirinktos medžiagos, danties padėties burnoje, gydymo sudėtingumo bei papildomų procedūrų poreikio. Taip pat įtakos turi tai, ar karūnėlė tvirtinama ant natūralaus danties, ar ant implanto.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar prieš karūnėlės uždėjimą reikia šlifuoti dantį?</h3>
-                  <p className="text-slate-600 text-sm">Taip, dantis yra minimaliai nušlifuojamas tam, kad būtų sudaryta vieta karūnėlei ir užtikrintas tikslus prigludimas. Šlifavimo apimtis visada parenkama individualiai, siekiant išsaugoti kuo daugiau sveikų audinių.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar prieš karūnėlės uždėjimą reikia šlifuoti dantį?</h3>
+                  <p className="muted text-sm">Taip, dantis yra minimaliai nušlifuojamas tam, kad būtų sudaryta vieta karūnėlei ir užtikrintas tikslus prigludimas. Šlifavimo apimtis visada parenkama individualiai, siekiant išsaugoti kuo daugiau sveikų audinių.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar procedūra tinka jautriems pacientams?</h3>
-                  <p className="text-slate-600 text-sm">Taip, procedūra atliekama taikant vietinę nejautrą, todėl net ir jautresni pacientai paprastai nejaučia skausmo. Gydymas planuojamas taip, kad būtų užtikrintas maksimalus komfortas.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar procedūra tinka jautriems pacientams?</h3>
+                  <p className="muted text-sm">Taip, procedūra atliekama taikant vietinę nejautrą, todėl net ir jautresni pacientai paprastai nejaučia skausmo. Gydymas planuojamas taip, kad būtų užtikrintas maksimalus komfortas.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar galima valgyti įprastai su karūnėle?</h3>
-                  <p className="text-slate-600 text-sm">Taip, tinkamai pritaikytas danties vainikėlis pilnai atkuria kramtymo funkciją. Po adaptacijos laikotarpio pacientas gali valgyti įprastą maistą be apribojimų.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar galima valgyti įprastai su karūnėle?</h3>
+                  <p className="muted text-sm">Taip, tinkamai pritaikytas danties vainikėlis pilnai atkuria kramtymo funkciją. Po adaptacijos laikotarpio pacientas gali valgyti įprastą maistą be apribojimų.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar karūnėlę galima pakeisti ateityje?</h3>
-                  <p className="text-slate-600 text-sm">Taip, esant poreikiui karūnėlė gali būti pakeičiama nauja. Tai priklauso nuo danties būklės ir pačios karūnėlės nusidėvėjimo.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar karūnėlę galima pakeisti ateityje?</h3>
+                  <p className="muted text-sm">Taip, esant poreikiui karūnėlė gali būti pakeičiama nauja. Tai priklauso nuo danties būklės ir pačios karūnėlės nusidėvėjimo.</p>
                 </div>
               </div>
             </div>
@@ -632,11 +632,11 @@ export default function DantuKarunieles() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką karūnėlėms?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Dantų karūnėlės yra tikslumo ir profesionalaus planavimo reikalaujantis protezavimo sprendimas,
                   todėl svarbu, kad gydymas būtų atliekamas laikantis aukštų medicininių standartų. Bangų
@@ -660,11 +660,11 @@ export default function DantuKarunieles() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis dantų karūnėlių procedūrai Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu Jūsų dantis yra stipriai pažeistas, nusilpęs ar gydytas šaknų kanalų gydymu, kviečiame registruotis
                   konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta danties būklė ir aptartos
@@ -683,7 +683,7 @@ export default function DantuKarunieles() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

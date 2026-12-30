@@ -20,18 +20,18 @@ const item = {
 
 // UI helper klasės
 const sectionWrap = 'mb-14 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -39,7 +39,7 @@ function CheckIcon() {
 
 function StarIcon() {
   return (
-    <svg className="w-8 h-8 text-brand mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <svg className="w-8 h-8 text-tide-text mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -133,12 +133,12 @@ export default function EstetinisPlombavimas() {
         <div className="min-w-0 flex-1">
           {/* HERO / ĮŽANGA */}
           <motion.header className="mb-12 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Estetinis dantų plombavimas Klaipėdoje
             </h1>
 
             <div className={`mb-8`}>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed space-y-4">
+              <div className="prose prose-slate max-w-none muted leading-relaxed space-y-4">
                 <p>
                   Šypsenos estetika turi didelę įtaką pasitikėjimui savimi ir bendrai savijautai. Net ir nedideli dantų defektai – nuskilimai,
                   nudilimai, tarpai ar spalvos netolygumai – gali pastebimai keisti šypsenos vaizdą. Tokiais atvejais estetinis plombavimas tampa
@@ -155,7 +155,7 @@ export default function EstetinisPlombavimas() {
             <div className="flex justify-start">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -163,28 +163,28 @@ export default function EstetinisPlombavimas() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Estetinio plombavimo kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Estetinio plombavimo kaina priklauso nuo restauruojamo danties būklės, pažeidimo apimties ir reikalingų estetinių korekcijų. Prieš procedūrą visuomet atliekama konsultacija, kurios metu įvertinama situacija ir parenkamas tinkamiausias gydymo sprendimas, leidžiantis pasiekti optimalų estetinį ir funkcinį rezultatą.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Estetinis plombavimas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Estetinis vieno danties plombavimas', '150 – 200 €'],
                         ['Estetinės plombos poliravimas (atnaujinimas)', 'nuo 29 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -192,7 +192,7 @@ export default function EstetinisPlombavimas() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Tiksli procedūros apimtis ir galutinė kaina aptariama individualios konsultacijos metu, atsižvelgiant į paciento poreikius ir norimą rezultatą. Skaidri kainodara leidžia priimti užtikrintą sprendimą dėl estetinės odontologijos paslaugų Klaipėdoje – mūsų klinikoje.
                 </p>
               </div>
@@ -201,22 +201,22 @@ export default function EstetinisPlombavimas() {
 
           {/* DOCTOR CTA*/}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -232,13 +232,13 @@ export default function EstetinisPlombavimas() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Odeta-light.jpg"
                     alt="Odeta Balsienė – odontologė Bangų klinikoje"
@@ -261,9 +261,9 @@ export default function EstetinisPlombavimas() {
           {/* KAS YRA ESTETINIS PLOMBAVIMAS */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra estetinis plombavimas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra estetinis plombavimas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estetinis plombavimas – tai odontologinė procedūra, kurios metu dantys atkuriami sluoksniavimo metodu, naudojant aukštos estetikos
                   restauracines medžiagas. Šis metodas leidžia tiksliai atkurti danties formą, spalvą, paviršiaus tekstūrą ir natūralų blizgesį,
@@ -286,17 +286,17 @@ export default function EstetinisPlombavimas() {
           {/* PROBLEMOS */}
           <motion.section id="problemos" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kokias problemas galima išspręsti estetiniu plombavimu?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Estetinis plombavimas yra universali procedūra, leidžianti išspręsti įvairias – tiek estetines, tiek funkcines – dantų problemas.
                 Dėl sluoksniavimo technikos ir modernių restauracinių medžiagų galima itin tiksliai atkurti natūralią dantų išvaizdą, pritaikant ją
                 prie visos šypsenos proporcijų.
               </p>
 
-              <h3 className="font-semibold text-darkblue-700 mb-4">
+              <h3 className="font-semibold text-ink mb-4">
                 Dažniausiai estetiniu plombavimu sprendžiamos šios problemos:
               </h3>
 
@@ -308,16 +308,16 @@ export default function EstetinisPlombavimas() {
                   'Netaisyklinga dantų forma ar ilgis, kai dantys atrodo per trumpi ar nevienodi',
                   'Spalvos netolygumai, kurių neįmanoma pašalinti dantų balinimu'
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1">
                       <CheckIcon />
                     </span>
-                    <span className="text-slate-700">{text}</span>
+                    <span className="muted">{text}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Priklausomai nuo situacijos, estetiniu plombavimu galima koreguoti vieną dantį arba kelis dantis vienu metu. Vieno vizito metu dažnai
                 atkuriami 4–6 priekiniai dantys, todėl pacientas rezultatą mato tą pačią dieną.
               </p>
@@ -328,14 +328,14 @@ export default function EstetinisPlombavimas() {
               ATVEJAI PRIEŠ / PO
           ══════════════════════════════════════════════════════════════════ */}
           <motion.section id="atvejai" className={sectionWrap} variants={item}>
-            <div className="rounded-3xl overflow-hidden border border-sky-200/40" style={{ backgroundColor: SL }}>
+            <div className="rounded-image overflow-hidden border border-hairline-strong" style={{ backgroundColor: SL }}>
               <div className="p-7 sm:p-10 lg:p-12">
                 <div className="text-center mb-10 lg:mb-14">
-                  <h2 className="text-3xl font-extrabold tracking-tight mb-3" style={{ color: P }}>
+                  <h2 className="text-h2 font-extrabold mb-3" style={{ color: P }}>
                     Keli dažniausi atvejai, kada gali būti atliekamas estetinis plombavimas
                   </h2>
                   <div className="h-1.5 w-20 mx-auto rounded-full" style={{ backgroundColor: S }} />
-                  <p className="text-slate-500 text-sm mt-4">Patraukite slankiklį ir palyginkite rezultatą prieš ir po procedūros.</p>
+                  <p className="muted text-sm mt-4">Patraukite slankiklį ir palyginkite rezultatą prieš ir po procedūros.</p>
                 </div>
 
                 <div className="space-y-12 lg:space-y-16">
@@ -351,10 +351,10 @@ export default function EstetinisPlombavimas() {
                         />
                       </div>
                       <div className={i % 2 === 1 ? 'md:order-1' : ''}>
-                        <h3 className="text-2xl sm:text-[1.75rem] font-bold tracking-tight mb-3" style={{ color: P }}>
+                        <h3 className="text-h3 font-bold sm:text-[1.75rem] tracking-tight mb-3" style={{ color: P }}>
                           {c.title}
                         </h3>
-                        <p className="text-slate-600 leading-relaxed">{c.desc}</p>
+                        <p className="muted leading-relaxed">{c.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -366,56 +366,56 @@ export default function EstetinisPlombavimas() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-6">
+              <h2 className="text-h2 font-extrabold text-ink mb-6">
                 Kaip atliekamas estetinis plombavimas?
               </h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Estetinis plombavimas Bangų odontologijos klinikoje atliekamas laikantis nuoseklios ir kruopščiai suplanuotos procedūros eigos,
                 užtikrinančios tiek estetiką, tiek dantų ilgaamžiškumą. Kiekvienas etapas pritaikomas individualiai, atsižvelgiant į paciento dantų
                 būklę ir norimą pasiekti rezultatą.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2">
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     01
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Konsultacija ir planavimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Konsultacija ir planavimas</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Procedūra pradedama išsamia apžiūra, kurios metu įvertinama dantų būklė, forma, spalva ir sąkandis. Aptariami paciento lūkesčiai ir
                     galimos korekcijos ribos, siekiant natūralaus rezultato.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     02
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Pasiruošimas procedūrai</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Pasiruošimas procedūrai</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Prieš estetinį plombavimą dažniausiai rekomenduojama atlikti profesionalią burnos higieną. Tai padeda užtikrinti švarų dantų
                     paviršių ir geresnį restauracinių medžiagų sukibimą.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     03
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Dantų restauravimas sluoksniais</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Dantų restauravimas sluoksniais</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Naudojant modernias plombines medžiagas, dantis atkuriamas sluoksniais, formuojant natūralią danties anatomiją ir atspalvį. Vieno
                     danties restauracija vidutiniškai trunka apie 1,5 valandos, o darbas atliekamas maksimaliai tausojant sveikus danties audinius.
                   </p>
                 </div>
 
-                <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
-                  <div className="text-6xl font-bold text-brand/10 absolute top-0 right-4 select-none pointer-events-none">
+                <div className="bg-white p-6 rounded-card border border-hairline-strong relative overflow-hidden">
+                  <div className="text-6xl font-bold text-hairline-strong absolute top-0 right-4 select-none pointer-events-none">
                     04
                   </div>
-                  <h3 className="font-bold text-darkblue-700 mb-2 relative z-10">Galutinis formavimas ir poliravimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed relative z-10">
+                  <h3 className="font-bold text-ink mb-2 relative z-10">Galutinis formavimas ir poliravimas</h3>
+                  <p className="text-sm muted leading-relaxed relative z-10">
                     Procedūra užbaigiama kruopščiu dantų paviršiaus poliravimu, kad atkurti dantys būtų lygūs, blizgūs ir harmoningai įsilietų į bendrą
                     šypsenos vaizdą.
                   </p>
@@ -423,7 +423,7 @@ export default function EstetinisPlombavimas() {
               </div>
 
               <div className={`${innerCard} mt-6`}>
-                <p className="text-slate-700 leading-relaxed">
+                <p className="muted leading-relaxed">
                   Toks nuoseklus procesas leidžia pasiekti estetišką, natūralų ir ilgalaikį rezultatą.
                 </p>
               </div>
@@ -433,9 +433,9 @@ export default function EstetinisPlombavimas() {
           {/* PRIVALUMAI */}
           <motion.section id="privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokie estetinio plombavimo privalumai?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokie estetinio plombavimo privalumai?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estetinis plombavimas vertinamas kaip viena universaliausių estetinės odontologijos procedūrų, nes leidžia pasiekti ryškų rezultatą
                   minimaliai invaziniu būdu. Šis metodas tinka pacientams, kurie nori pagerinti šypsenos estetiką, išsaugant kuo daugiau natūralaus
@@ -461,9 +461,9 @@ export default function EstetinisPlombavimas() {
           {/* REZULTATO TRUKME */}
           <motion.section id="rezultato-trukme" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kiek laiko išlieka estetinio plombavimo rezultatas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kiek laiko išlieka estetinio plombavimo rezultatas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estetinio plombavimo rezultato ilgaamžiškumas priklauso nuo kelių veiksnių, todėl kiekvieno paciento atvejis yra individualus.
                   Tinkamai atliktas estetinis plombavimas ir atsakinga priežiūra leidžia džiaugtis estetišku ir funkcionaliu rezultatu daugelį metų.
@@ -483,9 +483,9 @@ export default function EstetinisPlombavimas() {
           {/* PO PLOMBAVIMO */}
           <motion.section id="po-plombavimo" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ką svarbu žinoti po estetinio plombavimo?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ką svarbu žinoti po estetinio plombavimo?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Po estetinio plombavimo procedūros pacientai dažniausiai iš karto pastebi šypsenos estetikos pagerėjimą. Atkurtų dantų paviršiai
                   tampa lygūs, blizgūs ir natūraliai dera su likusiais dantimis. Vis dėlto pirmosiomis dienomis po procedūros svarbu laikytis tam
@@ -514,9 +514,9 @@ export default function EstetinisPlombavimas() {
           {/* AR SAUGU */}
           <motion.section id="ar-saugu" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ar estetinis plombavimas yra saugus?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ar estetinis plombavimas yra saugus?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Estetinis plombavimas yra saugi ir plačiai taikoma odontologinė procedūra, kai ji atliekama laikantis šiuolaikinių gydymo standartų
                   ir naudojant kokybiškas restauracines medžiagas. Bangų odontologijos klinikoje ši procedūra planuojama individualiai, siekiant
@@ -537,9 +537,9 @@ export default function EstetinisPlombavimas() {
           {/* KODEL MES */}
           <motion.section id="kodel-mes" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis estetinį plombavimą svarbu pasitikėti klinika, kurioje vyrauja profesionali patirtis, estetinė nuovoka ir atsakingas
                   požiūris į kiekvieną pacientą. Bangų odontologijos klinikoje estetinė odontologija grindžiama individualiais sprendimais ir kruopščiu
@@ -561,9 +561,9 @@ export default function EstetinisPlombavimas() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kviečiame registruotis estetiniam plombavimui Bangų klinikoje</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kviečiame registruotis estetiniam plombavimui Bangų klinikoje</h2>
 
-              <p className="text-slate-700 mb-8 max-w-3xl leading-relaxed">
+              <p className="muted mb-8 max-w-3xl leading-relaxed">
                 Jeigu ieškote patikimos odontologijos klinikos, kurioje atliekamas saugus ir estetiškai aukštos kokybės dantų estetinis plombavimas,
                 kviečiame apsilankyti Bangų odontologijos klinikoje. Čia Jūsų laukia individualus požiūris, modernios technologijos ir patyrę
                 specialistai, siekiantys natūralaus bei ilgalaikio rezultato.
@@ -574,7 +574,7 @@ export default function EstetinisPlombavimas() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

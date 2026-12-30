@@ -18,16 +18,16 @@ const item = {
 }
 
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -85,12 +85,12 @@ export default function ZobuBalinesanasKapasLv() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Zobu balināšanas kapas Klaipēdā
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Zobu krāsa laika gaitā var mainīties dabisku novecošanas procesu, kafijas, tējas, tabakas,
                   krāsojošu pārtikas produktu vai citu ikdienas ieradumu dēļ. Kad ir vēlme pakāpeniski padarīt
@@ -109,7 +109,7 @@ export default function ZobuBalinesanasKapasLv() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>
@@ -117,13 +117,13 @@ export default function ZobuBalinesanasKapasLv() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Zobu balināšanas kapu cenas
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Balināšanas kapu cena ir atkarīga no izvēlētās sistēmas, individuālo kapu izgatavošanas,
                       balināšanas līdzekļa un nepieciešamo vizīšu skaita. Tāpēc precīza zobu balināšanas kapu cena
                       tiek noteikta pēc konsultācijas un mutes stāvokļa izvērtēšanas.
@@ -132,14 +132,14 @@ export default function ZobuBalinesanasKapasLv() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Zobu balināšanas kapas</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Individuālās balināšanas kapas (bez balināšanas gēla)', 'no 200 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -147,7 +147,7 @@ export default function ZobuBalinesanasKapasLv() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Precīza zobu balināšanas kapu cena Klaipēdā tiek pārrunāta individuālas konsultācijas laikā,
                   ņemot vērā konkrēto klīnisko situāciju.
                 </p>
@@ -157,24 +157,24 @@ export default function ZobuBalinesanasKapasLv() {
 
           {/* DOCTOR CTA */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Aicinām pierakstīties konsultācijai Bangų klīnikā
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Ja Jums ir jautājumi vai vēlaties uzzināt vairāk par ārstēšanas iespējām, aicinām pierakstīties
                     konsultācijai Bangų zobārstniecības klīnikā. Vizītes laikā izvērtēsim Jūsu mutes stāvokli,
                     atbildēsim uz interesējošiem jautājumiem un palīdzēsim izprast visu ārstēšanas gaitu.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų zobārstniecības klīnikā tiecamies, lai katrs pacients justos droši – no pirmās
                     konsultācijas līdz gala rezultātam. Piesakieties un speriet pirmo soli veselīga smaida virzienā.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultācijas laikā:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultācijas laikā:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'tiek veikts pilnīgs klīniskais izvērtējums',
                         'tiek pārrunātas iespējamās ārstēšanas metodes',
@@ -190,12 +190,12 @@ export default function ZobuBalinesanasKapasLv() {
                   </div>
                   <Link
                     to="/lv/kontakti"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Pierakstīties vizītei
                   </Link>
                 </div>
-                <div className="relative bg-sky-50">                  <img
+                <div className="relative bg-paper">                  <img
                     src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
@@ -215,9 +215,9 @@ export default function ZobuBalinesanasKapasLv() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas ir zobu balināšana ar kapām?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas ir zobu balināšana ar kapām?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu balināšana ar kapām – tā ir mājās veicama estētiska procedūra, kuras laikā individuāli
                   izgatavotās kapās tiek ievietots neliels ārsta izvēlēta balināšanas līdzekļa daudzums. Kapas
@@ -246,9 +246,9 @@ export default function ZobuBalinesanasKapasLv() {
           {/* KAM TINKA */}
           <motion.section id="kam-tinka" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kam ir piemērotas zobu balināšanas kapas?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kam ir piemērotas zobu balināšanas kapas?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mb-6">
+              <div className="space-y-4 muted leading-relaxed mb-6">
                 <p>
                   Balināšanas kapas var būt piemērotas pacientiem, kuri vēlas pakāpeniski padarīt gaišāku dabisko
                   zobu toni un veikt procedūru ērtā laikā mājās. Šī metode bieži tiek izvēlēta, kad zobi kļuvuši
@@ -263,7 +263,7 @@ export default function ZobuBalinesanasKapasLv() {
               </div>
 
               <div className="space-y-4 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Zobu balināšanu var nākties atlikt, ja:</h3>
+                <h3 className="font-semibold text-ink">Zobu balināšanu var nākties atlikt, ja:</h3>
 
                 <div className="grid gap-3">
                   {[
@@ -274,16 +274,16 @@ export default function ZobuBalinesanasKapasLv() {
                     'paciente ir grūtniecības stāvoklī vai baro bērnu ar krūti',
                     'balināšanas līdzekli nav iespējams droši lietot atbilstoši instrukcijām'
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1"><CheckIcon /></span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p className="text-sm text-slate-700 leading-relaxed">
+              <div className="rounded-card border border-hairline-strong bg-white p-4 sm:p-5">
+                <p className="text-sm muted leading-relaxed">
                   Ne visas krāsu izmaiņas uz balināšanu reaģē vienādi. Ja tumšāks kļuvis viens iepriekš sakņu
                   kanālos ārstēts zobs, ārējās balināšanas kapas var nesniegt vienmērīgu rezultātu. Šādā gadījumā
                   var tikt apsvērta zoba iekšējā balināšana vai cits estētisks risinājums.
@@ -295,17 +295,17 @@ export default function ZobuBalinesanasKapasLv() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kā notiek zobu balināšana ar kapām?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kā notiek zobu balināšana ar kapām?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Balināšana ar kapām tiek veikta vairākos secīgos posmos.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Mutes stāvokļa izvērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Mutes stāvokļa izvērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tiek apskatīti zobi, smaganas un esošās restaurācijas. Tiek izvērtēts sākotnējais zobu tonis,
                     jutīgums un pacienta gaidas. Ja tiek konstatētas mutes slimības, vispirms tiek izveidots to
                     ārstēšanas plāns.
@@ -313,27 +313,27 @@ export default function ZobuBalinesanasKapasLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Zobu nospiedumu vai digitālā attēla iegūšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Zobu nospiedumu vai digitālā attēla iegūšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Lai kapas precīzi atbilstu zobu formai, tiek ņemti tradicionāli nospiedumi vai veikta digitāla
                     skenēšana. Pēc iegūtajiem datiem tiek izveidots zobu modelis.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Individuālu balināšanas kapu izgatavošana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Individuālu balināšanas kapu izgatavošana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Tiek izgatavotas plānas un caurspīdīgas kapas. Vizītes laikā tiek pārbaudīts, vai tās ir ērtas,
                     nespiež smaganas, viegli uzliekamas un stabili turas uz zobiem.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Balināšanas līdzekļa lietošana mājās</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Balināšanas līdzekļa lietošana mājās</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientam tiek parādīts, cik līdzekļa likt kapās, kā tās uzlikt un cik ilgi nēsāt. Balināšanas
                     periods var ilgt no dažām dienām līdz vairākām nedēļām, taču to nevajadzētu patstāvīgi
                     pagarināt. Precīzs režīms ir atkarīgs no produkta koncentrācijas un zobu reakcijas.
@@ -341,16 +341,16 @@ export default function ZobuBalinesanasKapasLv() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Rezultāta izvērtēšana</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Rezultāta izvērtēšana</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pēc ieteiktā balināšanas perioda var tikt veikta kontroles apskate. Tiek izvērtēts sasniegtais
                     tonis, jutīgums un turpmākās aprūpes nepieciešamība.
                   </p>
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Gala rezultāts ir atkarīgs no sākotnējās zobu krāsas, pigmentācijas rakstura un individuālajām
                 zobu audu īpašībām. Tāpēc precīzu gaišuma pakāpi nav iespējams garantēt iepriekš.
               </p>
@@ -360,9 +360,9 @@ export default function ZobuBalinesanasKapasLv() {
           {/* KĄ SVARBU ŽINOTI */}
           <motion.section id="ka-zinoti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas svarīgi zināt, balinot zobus mājās?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas svarīgi zināt, balinot zobus mājās?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Balināšanas kapas un līdzeklis jālieto tikai atbilstoši ārsta sniegtajiem ieteikumiem. Ilgāka
                   nēsāšana vai lielāks gēla daudzums ne vienmēr uzlabo rezultātu, taču var palielināt jutīguma un
@@ -396,11 +396,11 @@ export default function ZobuBalinesanasKapasLv() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kāpēc ir vērts izvēlēties Bangų zobārstniecības klīniku Klaipēdā?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Zobu balināšana būtu jāplāno, izvērtējot ne tikai vēlamo krāsu, bet arī vispārējo mutes stāvokli.
                   Bangų zobārstniecības klīnikā vispirms tiek noteikts, vai balināšana pacientam ir piemērota un
@@ -428,11 +428,11 @@ export default function ZobuBalinesanasKapasLv() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Aicinām pierakstīties zobu balināšanas kapu konsultācijai Bangų klīnikā
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Ja apsverat zobu balināšanu mājās, aicinām pierakstīties konsultācijai Bangų zobārstniecības
                   klīnikā. Vizītes laikā tiks izvērtēts Jūsu mutes stāvoklis, pārrunātas iespējamās ārstēšanas
@@ -445,7 +445,7 @@ export default function ZobuBalinesanasKapasLv() {
 
               <Link
                 to="/lv/kontakti"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Pierakstīties vizītei
               </Link>

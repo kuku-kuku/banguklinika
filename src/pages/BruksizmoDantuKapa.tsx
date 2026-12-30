@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -84,12 +84,12 @@ export default function BruksizmoDantuKapa() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Bruksizmo kapa Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų griežimas ar stiprus sukandimas dažnai vyksta nevalingai, ypač miego metu, todėl žmogus
                   ilgą laiką gali net nežinoti, kad ši problema veikia jo dantis, kramtomuosius raumenis ir
@@ -109,7 +109,7 @@ export default function BruksizmoDantuKapa() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -117,27 +117,27 @@ export default function BruksizmoDantuKapa() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Bruksizmo dantų kapos kaina
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Bruksizmo dantų kapa gaminama individualiai pagal kiekvieno paciento burnos matmenis, todėl prieš gamybą visuomet atliekama apžiūra, kurios metu įvertinama situacija ir aptariami tolimesni žingsniai.
                     </p>
                   </div>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Kapa nuo bruksizmo</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Bruksizmo dantų kapa', '150 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -145,7 +145,7 @@ export default function BruksizmoDantuKapa() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Atskirai skaičiuojami atspaudai, modelių atpylimas ir kiti su gamyba susiję darbai.
                 </p>
               </div>
@@ -156,22 +156,22 @@ export default function BruksizmoDantuKapa() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -187,13 +187,13 @@ export default function BruksizmoDantuKapa() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -216,9 +216,9 @@ export default function BruksizmoDantuKapa() {
           {/* KAS YRA BRUKSIZMO KAPA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra bruksizmo dantų kapa?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra bruksizmo dantų kapa?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksizmo dantų kapa – tai individualiai pagal paciento dantis pagaminta apsauginė kapa,
                   dažniausiai naudojama naktį. Jos pagrindinis tikslas – sukurti apsauginį barjerą tarp viršutinių
@@ -248,9 +248,9 @@ export default function BruksizmoDantuKapa() {
           {/* BRUKSIZMAS */}
           <motion.section id="bruksizmas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra bruksizmas ir kodėl svarbu jo neignoruoti?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra bruksizmas ir kodėl svarbu jo neignoruoti?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksizmas – tai nevalingas dantų griežimas arba stiprus dantų sukandimas. Jis dažniausiai
                   pasireiškia nakties metu, kai žmogus negali sąmoningai kontroliuoti kramtomųjų raumenų veiklos.
@@ -281,16 +281,16 @@ export default function BruksizmoDantuKapa() {
           {/* BRUKSIZMO POŽYMIAI */}
           <motion.section id="pozymiai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kokie požymiai rodo, kad jums gali reikėti kapos nuo dantų griežimo?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kokie požymiai rodo, kad jums gali reikėti kapos nuo dantų griežimo?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Bruksizmas dažnai nustatomas ne iš karto, nes žmogus dantimis dažniausiai griežia miegodamas.
                 Kartais apie problemą pasako šalia miegantis artimasis, tačiau neretai pirmuosius požymius pastebi
                 odontologas profilaktinės apžiūros metu.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Kapa nuo dantų griežimo gali būti reikalinga, jei:</h3>
+                <h3 className="font-semibold text-ink">Kapa nuo dantų griežimo gali būti reikalinga, jei:</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {[
                     'rytais jaučiate žandikaulio nuovargį, įtampą ar skausmą',
@@ -302,17 +302,17 @@ export default function BruksizmoDantuKapa() {
                     'partneris pastebi dantų griežimą naktį',
                     'dienos metu dažnai laikote dantis stipriai sukąstus',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Šie požymiai ne visuomet reiškia, kad problema jau yra pažengusi, tačiau jie rodo, kad dantys
                   gali patirti per didelę apkrovą. Kuo anksčiau nustatomi bruksizmo požymiai, tuo didesnė tikimybė
@@ -330,9 +330,9 @@ export default function BruksizmoDantuKapa() {
           {/* KAIP VEIKIA */}
           <motion.section id="kaip-veikia" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip veikia bruksizmo kapa?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip veikia bruksizmo kapa?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksizmo kapa veikia kaip apsauginis sluoksnis tarp viršutinių ir apatinių dantų. Griežimo ar
                   stipraus sukandimo metu ji perima dalį mechaninės apkrovos ir neleidžia dantims tiesiogiai
@@ -363,9 +363,9 @@ export default function BruksizmoDantuKapa() {
           {/* KAPOS GAMYBA */}
           <motion.section id="gamyba" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip gaminama individuali bruksizmo kapa?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip gaminama individuali bruksizmo kapa?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Individualios bruksizmo kapos gamyba Bangų odontologijos klinikoje atliekama nuosekliai, kad kapa
                 būtų tiksli, patogi ir saugi naudoti kasdien. Kiekvienas etapas svarbus tam, kad kapa gerai
                 laikytųsi burnoje ir atliktų savo apsauginę funkciją.
@@ -373,52 +373,52 @@ export default function BruksizmoDantuKapa() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Apžiūra ir dantų būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Apžiūra ir dantų būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Odontologas įvertina dantų būklę, nudilimo požymius, plombas, vainikėlius, sąkandį ir paciento
                     nusiskundimus. Aptariama, kada pasireiškia griežimas ar stiprus sukandimas.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Sąkandžio ir restauracijų analizė</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Sąkandžio ir restauracijų analizė</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Jei burnoje yra daug restauracijų, dantys stipriai nudilę arba pacientas jaučia diskomfortą
                     kramtant, papildomai vertinamas sąkandis, siekiant nuspręsti, ar pakanka apsauginės kapos.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Dantų skenavimas arba atspaudai</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Dantų skenavimas arba atspaudai</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kad kapa tiksliai atitiktų paciento dantų formą, atliekamas skaitmeninis skenavimas arba
                     nuimami dantų atspaudai, pagal kuriuos gaminama individuali kapa.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kapos gamyba</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Kapos gamyba</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Kapa gaminama iš specialios medicininės medžiagos, parenkant tinkamą storį ir standumą pagal
                     paciento situaciją – nuo plonesnės apsauginės kapos iki tvirtesnio okliuzinio sprendimo.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Pritaikymas ir naudojimo rekomendacijos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Pritaikymas ir naudojimo rekomendacijos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pagaminta kapa pamatuojama burnoje, įvertinamas jos prigludimas ir stabilumas. Pacientui
                     paaiškinama, kaip kapą įsidėti, išimti, valyti, laikyti ir kaip dažnai ją naudoti.
                   </p>
                 </div>
               </div>
 
-              <p className="text-slate-700 leading-relaxed mt-6">
+              <p className="muted leading-relaxed mt-6">
                 Individuali bruksizmo kapa skiriasi nuo standartinių universalių kapų tuo, kad ji gaminama pagal
                 konkretaus paciento dantis. Todėl ji tiksliau priglunda, geriau laikosi, mažiau trukdo miegui ir
                 padeda saugiau paskirstyti apkrovą.
@@ -429,9 +429,9 @@ export default function BruksizmoDantuKapa() {
           {/* KAPOS PRIEŽIŪRA */}
           <motion.section id="prieziura" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kiek laiko tarnauja ir kaip prižiūrėti bruksizmo kapą?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kiek laiko tarnauja ir kaip prižiūrėti bruksizmo kapą?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Bruksizmo kapos tarnavimo laikas priklauso nuo griežimo intensyvumo, kapos medžiagos, jos
                   storio, priežiūros ir reguliarių patikrinimų. Vieniems pacientams kapa gali tarnauti ilgiau,
@@ -460,32 +460,32 @@ export default function BruksizmoDantuKapa() {
           {/* DUK */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Dažniausiai užduodami klausimai apie bruksizmo kapas</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Dažniausiai užduodami klausimai apie bruksizmo kapas</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar bruksizmo kapa išgydo dantų griežimą?</h3>
-                  <p className="text-slate-600 text-sm">Ne visada. Bruksizmo kapa dažniausiai nepašalina pačios dantų griežimo priežasties, tačiau padeda apsaugoti dantis nuo jo pasekmių. Jei bruksizmas susijęs su stresu, miego sutrikimais ar sąkandžio problemomis, gali būti reikalingas platesnis požiūris.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar bruksizmo kapa išgydo dantų griežimą?</h3>
+                  <p className="muted text-sm">Ne visada. Bruksizmo kapa dažniausiai nepašalina pačios dantų griežimo priežasties, tačiau padeda apsaugoti dantis nuo jo pasekmių. Jei bruksizmas susijęs su stresu, miego sutrikimais ar sąkandžio problemomis, gali būti reikalingas platesnis požiūris.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar kapą reikia nešioti kiekvieną naktį?</h3>
-                  <p className="text-slate-600 text-sm">Dažniausiai taip, jei odontologas rekomendavo ją naudoti naktiniam bruksizmui kontroliuoti. Reguliarus naudojimas padeda apsaugoti dantis ir restauracijas nuo nuolatinės apkrovos.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar kapą reikia nešioti kiekvieną naktį?</h3>
+                  <p className="muted text-sm">Dažniausiai taip, jei odontologas rekomendavo ją naudoti naktiniam bruksizmui kontroliuoti. Reguliarus naudojimas padeda apsaugoti dantis ir restauracijas nuo nuolatinės apkrovos.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar bruksizmo kapa bus patogi?</h3>
-                  <p className="text-slate-600 text-sm">Individualiai pagaminta kapa pritaikoma pagal paciento dantis, todėl paprastai yra gerai toleruojama. Pirmomis naktimis gali būti jaučiamas nedidelis svetimkūnio pojūtis, tačiau dauguma pacientų prie kapos pripranta palaipsniui.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar bruksizmo kapa bus patogi?</h3>
+                  <p className="muted text-sm">Individualiai pagaminta kapa pritaikoma pagal paciento dantis, todėl paprastai yra gerai toleruojama. Pirmomis naktimis gali būti jaučiamas nedidelis svetimkūnio pojūtis, tačiau dauguma pacientų prie kapos pripranta palaipsniui.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar kapa reikalinga po protezavimo ar estetinių restauracijų?</h3>
-                  <p className="text-slate-600 text-sm">Jei pacientas griežia dantimis ar stipriai sukanda dantis, kapa gali būti labai svarbi po protezavimo, estetinio plombavimo, laminačių ar užklotų. Ji padeda apsaugoti restauracijas nuo skilimo, nusidėvėjimo ir per didelės apkrovos.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar kapa reikalinga po protezavimo ar estetinių restauracijų?</h3>
+                  <p className="muted text-sm">Jei pacientas griežia dantimis ar stipriai sukanda dantis, kapa gali būti labai svarbi po protezavimo, estetinio plombavimo, laminačių ar užklotų. Ji padeda apsaugoti restauracijas nuo skilimo, nusidėvėjimo ir per didelės apkrovos.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kada reikia keisti bruksizmo kapą?</h3>
-                  <p className="text-slate-600 text-sm">Kapą reikėtų keisti, jei ji susidėvi, įtrūksta, nebetiksliai laikosi, pasikeičia dantų padėtis arba atsiranda diskomfortas. Sprendimą dėl kapos keitimo geriausia priimti po odontologo apžiūros.</p>
+                  <h3 className="font-bold text-ink mb-2">Kada reikia keisti bruksizmo kapą?</h3>
+                  <p className="muted text-sm">Kapą reikėtų keisti, jei ji susidėvi, įtrūksta, nebetiksliai laikosi, pasikeičia dantų padėtis arba atsiranda diskomfortas. Sprendimą dėl kapos keitimo geriausia priimti po odontologo apžiūros.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Nuo ko priklauso bruksizmo kapos kaina?</h3>
-                  <p className="text-slate-600 text-sm">Bruksizmo kapos kaina priklauso nuo kapos tipo, naudojamos medžiagos, gamybos būdo ir individualios klinikinės situacijos. Tiksli kaina aptariama konsultacijos metu, kai įvertinama dantų būklė, sąkandis ir bruksizmo požymiai.</p>
+                  <h3 className="font-bold text-ink mb-2">Nuo ko priklauso bruksizmo kapos kaina?</h3>
+                  <p className="muted text-sm">Bruksizmo kapos kaina priklauso nuo kapos tipo, naudojamos medžiagos, gamybos būdo ir individualios klinikinės situacijos. Tiksli kaina aptariama konsultacijos metu, kai įvertinama dantų būklė, sąkandis ir bruksizmo požymiai.</p>
                 </div>
               </div>
             </div>
@@ -494,11 +494,11 @@ export default function BruksizmoDantuKapa() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis bruksizmo kapą svarbu ne tik pati apsauginė priemonė, bet ir tikslus dantų, sąkandžio
                   bei restauracijų būklės įvertinimas. Bangų odontologijos klinikoje Klaipėdoje bruksizmo požymiai
@@ -523,11 +523,11 @@ export default function BruksizmoDantuKapa() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis bruksizmo dantų kapos gamybai Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu pastebite bruksizmo požymius – ryte jaučiamą žandikaulio nuovargį, galvos skausmą, padidėjusį dantų
                   jautrumą ar dantų nudilimą – kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu
@@ -545,7 +545,7 @@ export default function BruksizmoDantuKapa() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

@@ -1,14 +1,21 @@
 // src/components/FAQ.tsx
+import { useLang } from '../context/LanguageContext'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-const QA = [
+const QA_LT = [
   { q: 'Ar balinimas saugus?', a: 'Taip, taikant klinikinius protokolus ir individualią priežiūrą – procedūra saugi.' },
   { q: 'Ar dedame Straumann implantus?', a: 'Taip, dirbame su Straumann® ir Neodent® sistemomis.' },
   { q: 'Ar darote CEREC vainikėlius per 1 vizitą?', a: 'Taip, daugeliu atvejų vainikėlis ar įklotas pagaminamas tą pačią dieną.' },
 ]
 
+const QA_LV = [
+  { q: 'Vai balināšana ir droša?', a: 'Jā, izmantojot klīniskos protokolus un individuālu uzraudzību, procedūra ir droša.' },
+  { q: 'Vai jūs izmantojat Straumann implantus?', a: 'Jā, mēs strādājam ar Straumann® un Neodent® sistēmām.' },
+  { q: 'Vai jūs izgatavojat CEREC vainagus 1 vizītes laikā?', a: 'Jā, vairumā gadījumu vainags vai uzliktnis tiek izgatavots tajā pašā dienā.' },
+]
+
 export default function FAQ() {
-  // jei norėsi: vienas atidarytas vienu metu -> saugok index vietoj bool
+  const QA = useLang() === 'lv' ? QA_LV : QA_LT
   return (
     <div className="space-y-3">
       {QA.map((item, i) => (
@@ -52,10 +59,10 @@ function Row({ q, a }: { q: string; a: string }) {
   const ctrlId = q.toLowerCase().replace(/\s+/g, '-')
 
   return (
-    <div className="border border-gray-200 rounded-2xl bg-white">
+    <div className="rounded-card border border-hairline-strong bg-paper">
       <button
         onClick={() => setOpen(v => !v)}
-        className="w-full flex items-center justify-between text-left px-4 py-3 font-medium"
+        className="w-full flex items-center justify-between text-left px-5 py-4 font-semibold"
         aria-expanded={open}
         aria-controls={ctrlId}
       >
@@ -66,7 +73,7 @@ function Row({ q, a }: { q: string; a: string }) {
           }`}
           aria-hidden="true"
         >
-          ⌄
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 9l6 6 6-6" /></svg>
         </span>
       </button>
 
@@ -80,7 +87,7 @@ function Row({ q, a }: { q: string; a: string }) {
         role="region"
       >
         {/* Vidinis natūralaus aukščio blokas (matuojamas) */}
-        <div ref={innerRef} className="px-4 pb-4 text-sm text-gray-600">
+        <div ref={innerRef} className="muted px-5 pb-5 text-body">
           {a}
         </div>
       </div>

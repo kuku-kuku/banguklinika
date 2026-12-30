@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -82,12 +82,12 @@ export default function KompensacijaProtezavimui() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Kompensacija protezavimui Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Dantų netekimas ar stipriai pažeisti dantys gali apsunkinti kramtymą, kalbėjimą, šypseną ir
                   kasdienį komfortą. Kai dantų atkurti plombomis ar kitais paprastesniais būdais nebeįmanoma, gali
@@ -106,7 +106,7 @@ export default function KompensacijaProtezavimui() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -117,22 +117,22 @@ export default function KompensacijaProtezavimui() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -148,13 +148,13 @@ export default function KompensacijaProtezavimui() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -177,9 +177,9 @@ export default function KompensacijaProtezavimui() {
           {/* KAS YRA KOMPENSUOJAMAS PROTEZAVIMAS */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra kompensacija dantų protezavimui?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra kompensacija dantų protezavimui?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Kompensacija dantų protezavimui – tai valstybės nustatyta tvarka teikiama finansinė pagalba
                   pacientams, kuriems reikalingas dantų atkūrimas protezais. Ji skiriama tam, kad tam tikros
@@ -204,9 +204,9 @@ export default function KompensacijaProtezavimui() {
           {/* KAS GALI GAUTI */}
           <motion.section id="kas-gauna" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kam gali būti skiriama dantų protezavimo kompensacija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kam gali būti skiriama dantų protezavimo kompensacija?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų protezavimo kompensacija gali būti skiriama tik tam tikroms pacientų grupėms, kurios yra
                 apdraustos privalomuoju sveikatos draudimu. Dažniausiai teisę į kompensuojamą dantų protezavimą
                 gali turėti šios grupės:
@@ -219,16 +219,16 @@ export default function KompensacijaProtezavimui() {
                   'asmenys, kuriems nustatytas nedarbingumas ar dalinis darbingumas',
                   'pacientai, kuriems buvo taikytas gydymas dėl burnos, veido ar žandikaulių onkologinių ligų'
                 ].map((text, i) => (
-                  <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                  <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                     <span className="mt-1">
                       <CheckIcon />
                     </span>
-                    <span className="text-slate-700">{text}</span>
+                    <span className="muted">{text}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed mt-6">
+              <div className="space-y-4 muted leading-relaxed mt-6">
                 <p>
                   Vis dėlto priklausymas vienai iš šių grupių dar nereiškia, kad kompensacija automatiškai bus
                   pritaikyta visais atvejais. Vertinama ir paciento burnos būklė, dantų protezavimo poreikis,
@@ -246,9 +246,9 @@ export default function KompensacijaProtezavimui() {
           {/* KAIP SUŽINOTI */}
           <motion.section id="kaip-suzinoti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip sužinoti, ar jums priklauso kompensacija protezavimui?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip sužinoti, ar jums priklauso kompensacija protezavimui?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Norint sužinoti, ar jums gali būti taikoma kompensacija protezavimui, pirmiausia reikalingas
                   burnos būklės įvertinimas. Gydytojas odontologas apžiūros metu įvertina, kiek dantų yra prarasta,
@@ -273,36 +273,36 @@ export default function KompensacijaProtezavimui() {
           {/* GYDYMO PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip vyksta dantų protezavimas su kompensacija?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip vyksta dantų protezavimas su kompensacija?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Dantų protezavimas su kompensacija vyksta nuosekliai, kad pacientas aiškiai suprastų visą gydymo
                 eigą ir numatomas išlaidas.
               </p>
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Konsultacija ir burnos būklės įvertinimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Konsultacija ir burnos būklės įvertinimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pirmojo vizito metu įvertinama dantų, dantenų, sąkandžio ir bendra burnos būklė. Jei reikia,
                     atliekami papildomi tyrimai, padedantys tiksliau suplanuoti protezavimą.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Kompensacijos galimybės aptarimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Kompensacijos galimybės aptarimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pacientui paaiškinama, ar jo situacijoje gali būti taikoma kompensacija, kokius žingsnius reikia
                     atlikti ir kokia dalis gydymo gali būti kompensuojama pagal galiojančią tvarką.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Gydymo plano sudarymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Gydymo plano sudarymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Gydytojas parenka tinkamiausią protezavimo sprendimą pagal paciento burnos būklę, funkcinius
                     poreikius, estetikos lūkesčius ir finansines galimybes. Plane aiškiai nurodoma gydymo eiga ir
                     numatomos išlaidos.
@@ -310,9 +310,9 @@ export default function KompensacijaProtezavimui() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Paruošiamasis gydymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Paruošiamasis gydymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Prieš protezavimą gali reikėti atlikti dantų gydymą, profesionalią burnos higieną, pašalinti
                     nebeišsaugomus dantis ar pasirūpinti dantenų būkle. Tai svarbu, kad protezavimo rezultatas
                     būtų stabilesnis ir ilgaamžiškesnis.
@@ -320,18 +320,18 @@ export default function KompensacijaProtezavimui() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Protezo gamyba ir pritaikymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Protezo gamyba ir pritaikymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pagal pasirinktą gydymo planą gaminami ir pritaikomi dantų protezai. Vizitų metu tikrinamas jų
                     patogumas, sąkandis, estetika ir funkcija.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">06</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Priežiūros rekomendacijos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">06</div>
+                  <h3 className="font-bold text-ink mb-2">Priežiūros rekomendacijos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Po protezavimo pacientui paaiškinama, kaip prižiūrėti protezus, kada atvykti kontrolei ir kokių
                     įpročių vengti, kad rezultatas tarnautų kuo ilgiau.
                   </p>
@@ -343,9 +343,9 @@ export default function KompensacijaProtezavimui() {
           {/* SVARBU ŽINOTI */}
           <motion.section id="svarbu-zinoti" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Ką svarbu žinoti prieš naudojantis kompensacija protezavimui?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Ką svarbu žinoti prieš naudojantis kompensacija protezavimui?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Prieš pradedant gydymą svarbu suprasti, kad kompensacija gali sumažinti protezavimo išlaidas,
                   tačiau ne visada padengia visą pasirinktą gydymo planą. Jei pacientas renkasi sudėtingesnius,
@@ -368,20 +368,20 @@ export default function KompensacijaProtezavimui() {
           {/* DUK */}
           <motion.section id="duk" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Dažniausiai užduodami klausimai apie kompensaciją protezavimui</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Dažniausiai užduodami klausimai apie kompensaciją protezavimui</h2>
 
               <div className="space-y-4">
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar kompensacija protezavimui padengia visą gydymo kainą?</h3>
-                  <p className="text-slate-600 text-sm">Ne visada. Kompensacija gali padengti dalį protezavimo išlaidų, tačiau jei pasirinktas gydymo planas viršija kompensuojamą sumą, skirtumą pacientas dengia savo lėšomis.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar kompensacija protezavimui padengia visą gydymo kainą?</h3>
+                  <p className="muted text-sm">Ne visada. Kompensacija gali padengti dalį protezavimo išlaidų, tačiau jei pasirinktas gydymo planas viršija kompensuojamą sumą, skirtumą pacientas dengia savo lėšomis.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Ar kompensacija taikoma visiems protezavimo sprendimams?</h3>
-                  <p className="text-slate-600 text-sm">Kompensacija taikoma pagal galiojančią tvarką ir mediciniškai pagrįstą protezavimo poreikį. Ne visi estetiniai ar sudėtingesni sprendimai gali būti visiškai kompensuojami.</p>
+                  <h3 className="font-bold text-ink mb-2">Ar kompensacija taikoma visiems protezavimo sprendimams?</h3>
+                  <p className="muted text-sm">Kompensacija taikoma pagal galiojančią tvarką ir mediciniškai pagrįstą protezavimo poreikį. Ne visi estetiniai ar sudėtingesni sprendimai gali būti visiškai kompensuojami.</p>
                 </div>
                 <div className={innerCard}>
-                  <h3 className="font-bold text-slate-900 mb-2">Kada verta kreiptis dėl kompensacijos protezavimui?</h3>
-                  <p className="text-slate-600 text-sm">Kreiptis verta tada, kai trūksta dantų, sunku kramtyti, esami protezai nebėra patogūs arba gydytojas yra nurodęs, kad reikalingas dantų protezavimas.</p>
+                  <h3 className="font-bold text-ink mb-2">Kada verta kreiptis dėl kompensacijos protezavimui?</h3>
+                  <p className="muted text-sm">Kreiptis verta tada, kai trūksta dantų, sunku kramtyti, esami protezai nebėra patogūs arba gydytojas yra nurodęs, kad reikalingas dantų protezavimas.</p>
                 </div>
               </div>
             </div>
@@ -390,11 +390,11 @@ export default function KompensacijaProtezavimui() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis kompensaciją protezavimui svarbu ne tik pati valstybės kompensacija, bet ir kokybiškas,
                   ilgalaikis gydymo rezultatas. Bangų odontologijos klinikoje Klaipėdoje kiekvienas pacientas
@@ -416,11 +416,11 @@ export default function KompensacijaProtezavimui() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis konsultacijai dėl kompensuojamo protezavimo
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu jums trūksta dantų arba jaučiate kramtymo problemų, kviečiame registruotis konsultacijai Bangų
                   odontologijos klinikoje. Vizito metu bus įvertinta Jūsų burnos būklė, patikrinta, ar priklausote
@@ -438,7 +438,7 @@ export default function KompensacijaProtezavimui() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>

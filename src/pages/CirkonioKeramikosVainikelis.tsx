@@ -19,18 +19,18 @@ const item = {
 
 // UI helpers
 const sectionWrap = 'mb-12 scroll-mt-36 2xl:scroll-mt-24'
-const whiteCard = 'bg-brand-50 p-6 sm:p-8 rounded-2xl border border-brand/20 shadow-soft'
-const innerCard = 'bg-white p-5 rounded-xl border border-slate-200 shadow-sm'
+const whiteCard = 'svc-section'
+const innerCard = 'bg-paper p-5 rounded-card border border-hairline-strong'
 
 // Kainų dizaino žetonai
-const P  = '#002045'
-const S  = '#006b5f'
-const SL = '#ecf5fb'
+const P  = 'var(--ink)'
+const S  = 'var(--tide-text)'
+const SL = 'var(--shell)'
 
 // Ikonos
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-brand" aria-hidden>
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0 text-tide-text" aria-hidden>
       <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   )
@@ -82,12 +82,12 @@ export default function CirkonioKeramikosVainikelis() {
         <div className="min-w-0 flex-1">
           {/* HERO */}
           <motion.header className="mb-10 text-left" variants={item}>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-darkblue-700 mb-6">
+            <h1 className="text-h1 font-black text-ink mb-6">
               Cirkonio keramikos vainikėlis Klaipėdoje
             </h1>
 
             <div>
-              <div className="prose prose-slate max-w-none text-slate-700 leading-relaxed">
+              <div className="prose prose-slate max-w-none muted leading-relaxed">
                 <p className="mb-4">
                   Pažeistas, nusilpęs ar estetiškai pakitęs dantis gali turėti įtakos ne tik šypsenos išvaizdai,
                   bet ir kasdieniam komfortui. Kai danties audinių nepakanka patikimam atkūrimui plomba, o norima
@@ -108,7 +108,7 @@ export default function CirkonioKeramikosVainikelis() {
             <div className="flex justify-start mt-6">
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-3 font-semibold text-lg inline-block shadow-lg hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
@@ -116,13 +116,13 @@ export default function CirkonioKeramikosVainikelis() {
 
             {/* KAINOS */}
             <motion.section id="kainos" className="mt-8 scroll-mt-36 2xl:scroll-mt-24" variants={item}>
-              <div className="rounded-3xl border border-sky-200/40 p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
+              <div className="rounded-image border border-hairline-strong p-7 sm:p-10 lg:p-12" style={{ backgroundColor: SL }}>
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                   <div>
-                    <h2 className="text-3xl font-extrabold tracking-tight mb-2" style={{ color: P }}>
+                    <h2 className="text-h2 font-extrabold mb-4" style={{ color: P }}>
                       Cirkonio keramikos vainikėlio kainos
                     </h2>
-                    <p className="text-slate-600">
+                    <p className="muted">
                       Konkretūs tarifai aptariami individualiai konsultacijos metu, atsižvelgiant į specifinę situaciją.
                       Prieš atliekant procedūrą visuomet atliekama apžiūra, kurios metu įvertinama danties būklė ir parenkamas
                       tinkamiausias sprendimas.
@@ -131,15 +131,15 @@ export default function CirkonioKeramikosVainikelis() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-5">
-                  <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 shadow-sm hover:shadow-xl transition-all" style={{ borderColor: S }}>
+                  <div className="bg-white p-6 sm:p-8 rounded-image border transition-all" style={{ borderColor: 'var(--hairline-strong)' }}>
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Cirkonio keramikos vainikėlis</h3>
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-hairline">
                       {[
                         ['Vainikėlis ant danties', '430 €'],
                         ['Vainikėlis ant implanto', '480 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
-                          <span className="text-slate-600 text-sm">{name}</span>
+                          <span className="muted text-sm">{name}</span>
                           <span className="font-bold text-sm shrink-0 ml-3" style={{ color: P }}>{price}</span>
                         </div>
                       ))}
@@ -147,7 +147,7 @@ export default function CirkonioKeramikosVainikelis() {
                   </div>
                 </div>
 
-                <p className="text-slate-500 text-sm mt-6">
+                <p className="muted text-sm mt-6">
                   Paruošiamieji darbai, tokie kaip vainiko atstatymas, danties šlifavimas ar atspaudų ėmimas, skaičiuojami atskirai.
                 </p>
               </div>
@@ -158,22 +158,22 @@ export default function CirkonioKeramikosVainikelis() {
               DOCTOR CTA
           ══════════════════════════════════════════════════════════════════ */}
           <motion.div className="mt-8 mb-12" variants={item}>
-            <div className="bg-white rounded-[28px] border border-sky-200 shadow-soft overflow-hidden">
+            <div className="bg-white rounded-image border border-hairline-strong overflow-hidden">
               <div className="grid lg:grid-cols-[5fr_4fr] gap-0 items-stretch">
                 {/* Left: content */}
                 <div className="p-6 sm:p-8 lg:p-10">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-darkblue-700 mb-4">
+                  <h2 className="text-h2 font-extrabold text-ink mb-4">
                     Kviečiame registruotis konsultacijai Bangų klinikoje
                   </h2>
-                  <p className="text-slate-700 leading-relaxed mb-4">
+                  <p className="muted leading-relaxed mb-4">
                     Jeigu turite klausimų ar norite sužinoti daugiau apie gydymo galimybes, kviečiame registruotis konsultacijai Bangų odontologijos klinikoje. Vizito metu įvertinsime Jūsų burnos būklę, atsakysime į rūpimus klausimus ir padėsime suprasti visą gydymo eigą.
                   </p>
-                  <p className="text-slate-700 leading-relaxed mb-6">
+                  <p className="muted leading-relaxed mb-6">
                     Bangų odontologijos klinikoje siekiame, kad kiekvienas pacientas jaustųsi užtikrintai – nuo pirmosios konsultacijos iki galutinio rezultato. Registruokitės ir ženkite pirmą žingsnį link sveikos šypsenos.
                   </p>
-                  <div className="bg-sky-50 rounded-xl p-5 border border-sky-200 mb-8">
-                    <p className="font-semibold text-darkblue-700 mb-3">Konsultacijos metu:</p>
-                    <ul className="space-y-2 text-slate-700">
+                  <div className="bg-shell rounded-card p-5 border border-hairline-strong mb-8">
+                    <p className="font-semibold text-ink mb-3">Konsultacijos metu:</p>
+                    <ul className="space-y-2 muted">
                       {[
                         'atliekamas išsamus klinikinis įvertinimas',
                         'aptariami galimi gydymo metodai',
@@ -189,13 +189,13 @@ export default function CirkonioKeramikosVainikelis() {
                   </div>
                   <Link
                     to="/kontaktai"
-                    className="btn-primary btn-glow rounded-full px-7 py-3 font-semibold text-base inline-block shadow-lg hover:shadow-xl transition"
+                    className="btn-ink"
                   >
                     Registruotis vizitui
                   </Link>
                 </div>
                 {/* Right: doctor photo */}
-                <div className="relative bg-sky-50">
+                <div className="relative bg-paper">
                   <img
                     src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
@@ -218,9 +218,9 @@ export default function CirkonioKeramikosVainikelis() {
           {/* KAS YRA */}
           <motion.section id="kas-yra" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kas yra cirkonio keramikos vainikėlis?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kas yra cirkonio keramikos vainikėlis?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Cirkonio keramikos vainikėlis – tai individualiai pagaminta danties restauracija, kuri uždengia
                   pažeistą, nusilpusį ar estetiškai netinkamą dantį ir atkuria jo formą, spalvą, tvirtumą bei
@@ -252,16 +252,16 @@ export default function CirkonioKeramikosVainikelis() {
           {/* REIKALINGUMAS */}
           <motion.section id="reikalingumas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kada reikalingas cirkonio keramikos vainikėlis?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kada reikalingas cirkonio keramikos vainikėlis?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Cirkonio keramikos vainikėlis rekomenduojamas tada, kai natūralaus danties audinių nepakanka
                 patikimam ir ilgalaikiam atkūrimui paprasta plomba. Tokiais atvejais vainikėlis padeda apsaugoti
                 likusią danties struktūrą, atkurti jo funkciją ir sumažinti tolimesnio skilimo ar lūžio riziką.
               </p>
 
               <div className="space-y-3 mb-6">
-                <h3 className="font-semibold text-darkblue-700">Cirkonio keramikos vainikėlis gali būti reikalingas, kai:</h3>
+                <h3 className="font-semibold text-ink">Cirkonio keramikos vainikėlis gali būti reikalingas, kai:</h3>
                 <div className="grid gap-3">
                   {[
                     'dantis yra stipriai pažeistas ėduonies ar traumos',
@@ -272,17 +272,17 @@ export default function CirkonioKeramikosVainikelis() {
                     'atkuriamas dantis ant implanto',
                     'seni vainikėliai nebeatitinka funkcinių ar estetinių poreikių',
                   ].map((text, i) => (
-                    <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+                    <div key={i} className="flex items-start gap-3 p-4 rounded-card bg-white border border-hairline-strong">
                       <span className="mt-1">
                         <CheckIcon />
                       </span>
-                      <span className="text-slate-700">{text}</span>
+                      <span className="muted">{text}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Svarbu suprasti, kad kiekvienas atvejis vertinamas individualiai. Kartais pacientui gali pakakti
                   įkloto, užkloto ar kito mažiau invazyvaus sprendimo, o kitais atvejais cirkonio oksido keramikos
@@ -302,9 +302,9 @@ export default function CirkonioKeramikosVainikelis() {
           {/* PRIVALUMAI */}
           <motion.section id="privalumai" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kodėl verta rinktis cirkonio keramiką?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kodėl verta rinktis cirkonio keramiką?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Cirkonio keramika yra viena pažangiausių medžiagų, naudojamų šiuolaikiniame dantų protezavime.
                   Ji pasižymi dideliu tvirtumu, atsparumu nusidėvėjimui ir estetišku vaizdu, todėl tinka
@@ -341,9 +341,9 @@ export default function CirkonioKeramikosVainikelis() {
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kaip gaminamas ir uždedamas cirkonio keramikos vainikėlis?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kaip gaminamas ir uždedamas cirkonio keramikos vainikėlis?</h2>
 
-              <p className="text-slate-700 leading-relaxed mb-6">
+              <p className="muted leading-relaxed mb-6">
                 Cirkonio keramikos vainikėlio gamyba ir pritaikymas Bangų odontologijos klinikoje atliekami pagal
                 aiškią, pacientui suprantamą eigą. Kiekvienas etapas svarbus tam, kad galutinis rezultatas būtų
                 tikslus, patogus ir ilgaamžis.
@@ -351,9 +351,9 @@ export default function CirkonioKeramikosVainikelis() {
 
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">01</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Diagnostika ir gydymo plano sudarymas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">01</div>
+                  <h3 className="font-bold text-ink mb-2">Diagnostika ir gydymo plano sudarymas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Atliekama klinikinė apžiūra, įvertinama danties būklė, sąkandis, aplinkiniai audiniai ir
                     paciento lūkesčiai. Aptariama, ar konkrečiu atveju tinkamiausias sprendimas yra cirkonio
                     keramikos vainikėlis.
@@ -361,36 +361,36 @@ export default function CirkonioKeramikosVainikelis() {
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">02</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Danties paruošimas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">02</div>
+                  <h3 className="font-bold text-ink mb-2">Danties paruošimas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pašalinami pažeisti ar nepatikimi audiniai, dantis suformuojamas taip, kad vainikėlis galėtų
                     tiksliai priglusti. Procedūros metu taikoma vietinė nejautra, todėl pacientas nejaučia skausmo.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">03</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Skaitmeninis skenavimas arba atspaudas</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">03</div>
+                  <h3 className="font-bold text-ink mb-2">Skaitmeninis skenavimas arba atspaudas</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Paruošus dantį, užfiksuojama tiksli jo forma naudojant skaitmeninį skenavimą arba tradicinį
                     atspaudą. Tikslūs duomenys leidžia pagaminti individualų vainikėlį.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">04</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Vainikėlio gamyba</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">04</div>
+                  <h3 className="font-bold text-ink mb-2">Vainikėlio gamyba</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pagal surinktus duomenis gaminamas cirkonio oksido keramikos vainikėlis. Jo spalva, forma ir
                     dydis parenkami taip, kad restauracija harmoningai derėtų prie kitų dantų.
                   </p>
                 </div>
 
                 <div className={innerCard}>
-                  <div className="text-4xl font-bold text-brand/20 mb-2">05</div>
-                  <h3 className="font-bold text-darkblue-700 mb-2">Pritaikymas, fiksavimas ir rekomendacijos</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <div className="text-h2 font-black text-tide-text mb-2">05</div>
+                  <h3 className="font-bold text-ink mb-2">Pritaikymas, fiksavimas ir rekomendacijos</h3>
+                  <p className="text-sm muted leading-relaxed">
                     Pagamintas vainikėlis pamatuojamas, įvertinamas jo prigludimas, spalva ir paciento pojūtis.
                     Po fiksavimo pacientui paaiškinama, kaip prižiūrėti restauraciją ir kada atvykti apžiūrai.
                   </p>
@@ -402,9 +402,9 @@ export default function CirkonioKeramikosVainikelis() {
           {/* TRUKME */}
           <motion.section id="trukme" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">Kiek laiko tarnauja cirkonio keramikos vainikėlis?</h2>
+              <h2 className="text-h2 font-extrabold text-ink mb-4">Kiek laiko tarnauja cirkonio keramikos vainikėlis?</h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Cirkonio keramikos vainikėlio tarnavimo laikas priklauso nuo kelių svarbių veiksnių: danties
                   būklės, restauracijos tikslumo, sąkandžio, paciento burnos higienos įpročių ir reguliarios
@@ -437,11 +437,11 @@ export default function CirkonioKeramikosVainikelis() {
           {/* KODĖL RINKTIS */}
           <motion.section id="kodel-rinktis" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kodėl verta rinktis Bangų odontologijos kliniką Klaipėdoje?
               </h2>
 
-              <div className="space-y-4 text-slate-700 leading-relaxed">
+              <div className="space-y-4 muted leading-relaxed">
                 <p>
                   Renkantis cirkonio keramikos vainikėlį svarbu ne tik estetiškas galutinis rezultatas, bet ir
                   visas danties atkūrimo procesas – nuo pirmos konsultacijos iki galutinio vainikėlio pritaikymo.
@@ -467,11 +467,11 @@ export default function CirkonioKeramikosVainikelis() {
           {/* CTA */}
           <motion.div className="mt-8 mb-12 text-left" variants={item}>
             <div className={whiteCard}>
-              <h2 className="text-xl sm:text-2xl font-semibold text-darkblue-700 mb-4">
+              <h2 className="text-h2 font-extrabold text-ink mb-4">
                 Kviečiame registruotis cirkonio keramikos vainikėliui Bangų klinikoje
               </h2>
 
-              <div className="text-slate-700 max-w-3xl leading-relaxed mb-8 space-y-4">
+              <div className="muted max-w-3xl leading-relaxed mb-8 space-y-4">
                 <p>
                   Jeigu ieškote patikimo sprendimo pažeistam ar estetiškai netinkamam dančiui atkurti, kviečiame registruotis
                   konsultacijai Bangų odontologijos klinikoje. Vizito metu bus įvertinta Jūsų burnos būklė, aptartos gydymo
@@ -489,7 +489,7 @@ export default function CirkonioKeramikosVainikelis() {
 
               <Link
                 to="/kontaktai"
-                className="btn-primary btn-glow rounded-full px-8 py-4 font-semibold text-lg inline-block hover:shadow-xl transition transform hover:-translate-y-1"
+                className="btn-ink"
               >
                 Registruotis vizitui
               </Link>
