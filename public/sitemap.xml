@@ -630,6 +630,12 @@
   </url>
 
   <url>
+    <loc>https://banguklinika.lt/lv/sikdatnu-politika</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
     <loc>https://banguklinika.lt/lv/ipasi-piedavajumi</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

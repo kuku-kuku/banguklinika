@@ -109,6 +109,7 @@ import BernuProfilaktiskaParbaudeLv from './pages/lv/BernuProfilaktiskaParbaudeL
 import BernuMutesHigienaLv from './pages/lv/BernuMutesHigienaLv'
 import RentgenaIzmeklejumiLv from './pages/lv/RentgenaIzmeklejumiLv'
 import MusuDarbiLv from './pages/lv/MusuDarbiLv'
+import SikdatnuPolitikaLv from './pages/lv/SikdatnuPolitikaLv'
 import RakstiLv from './pages/lv/RakstiLv'
 import RakstsLv from './pages/lv/RakstsLv'
 import { LangProvider } from './context/LanguageContext'
@@ -257,6 +258,7 @@ export default function App() {
             <Route path="pakalpojumi/bernu-mutes-higiena" element={<BernuMutesHigienaLv />} />
             <Route path="pakalpojumi/rentgena-izmeklejumi" element={<RentgenaIzmeklejumiLv />} />
             <Route path="musu-darbi" element={<MusuDarbiLv />} />
+            <Route path="sikdatnu-politika" element={<SikdatnuPolitikaLv />} />
             <Route path="ipasi-piedavajumi" element={<IpasiPiedavajumiLv />} />
             <Route path="raksti" element={<RakstiLv />} />
             <Route path="raksti/:slug" element={<RakstsLv />} />

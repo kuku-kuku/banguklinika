@@ -25,6 +25,7 @@ export const ROUTE_MAP_LT_TO_LV: Record<string, string> = {
   '/kainos':                             '/lv/cenas',
   '/kontaktai':                          '/lv/kontakti',
   '/ypatingi-pasiulymai':               '/lv/ipasi-piedavajumi',
+  '/slapuku-politika':                  '/lv/sikdatnu-politika',
 }
 
 export const ROUTE_MAP_LV_TO_LT: Record<string, string> = Object.fromEntries(

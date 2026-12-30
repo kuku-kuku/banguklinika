@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import AnimatedSection from '../components/AnimatedSection'
 import SEO from '../components/SEO'
 import { CLINIC } from '../data/clinic'
+import { SITE_URL } from '../i18n/lv'
 
 type Cookie = { name: string; provider: string; purpose: string; duration: string }
 
@@ -33,7 +34,7 @@ const GROUPS: { title: string; description: string; cookies: Cookie[] }[] = [
   },
 ]
 
-function openCookieSettings() {
+export function openCookieSettings() {
   const w = window as Window & { revisitCkyConsent?: () => void }
   if (typeof w.revisitCkyConsent === 'function') w.revisitCkyConsent()
   else document.querySelector<HTMLElement>('.cky-btn-revisit')?.click()
@@ -55,6 +56,11 @@ export default function SlapukuPolitika() {
         title="Slapukų politika | Bangų klinika"
         description="Kokius slapukus naudoja Bangų klinikos svetainė, kam jie skirti, kiek laiko galioja ir kaip pakeisti savo pasirinkimą."
         canonical="https://www.banguklinika.lt/slapuku-politika/"
+        alternates={[
+          { lang: 'lt', url: `${SITE_URL}/slapuku-politika` },
+          { lang: 'lv', url: `${SITE_URL}/lv/sikdatnu-politika` },
+          { lang: 'x-default', url: `${SITE_URL}/slapuku-politika` },
+        ]}
       />
 
       <div className="container-narrow py-16 sm:py-24">
