@@ -6,6 +6,7 @@ import { TableOfContents } from '../../components/TableOfContents'
 import { useRef } from 'react'
 import ReviewsCarousel from '../../components/ReviewsCarousel'
 import { SITE_URL } from '../../i18n/lv'
+import RelatedServices from '../../components/RelatedServices'
 
 const container = {
   hidden: { opacity: 0, y: 10 },
@@ -199,7 +200,7 @@ export default function ZobuFluoresanaLv() {
                   </Link>
                 </div>
                 <div className="relative bg-sky-50">                  <img
-                    src="/team/Jonas-light%20LV.jpg"
+                    src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                   loading="lazy"
@@ -447,6 +448,11 @@ export default function ZobuFluoresanaLv() {
               </Link>
             </div>
           </motion.div>
+          {/* ═══════════════════════════════════════════════════════════════
+              SAISTĪTIE / CITI PAKALPOJUMI
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
+
         </div>
       </motion.div>
     </AnimatedSection>

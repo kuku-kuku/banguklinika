@@ -5,6 +5,7 @@ import SEO from '../components/SEO'
 import { TableOfContents } from '../components/TableOfContents'
 import { useRef } from 'react'
 import ReviewsCarousel from '../components/ReviewsCarousel'
+import RelatedServices from '../components/RelatedServices'
 
 // Animacijų nustatymai
 const container = {
@@ -133,7 +134,7 @@ export default function RentgenologiniaiTyrimai() {
                     <div className="divide-y divide-slate-100">
                       {[
                         ['Panoraminė rentgeno nuotrauka', '30 €'],
-                        ['Kompiuterinė tomografo nuotrauka (3D)', '80 €'],
+                        ['Kompiuterinė tomografo nuotrauka (3D)', '60 – 100 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
                           <span className="text-slate-600 text-sm">{name}</span>
@@ -196,7 +197,7 @@ export default function RentgenologiniaiTyrimai() {
                 {/* Right: doctor photo */}
                 <div className="relative bg-sky-50">
                   <img
-                    src="/team/Jonas-light.jpg"
+                    src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                   loading="lazy"
@@ -512,6 +513,11 @@ export default function RentgenologiniaiTyrimai() {
             </div>
           </motion.div>
 
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SUSIJUSIOS / KITOS PASLAUGOS
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>

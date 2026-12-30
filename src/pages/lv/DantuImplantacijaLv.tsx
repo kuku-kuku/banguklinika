@@ -6,6 +6,7 @@ import { TableOfContents } from '../../components/TableOfContents'
 import { useRef } from 'react'
 import { SITE_URL } from '../../i18n/lv'
 import ReviewsCarousel from '../../components/ReviewsCarousel'
+import RelatedServices from '../../components/RelatedServices'
 
 const tocSections = [
   { id: 'cenas', label: 'Implanti un cenas' },
@@ -285,10 +286,10 @@ export default function DantuImplantacijaLv() {
                     {
                       brand: 'Neodent',
                       items: [
-                        ['Neodent standarta balsts', '100 €'],
+                        ['Neodent standarta balsts', '130 €'],
                         ['Neodent dzīšanas galviņa', '80 €'],
                         ['Nospiedumi', '150 €'],
-                        ['Cirkonija keramikas kronis', '450 €'],
+                        ['Cirkonija keramikas kronis', '480 €'],
                       ],
                     },
                     {
@@ -297,7 +298,7 @@ export default function DantuImplantacijaLv() {
                         ['Straumann standarta balsts', '200 €'],
                         ['Straumann dzīšanas galviņa', '100 €'],
                         ['Nospiedumi', '150 €'],
-                        ['Cirkonija keramikas kronis', '450 €'],
+                        ['Cirkonija keramikas kronis', '480 €'],
                       ],
                     },
                   ].map((group, i) => (
@@ -1250,6 +1251,11 @@ export default function DantuImplantacijaLv() {
               </div>
             </div>
           </motion.section>
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SAISTĪTIE / CITI PAKALPOJUMI
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>

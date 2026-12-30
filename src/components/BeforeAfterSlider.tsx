@@ -6,6 +6,7 @@ type BeforeAfterSliderProps = {
   beforeAlt?: string
   afterAlt?: string
   className?: string
+  heightClass?: string
 }
 
 export default function BeforeAfterSlider({
@@ -14,8 +15,22 @@ export default function BeforeAfterSlider({
   beforeAlt = 'Prieš procedūrą',
   afterAlt = 'Po procedūros',
   className = '',
+  heightClass = 'h-[220px] sm:h-[250px] lg:h-[280px]',
 }: BeforeAfterSliderProps) {
   const [sliderX, setSliderX] = useState(50)
+  const [missing, setMissing] = useState(false)
+
+  if (missing) {
+    return (
+      <div
+        className={`relative w-full overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 ${className}`}
+      >
+        <div className={`flex w-full items-center justify-center text-sm text-slate-400 ${heightClass}`}>
+          Nuotrauka ruošiama
+        </div>
+      </div>
+    )
+  }
 
   const updateSlider = (clientX: number, rect: DOMRect) => {
     const x = ((clientX - rect.left) / rect.width) * 100
@@ -27,7 +42,7 @@ export default function BeforeAfterSlider({
       className={`relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm select-none ${className}`}
     >
       <div
-        className="relative w-full h-[220px] sm:h-[250px] lg:h-[280px]"
+        className={`relative w-full ${heightClass}`}
         onMouseMove={(e) => {
           if (e.buttons !== 1) return
           updateSlider(e.clientX, e.currentTarget.getBoundingClientRect())
@@ -41,6 +56,8 @@ export default function BeforeAfterSlider({
         <img
           src={afterSrc}
           alt={afterAlt}
+          loading="lazy"
+          onError={() => setMissing(true)}
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
           draggable={false}
         />
@@ -55,6 +72,8 @@ export default function BeforeAfterSlider({
           <img
             src={beforeSrc}
             alt={beforeAlt}
+            loading="lazy"
+            onError={() => setMissing(true)}
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             draggable={false}
           />

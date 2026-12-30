@@ -5,6 +5,7 @@ import AnimatedSection from '../components/AnimatedSection'
 import SEO from '../components/SEO'
 import { TableOfContents } from '../components/TableOfContents'
 import ReviewsCarousel from '../components/ReviewsCarousel'
+import RelatedServices from '../components/RelatedServices'
 
 const container = {
   hidden: { opacity: 0, y: 10 },
@@ -227,7 +228,7 @@ export default function DantuBalinimasSuLempa() {
                 </div>
                 <div className="relative bg-sky-50">
                   <img
-                    src="/team/Jonas-light.jpg"
+                    src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                     loading="lazy"
@@ -443,6 +444,11 @@ export default function DantuBalinimasSuLempa() {
               </Link>
             </div>
           </motion.div>
+          {/* ═══════════════════════════════════════════════════════════════
+              SUSIJUSIOS / KITOS PASLAUGOS
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
+
         </div>
       </motion.div>
     </AnimatedSection>

@@ -391,7 +391,7 @@ export default function StraipsnisPage() {
                     Pirminė konsultacija nemokama
                   </h3>
                   <p className="text-sm text-slate-500 leading-relaxed mb-5">
-                    Turite klausimų? Mūsų gydytojai įvertins situaciją ir pasiūlys tinkamiausią sprendimą.
+                    Jei gydymą tęsiate mūsų klinikoje, konsultacija nekainuoja. Gydytojai įvertins situaciją ir pasiūlys tinkamiausią sprendimą.
                   </p>
                   <a
                     href={`tel:${CLINIC.phone}`}

@@ -1,5 +1,7 @@
 export const CLINIC = {
   name: "Bangų Odontologijos Klinika",
+  legalName: "UAB „Bangų klinika“",
+  legalCode: "301533381",
   phone: "+37067191399",
   email: "info@banguklinika.lt",
   address: "Bangų g. 7-3, Klaipėda",

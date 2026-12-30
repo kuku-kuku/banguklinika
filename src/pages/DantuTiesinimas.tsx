@@ -5,6 +5,7 @@ import SEO from '../components/SEO'
 import { TableOfContents } from '../components/TableOfContents'
 import { useRef } from 'react'
 import ReviewsCarousel from '../components/ReviewsCarousel'
+import RelatedServices from '../components/RelatedServices'
 
 // Animacijų nustatymai
 const container = {
@@ -218,7 +219,7 @@ export default function DantuTiesinimas() {
                 {/* Right: doctor photo */}
                 <div className="relative bg-sky-50">
                   <img
-                    src="/team/Jonas-light.jpg"
+                    src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                   loading="lazy"
@@ -553,6 +554,11 @@ export default function DantuTiesinimas() {
               </div>
             </div>
           </motion.section>
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SUSIJUSIOS / KITOS PASLAUGOS
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>

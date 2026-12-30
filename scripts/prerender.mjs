@@ -133,7 +133,7 @@ const pages = [
   },
   {
     route: "/paslaugos/dantu-taisymas-gydymas",
-    title: "Dantų gydymas, taisymas (tvarkymas) Klaipėdoje nuo 40€ | Bangų klinika",
+    title: "Terapinis dantų gydymas (plombavimas, karieso taisymas, tvarkymas) Klaipėdoje nuo 40€ | Bangų klinika",
     description: "Dantų gydymas☑️tvarkymas☑️Klaipėdoje esant skausmui ar kitiems dantų pažeidimams. Laiku pašalinkite skausmą ir išsaugokite natūralius dantis. Registruokitės⏩Bangų klinikoje.",
     schema: serviceSchema("Dantų gydymas Klaipėdoje", "Dantų gydymas", "Dantų gydymo paslauga teikiama Bangų odontologijos klinikoje Klaipėdoje. Klinikoje atliekamas dantų taisymas ir gydymas pacientams Klaipėdos mieste.", `${SITE_ORIGIN}/paslaugos/dantu-taisymas-gydymas/`),
   },
@@ -145,7 +145,7 @@ const pages = [
   },
   {
     route: "/paslaugos/dantu-protezavimas",
-    title: "Dantų protezavimas Klaipėdoje - Dantų protezai nuo 350€ | Bangų klinika",
+    title: "Dantų protezavimas Klaipėdoje - kainos nuo 350€ | Bangų klinika",
     description: "Dantų protezavimas Klaipėdoje – prieinama kaina☑️patikimi sprendimai☑️prarastiems ar pažeistiems dantims atkurti. Sužinokite gydymo galimybes⏩Bangų klinikoje jau dabar.",
     schema: serviceSchema("Dantų protezavimas Klaipėdoje", "Dantų protezavimas", "Dantų protezavimo paslauga teikiama Bangų odontologijos klinikoje Klaipėdoje. Paslauga skirta pacientams, norintiems atkurti dantų funkciją ir estetiką Klaipėdos mieste.", `${SITE_ORIGIN}/paslaugos/dantu-protezavimas/`),
   },
@@ -539,9 +539,39 @@ const pages = [
   { route: "/lv/raksti/ko-darit-kad-sap-gudribas-zobs",      title: "Ko darīt, kad sāp gudrības zobs? | Bangų klinika",                  description: "Gudrības zobu sāpes ir viens no biežākajiem iemesliem, kāpēc pacienti steidzas pie zobārsta. Kā rīkoties un kad nepieciešama izraušana?" },
   { route: "/lv/raksti/ko-darit-kad-sap-zobs",               title: "Ko darīt, kad sāp zobs? | Bangų klinika",                           description: "Zoba sāpes bieži pārsteidz negaidīti. Kā rīkoties, kad nepieciešama neatliekamā palīdzība un ko darīt nedēļas nogalē?" },
   {
+    route: "/lv/privatuma-politika",
+    title: "Privātuma politika | Bangų klinika",
+    description: "Kā Bangų klīnika apstrādā pacientu un vietnes apmeklētāju personas datus: nolūki, glabāšanas termiņi, saņēmēji un jūsu tiesības.",
+  },
+  {
+    route: "/lv/noteikumi",
+    title: "Klīnikas iekšējās kārtības noteikumi | Bangų klinika",
+    description: "Bangų klīnikas iekšējās kārtības noteikumi: pieraksts un vizītes atcelšana, pacientu tiesības un pienākumi, norēķini, garantija, dokumenti un sūdzības.",
+  },
+  {
+    route: "/lv/sikdatnu-politika",
+    title: "Sīkdatņu politika | Bangų klinika",
+    description: "Kādas sīkdatnes izmanto Bangų klīnikas vietne, kam tās paredzētas, cik ilgi tās ir derīgas un kā mainīt savu izvēli.",
+  },
+  {
     route: "/lv/ipasi-piedavajumi",
     title: "Īpašie piedāvājumi | Bangų klinika Klaipēdā",
     description: "Aktuālie Bangų klīnikas piedāvājumi un akcijas zobārstniecības pakalpojumiem.",
+  },
+  {
+    route: "/privatumo-politika",
+    title: "Privatumo politika | Bangų klinika",
+    description: "Kaip Bangų klinika tvarko pacientų ir svetainės lankytojų asmens duomenis: tikslai, saugojimo terminai, gavėjai ir jūsų teisės.",
+  },
+  {
+    route: "/taisykles",
+    title: "Klinikos vidaus tvarkos taisyklės | Bangų klinika",
+    description: "Bangų klinikos vidaus tvarkos taisyklės: registracija ir vizito atšaukimas, pacientų teisės ir pareigos, atsiskaitymas, garantija, dokumentai ir skundai.",
+  },
+  {
+    route: "/slapuku-politika",
+    title: "Slapukų politika | Bangų klinika",
+    description: "Kokius slapukus naudoja Bangų klinikos svetainė, kam jie skirti, kiek laiko galioja ir kaip pakeisti savo pasirinkimą.",
   },
   {
     route: "/draugai",
@@ -660,7 +690,7 @@ function injectRouteHints(html, hint, route) {
   return html.replace("</head>", `${tags}</head>`);
 }
 
-function injectHead(html, { route, title, description, schema }) {
+function injectHead(html, { route, title, description, schema }, alternates) {
   const url = SITE_ORIGIN + normalizeRoute(route);
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
@@ -676,6 +706,17 @@ function injectHead(html, { route, title, description, schema }) {
     /<link\s+rel=["']canonical["']\s+href=["'][\s\S]*?["']\s*\/?>/i,
     `<link rel="canonical" href="${escapeHtml(url)}" />`
   );
+
+  const lang = /^\/lv(\/|$)/.test(route) ? "lv" : "lt";
+  html = html.replace(/<html\b[^>]*>/i, `<html lang="${lang}">`);
+
+  // data-rh – kad naršyklėje šias žymas perimtų react-helmet-async ir jos nesidubliuotų
+  if (alternates) {
+    const links = alternates
+      .map((a) => `<link data-rh="true" rel="alternate" hreflang="${a.lang}" href="${escapeHtml(a.url)}" />`)
+      .join("\n");
+    html = html.replace("</head>", `${links}\n</head>`);
+  }
 
   if (schema) {
     html = upsertTag(
@@ -698,7 +739,7 @@ async function run() {
     throw new Error(`Nerandu ${serverEntryPath}. Pirma paleisk vite build --ssr.`);
   }
 
-  const { render, LT_ROUTES, LV_ROUTES } = await import(pathToFileURL(serverEntryPath).href);
+  const { render, getAlternates, LT_ROUTES, LV_ROUTES } = await import(pathToFileURL(serverEntryPath).href);
   const routeChunks = buildRouteChunkMap(LT_ROUTES ?? [], LV_ROUTES ?? []);
 
   const template = fs.readFileSync(templatePath, "utf8");
@@ -730,7 +771,7 @@ async function run() {
 
       let output = template;
       output = output.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
-      output = injectHead(output, page);
+      output = injectHead(output, page, getAlternates(page.route));
       output = injectRouteHints(output, routeChunks.get(route), route);
 
       writeFileForRoute(page.route, output);
@@ -740,7 +781,7 @@ async function run() {
       console.error(`[prerender] ✗ KLAIDA ${route}:`, err.message);
       // Jei render nepavyko – įrašom tuščią template su teisingais meta tagais
       let fallback = template;
-      fallback = injectHead(fallback, page);
+      fallback = injectHead(fallback, page, getAlternates(page.route));
       writeFileForRoute(page.route, fallback);
       errors++;
     }

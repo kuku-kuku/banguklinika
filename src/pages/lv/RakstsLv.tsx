@@ -389,7 +389,7 @@ export default function RakstsLv() {
                     Sākotnējā konsultācija ir bezmaksas
                   </h3>
                   <p className="text-sm text-slate-500 leading-relaxed mb-5">
-                    Ir jautājumi? Mūsu ārsti novērtēs situāciju un piedāvās piemērotāko risinājumu.
+                    Ja turpināt ārstēšanu mūsu klīnikā, konsultācija ir bez maksas. Ārsti novērtēs situāciju un piedāvās piemērotāko risinājumu.
                   </p>
                   <a
                     href={`tel:${CLINIC.phone}`}

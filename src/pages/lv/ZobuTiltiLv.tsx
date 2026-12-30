@@ -6,6 +6,7 @@ import { TableOfContents } from '../../components/TableOfContents'
 import { useRef } from 'react'
 import ReviewsCarousel from '../../components/ReviewsCarousel'
 import { SITE_URL } from '../../i18n/lv'
+import RelatedServices from '../../components/RelatedServices'
 
 const container = {
   hidden: { opacity: 0, y: 10 },
@@ -138,8 +139,8 @@ export default function ZobuTiltiLv() {
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Zobu tiltu vienību cenas</h3>
                     <div className="divide-y divide-slate-100">
                       {[
-                        ['Viena vienība uz zoba', '400 €'],
-                        ['Viena vienība uz implanta', '450 €'],
+                        ['Viena vienība uz zoba', '430 €'],
+                        ['Viena vienība uz implanta', '480 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
                           <span className="text-slate-600 text-sm">{name}</span>
@@ -202,7 +203,7 @@ export default function ZobuTiltiLv() {
                 </div>
                 {/* Right: doctor photo */}
                 <div className="relative bg-sky-50">                  <img
-                    src="/team/Jonas-light%20LV.jpg"
+                    src="/team/Donatas_light%20LV.jpg"
                     alt="Bangų zobārstniecības klīnikas ārsts"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                   loading="lazy"
@@ -574,6 +575,11 @@ export default function ZobuTiltiLv() {
             </div>
           </motion.div>
 
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SAISTĪTIE / CITI PAKALPOJUMI
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>

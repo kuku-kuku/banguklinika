@@ -5,6 +5,8 @@ import SEO from '../components/SEO'
 import { TableOfContents } from '../components/TableOfContents'
 import { useRef } from 'react'
 import ReviewsCarousel from '../components/ReviewsCarousel'
+import RelatedServices from '../components/RelatedServices'
+import BeforeAfterSlider from '../components/BeforeAfterSlider'
 
 // Animacijų nustatymai
 const container = {
@@ -48,10 +50,45 @@ function StarIcon() {
   )
 }
 
+// Prieš / po atvejai. Nuotraukos: public/estetinis-plombavimas/<slug>-pries.webp ir <slug>-po.webp
+const cases = [
+  {
+    slug: 'nudile-krastai',
+    title: 'Nudilę dantų kraštai',
+    desc: 'Nudilus kandamiesiems kraštams, dantys gali atrodyti trumpesni, pasikeisti jų forma. Kompozitine medžiaga galima atkurti prarastus audinius.',
+  },
+  {
+    slug: 'nuskiles-kampas',
+    title: 'Nuskilęs danties kampas',
+    desc: 'Net ir nedidelis nuskilimas gali pakeisti danties formą ir bendrą šypsenos vaizdą. Plombuojant galima atkurti prarastą danties dalį, jo formą ir kraštą, priderinant kompozitinės medžiagos spalvą prie natūralaus danties.',
+  },
+  {
+    slug: 'nevienodo-ilgio',
+    title: 'Nevienodo ilgio priekiniai dantys',
+    desc: 'Kai priekiniai dantys skiriasi ilgiu, jų kandamieji kraštai gali sudaryti nelygią šypsenos liniją. Estetiniu plombavimu galima pakoreguoti dantų ilgį ir kraštus, atsižvelgiant į natūralią dantų formą bei sąkandį.',
+  },
+  {
+    slug: 'tarpai',
+    title: 'Tarpai tarp dantų',
+    desc: 'Kai kuriais atvejais nedidelius tarpdančių tarpus galima sumažinti kompozitine medžiaga, koreguojant dantų formą ir proporcijas.',
+  },
+  {
+    slug: 'po-ortodontinio',
+    title: 'Formos korekcijos po ortodontinio gydymo',
+    desc: 'Po ortodontinio gydymo dantų padėtis gali būti taisyklinga, tačiau jų forma, ilgis ar kandamieji kraštai vis dar gali būti nevienodi. Estetinio dantų plombavimo metu galima koreguoti ir atkurti dantų formą bei proporcijas.',
+  },
+  {
+    slug: 'harmonija',
+    title: 'Tiesūs dantys, bet trūksta harmonijos',
+    desc: 'Kartais dantų padėtis yra taisyklinga, tačiau jų forma, ilgis ar proporcijos tarpusavyje nedera. Tokiais atvejais estetiniu plombavimu galima koreguoti dantų formą ir proporcijas, siekiant vientisesnio šypsenos vaizdo.',
+  },
+]
+
 const tocSections = [
   { id: 'kainos', label: 'Kainos' },
   { id: 'kas-yra', label: 'Kas yra estetinis plombavimas?' },
   { id: 'problemos', label: 'Kokias problemas sprendžia?' },
+  { id: 'atvejai', label: 'Atvejai prieš / po' },
   { id: 'procesas', label: 'Kaip atliekamas?' },
   { id: 'privalumai', label: 'Privalumai' },
   { id: 'rezultato-trukme', label: 'Rezultato trukmė' },
@@ -287,6 +324,45 @@ export default function EstetinisPlombavimas() {
             </div>
           </motion.section>
 
+          {/* ═══════════════════════════════════════════════════════════════
+              ATVEJAI PRIEŠ / PO
+          ══════════════════════════════════════════════════════════════════ */}
+          <motion.section id="atvejai" className={sectionWrap} variants={item}>
+            <div className="rounded-3xl overflow-hidden border border-sky-200/40" style={{ backgroundColor: SL }}>
+              <div className="p-7 sm:p-10 lg:p-12">
+                <div className="text-center mb-10 lg:mb-14">
+                  <h2 className="text-3xl font-extrabold tracking-tight mb-3" style={{ color: P }}>
+                    Keli dažniausi atvejai, kada gali būti atliekamas estetinis plombavimas
+                  </h2>
+                  <div className="h-1.5 w-20 mx-auto rounded-full" style={{ backgroundColor: S }} />
+                  <p className="text-slate-500 text-sm mt-4">Patraukite slankiklį ir palyginkite rezultatą prieš ir po procedūros.</p>
+                </div>
+
+                <div className="space-y-12 lg:space-y-16">
+                  {cases.map((c, i) => (
+                    <div key={c.slug} className="grid md:grid-cols-2 gap-6 md:gap-10 lg:gap-14 items-center">
+                      <div className={i % 2 === 1 ? 'md:order-2' : ''}>
+                        <BeforeAfterSlider
+                          beforeSrc={`/estetinis-plombavimas/${c.slug}-pries.webp`}
+                          afterSrc={`/estetinis-plombavimas/${c.slug}-po.webp`}
+                          beforeAlt={`${c.title} – prieš estetinį plombavimą`}
+                          afterAlt={`${c.title} – po estetinio plombavimo`}
+                          heightClass="aspect-[3/2]"
+                        />
+                      </div>
+                      <div className={i % 2 === 1 ? 'md:order-1' : ''}>
+                        <h3 className="text-2xl sm:text-[1.75rem] font-bold tracking-tight mb-3" style={{ color: P }}>
+                          {c.title}
+                        </h3>
+                        <p className="text-slate-600 leading-relaxed">{c.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.section>
+
           {/* PROCESAS */}
           <motion.section id="procesas" className={sectionWrap} variants={item}>
             <div className={whiteCard}>
@@ -505,6 +581,11 @@ export default function EstetinisPlombavimas() {
             </div>
           </motion.div>
 
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SUSIJUSIOS / KITOS PASLAUGOS
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>

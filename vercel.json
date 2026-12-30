@@ -206,6 +206,181 @@
     },
 
     {
+      "source": "/lt/paslaugos/odontologas-sestadieni-skubi-pagalba",
+      "destination": "/paslaugos/skubi-pagalba/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/odontologas-sestadieni-skubi-pagalba/",
+      "destination": "/paslaugos/skubi-pagalba/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos",
+      "destination": "/paslaugos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/",
+      "destination": "/paslaugos/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/burnos-higiena-klaipeda",
+      "destination": "/paslaugos/burnos-higiena/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/burnos-higiena-klaipeda/",
+      "destination": "/paslaugos/burnos-higiena/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/dantu-balinimas-klaipeda",
+      "destination": "/paslaugos/dantu-balinimas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/dantu-balinimas-klaipeda/",
+      "destination": "/paslaugos/dantu-balinimas/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/estetinis-plombavimas-klaipeda",
+      "destination": "/paslaugos/estetinis-plombavimas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/estetinis-plombavimas-klaipeda/",
+      "destination": "/paslaugos/estetinis-plombavimas/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/dantu-implantai",
+      "destination": "/paslaugos/dantu-implantacija/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/dantu-implantai/",
+      "destination": "/paslaugos/dantu-implantacija/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/dantu-protezavimas",
+      "destination": "/paslaugos/dantu-protezavimas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/dantu-protezavimas/",
+      "destination": "/paslaugos/dantu-protezavimas/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/kompensuojamas-dantu-protezavimas",
+      "destination": "/paslaugos/kompensacija-protezavimui/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/kompensuojamas-dantu-protezavimas/",
+      "destination": "/paslaugos/kompensacija-protezavimui/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/burnos-chirurgija",
+      "destination": "/paslaugos/burnos-chirurgija/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/burnos-chirurgija/",
+      "destination": "/paslaugos/burnos-chirurgija/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/endodontinis-gydymas",
+      "destination": "/paslaugos/endodontinis-gydymas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/endodontinis-gydymas/",
+      "destination": "/paslaugos/endodontinis-gydymas/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/paslaugos/dantu-gydymas-klaipeda",
+      "destination": "/paslaugos/dantu-taisymas-gydymas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/paslaugos/dantu-gydymas-klaipeda/",
+      "destination": "/paslaugos/dantu-taisymas-gydymas/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/ypatingi-pasiulymai",
+      "destination": "/ypatingi-pasiulymai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/ypatingi-pasiulymai/",
+      "destination": "/ypatingi-pasiulymai/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/akcijos",
+      "destination": "/ypatingi-pasiulymai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/akcijos/",
+      "destination": "/ypatingi-pasiulymai/",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/registracija",
+      "destination": "/kontaktai/#registracija",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/registracija/",
+      "destination": "/kontaktai/#registracija",
+      "statusCode": 301
+    },
+
+    {
+      "source": "/lt/privatumo-politika",
+      "destination": "/privatumo-politika/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/privatumo-politika/",
+      "destination": "/privatumo-politika/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/taisykles",
+      "destination": "/taisykles/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lt/taisykles/",
+      "destination": "/taisykles/",
+      "statusCode": 301
+    },
+
+    {
       "source": "/lt/:path*",
       "destination": "/",
       "permanent": true

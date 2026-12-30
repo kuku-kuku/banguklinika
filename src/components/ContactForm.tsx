@@ -120,6 +120,11 @@ export default function ContactForm() {
               <textarea id="cf-message" name="message" required value={message} onChange={e=>setMessage(e.target.value)} rows={4} className={`${field} resize-none`} placeholder="Trumpai aprašykite poreikį..." />
             </div>
 
+            <p className="text-small text-[var(--text-mute)]">
+              Pateiktus duomenis naudosime jūsų užklausai atsakyti ir vizitui suderinti. Plačiau –{' '}
+              <a href="/privatumo-politika/" className="underline underline-offset-2">Privatumo politikoje</a>.
+            </p>
+
             <div className="flex flex-wrap items-center gap-4">
               <button className="btn-ink" type="submit" disabled={status==="loading"} aria-busy={status==="loading"}>
                 {status === "loading" ? "Siunčiama..." : "Siųsti užklausą"}

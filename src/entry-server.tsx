@@ -8,6 +8,7 @@ import App from './App'
 /* Re-exported so scripts/prerender.mjs can map each route to its page module
    and emit the matching modulepreload + __ROUTE_MOD__ hint. */
 export { LT_ROUTES, LV_ROUTES } from './routes/manifest'
+export { getAlternates } from './i18n/lv'
 
 export function render(url: string) {
   const helmetContext: { helmet?: any } = {}

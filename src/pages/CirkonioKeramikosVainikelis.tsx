@@ -5,6 +5,7 @@ import SEO from '../components/SEO'
 import { TableOfContents } from '../components/TableOfContents'
 import { useRef } from 'react'
 import ReviewsCarousel from '../components/ReviewsCarousel'
+import RelatedServices from '../components/RelatedServices'
 
 // Animacijų nustatymai
 const container = {
@@ -134,8 +135,8 @@ export default function CirkonioKeramikosVainikelis() {
                     <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Cirkonio keramikos vainikėlis</h3>
                     <div className="divide-y divide-slate-100">
                       {[
-                        ['Vainikėlis ant danties', '400 €'],
-                        ['Vainikėlis ant implanto', '450 €'],
+                        ['Vainikėlis ant danties', '430 €'],
+                        ['Vainikėlis ant implanto', '480 €'],
                       ].map(([name, price], i) => (
                         <div key={i} className="flex justify-between items-center py-2.5">
                           <span className="text-slate-600 text-sm">{name}</span>
@@ -196,7 +197,7 @@ export default function CirkonioKeramikosVainikelis() {
                 {/* Right: doctor photo */}
                 <div className="relative bg-sky-50">
                   <img
-                    src="/team/Jonas-light.jpg"
+                    src="/team/Donatas_light.jpg"
                     alt="Bangų odontologijos klinikos gydytojas"
                     className="w-full lg:absolute lg:inset-0 lg:h-full object-contain"
                   loading="lazy"
@@ -495,6 +496,11 @@ export default function CirkonioKeramikosVainikelis() {
             </div>
           </motion.div>
 
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SUSIJUSIOS / KITOS PASLAUGOS
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>

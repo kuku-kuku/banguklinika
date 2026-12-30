@@ -1,5 +1,7 @@
 /** Latvian (lv) translations — banguklinika.lt/lv/ */
 
+import { SERVICE_TREE_LV } from '../data/serviceTree'
+
 export const SITE_URL = 'https://banguklinika.lt'
 
 /** Route map: LT path → LV path (and reverse) */
@@ -23,11 +25,67 @@ export const ROUTE_MAP_LT_TO_LV: Record<string, string> = {
   '/kainos':                             '/lv/cenas',
   '/kontaktai':                          '/lv/kontakti',
   '/ypatingi-pasiulymai':               '/lv/ipasi-piedavajumi',
+  '/slapuku-politika':                  '/lv/sikdatnu-politika',
+  '/privatumo-politika':                '/lv/privatuma-politika',
+  '/taisykles':                         '/lv/noteikumi',
+  '/paslaugos/pulinio-atverimas': '/lv/pakalpojumi/abscesa-atversana',
+  '/paslaugos/gydymas-icon-sistema': '/lv/pakalpojumi/arstesana-icon-sistema',
+  '/paslaugos/dantu-higiena-vaikams': '/lv/pakalpojumi/bernu-mutes-higiena',
+  '/paslaugos/vaiku-profilaktinis-patikrinimas': '/lv/pakalpojumi/bernu-profilaktiska-parbaude',
+  '/paslaugos/bruksizmo-dantu-kapa': '/lv/pakalpojumi/bruksisma-kapa',
+  '/paslaugos/cirkonio-keramikos-vainikelis': '/lv/pakalpojumi/cirkonija-keramikas-kronitis',
+  '/paslaugos/protiniu-dantu-salinimas': '/lv/pakalpojumi/gudribas-zobu-izvilksana',
+  '/paslaugos/isimami-protezai': '/lv/pakalpojumi/iznemamas-protezes',
+  '/paslaugos/dantu-mikroprotezavimas': '/lv/pakalpojumi/mikroprotezesana',
+  '/musu-darbai': '/lv/musu-darbi',
+  '/paslaugos/skubi-pagalba': '/lv/pakalpojumi/neatliekama-palidziba',
+  '/paslaugos': '/lv/pakalpojumi',
+  '/paslaugos/kompensacija-protezavimui': '/lv/pakalpojumi/protezesanas-kompensacija',
+  '/paslaugos/rentgenologiniai-tyrimai': '/lv/pakalpojumi/rentgena-izmeklejumi',
+  '/paslaugos/sinuso-pakelimas': '/lv/pakalpojumi/sinusa-pacelsana',
+  '/paslaugos/dantenu-uzdegimas-gingivitas': '/lv/pakalpojumi/smaganu-iekaisums-gingivits',
+  '/paslaugos/straumann-dantu-implantai': '/lv/pakalpojumi/straumann-implanti',
+  '/paslaugos/terapinis-dantu-gydymas': '/lv/pakalpojumi/terapeitiska-arstesana',
+  '/paslaugos/vienmomente-implantacija': '/lv/pakalpojumi/tulitejas-implantacija',
+  '/paslaugos/dantu-balinimo-kapos': '/lv/pakalpojumi/zobu-balinesanas-kapas',
+  '/paslaugos/dantu-fluoravimas': '/lv/pakalpojumi/zobu-fluoresana',
+  '/paslaugos/dantu-karunieles': '/lv/pakalpojumi/zobu-kroniti',
+  '/paslaugos/dantu-tiltai': '/lv/pakalpojumi/zobu-tilti',
+  '/paslaugos/dantu-uzklotai': '/lv/pakalpojumi/zobu-uzlikas',
+  '/paslaugos/zandikaulio-kaulo-priauginimas': '/lv/pakalpojumi/zoklakaula-augmentacija',
+  '/straipsniai': '/lv/raksti',
 }
 
 export const ROUTE_MAP_LV_TO_LT: Record<string, string> = Object.fromEntries(
   Object.entries(ROUTE_MAP_LT_TO_LV).map(([lt, lv]) => [lv, lt])
 )
+
+/** Adresai svetainėje baigiasi „/“, o žemėlapio raktai – ne. */
+const stripSlash = (path: string) => path.replace(/\/+$/, '') || '/'
+
+const absoluteUrl = (path: string) =>
+  `https://www.banguklinika.lt${path === '/' ? '/' : `${path}/`}`
+
+/** Tas pats puslapis kita kalba arba tos kalbos pradžia, jei atitikmens nėra */
+export function getAltPath(pathname: string): string {
+  const path = stripSlash(pathname)
+  return path === '/lv' || path.startsWith('/lv/')
+    ? ROUTE_MAP_LV_TO_LT[path] ?? '/'
+    : ROUTE_MAP_LT_TO_LV[path] ?? '/lv'
+}
+
+/** hreflang nuorodos puslapiui; undefined, jei jis neturi atitikmens kita kalba */
+export function getAlternates(pathname: string): { lang: string; url: string }[] | undefined {
+  const path = stripSlash(pathname)
+  const lt = ROUTE_MAP_LV_TO_LT[path] ?? path
+  const lv = ROUTE_MAP_LT_TO_LV[lt]
+  if (!lv) return undefined
+  return [
+    { lang: 'lt', url: absoluteUrl(lt) },
+    { lang: 'lv', url: absoluteUrl(lv) },
+    { lang: 'x-default', url: absoluteUrl(lt) },
+  ]
+}
 
 /** Navbar labels in Latvian */
 export const navLv = [
@@ -37,80 +95,7 @@ export const navLv = [
     to: '/lv/pakalpojumi',
     label: 'Pakalpojumi',
     dropdown: [
-      { to: '/lv/pakalpojumi/neatliekama-palidziba', label: 'Neatliekamā palīdzība' },
-      {
-        to: '/lv/pakalpojumi/zobu-implantacija', label: 'Zobu implantācija',
-        children: [
-          { to: '/lv/pakalpojumi/tulitejas-implantacija', label: 'Tūlītējā implantācija' },
-          { to: '/lv/pakalpojumi/straumann-implanti',     label: 'STRAUMANN zobu implanti' },
-          { to: '/lv/pakalpojumi/visi-zobi-uz-4-implantiem', label: 'Visi zobi uz 4 implantiem (All-on-4)' },
-        ],
-      },
-      {
-        to: '/lv/pakalpojumi/zobu-protezesana', label: 'Zobu protezēšana',
-        children: [
-          { to: '/lv/pakalpojumi/zobu-kroniti',                  label: 'Zobu kronīši' },
-          { to: '/lv/pakalpojumi/cirkonija-keramikas-kronitis',  label: 'Cirkonija keramikas kronītis' },
-          { to: '/lv/pakalpojumi/zobu-tilti',                    label: 'Zobu tilti' },
-          { to: '/lv/pakalpojumi/mikroprotezesana',              label: 'Zobu mikroprotezēšana' },
-          { to: '/lv/pakalpojumi/zobu-uzlikas',                  label: 'Zobu uzlikas' },
-          { to: '/lv/pakalpojumi/iznemamas-protezes',            label: 'Izņemamās protēzes' },
-        ],
-      },
-      { to: '/lv/pakalpojumi/protezesanas-kompensacija', label: 'Protezēšanas kompensācija' },
-      { to: '/lv/pakalpojumi/zobu-arstnieciba',          label: 'Zobu ārstniecība' },
-      { to: '/lv/pakalpojumi/zobu-izlinesana',           label: 'Zobu izlīdzināšana' },
-      {
-        to: '/lv/pakalpojumi/mutes-higiena', label: 'Mutes higiēna',
-        children: [
-          { to: '/lv/pakalpojumi/zobu-fluoresana', label: 'Zobu fluorēšana' },
-        ],
-      },
-      {
-        to: '/lv/pakalpojumi/mutes-hirurgija', label: 'Mutes ķirurģija',
-        children: [
-          { to: '/lv/pakalpojumi/sinusa-pacelsana',        label: 'Sinusa pacelšana' },
-          { to: '/lv/pakalpojumi/zoklakaula-augmentacija', label: 'Žokļa kaula augmentācija' },
-          { to: '/lv/pakalpojumi/abscesa-atversana',       label: 'Abscesa atvēršana' },
-        ],
-      },
-      {
-        to: '/lv/pakalpojumi/zobu-balinesana', label: 'Zobu balināšana',
-        children: [
-          { to: '/lv/pakalpojumi/zobu-balinesanas-kapas', label: 'Zobu balināšanas kapas' },
-          { to: '/lv/pakalpojumi/zobu-balinesana-ar-lampu', label: 'Zobu balināšana ar lampu' },
-        ],
-      },
-      { to: '/lv/pakalpojumi/estetiska-plombana', label: 'Estētiskā plombēšana' },
-      { to: '/lv/pakalpojumi/zobu-plombana',      label: 'Zobu plombēšana' },
-      {
-        to: '/lv/pakalpojumi/zobu-ekstrakcija', label: 'Zobu ekstrakcija',
-        children: [
-          { to: '/lv/pakalpojumi/gudribas-zobu-izvilksana', label: 'Gudrības zobu izvilkšana' },
-        ],
-      },
-      { to: '/lv/pakalpojumi/endodontija', label: 'Endodontija' },
-      {
-        to: '/lv/pakalpojumi/bernu-odontologija', label: 'Bērnu zobārstniecība',
-        children: [
-          { to: '/lv/pakalpojumi/bernu-profilaktiska-parbaude', label: 'Bērnu profilaktiskā pārbaude' },
-          { to: '/lv/pakalpojumi/bernu-mutes-higiena',          label: 'Bērnu mutes higiēna' },
-        ],
-      },
-      {
-        to: '/lv/pakalpojumi/terapeitiska-arstesana', label: 'Terapeitiskā ārstēšana',
-        children: [
-          { to: '/lv/pakalpojumi/arstesana-icon-sistema', label: 'Ārstēšana ar „ICON" sistēmu' },
-        ],
-      },
-      {
-        label: 'Citi pakalpojumi',
-        children: [
-          { to: '/lv/pakalpojumi/rentgena-izmeklejumi',        label: 'Rentgena izmeklējumi' },
-          { to: '/lv/pakalpojumi/bruksisma-kapa',              label: 'Bruksisma kapa' },
-          { to: '/lv/pakalpojumi/smaganu-iekaisums-gingivits', label: 'Smaganu iekaisums (gingivīts)' },
-        ],
-      },
+      ...SERVICE_TREE_LV,
     ],
   },
   { to: '/lv/cenas',               label: 'Cenas' },
@@ -125,7 +110,7 @@ export const homeLv = {
   seo: {
     title: 'Zobārstniecības klīnika Klaipēdā',
     description:
-      'Zobārstniecības klīnika Klaipēdā: zobu ārstniecība, implantācija (Straumann®/Neodent®), CEREC protezēšana 1 vizītē, AIRFLOW® higiēna, estētiskā plombēšana. Bezmaksas sākotnējā konsultācija.',
+      'Zobārstniecības klīnika Klaipēdā: zobu ārstniecība, implantācija (Straumann®/Neodent®), CEREC protezēšana 1 vizītē, AIRFLOW® higiēna, estētiskā plombēšana. Sākotnējā konsultācija bez maksas, turpinot ārstēšanu pie mums.',
     keywords:
       'zobārstniecības klīnika Klaipēda, zobu ārstniecība Klaipēda, zobu implanti, CEREC Klaipēda, mutes higiēna, estētiskā zobārstniecība, zobu protezēšana',
   },
@@ -154,7 +139,7 @@ export const homeLv = {
   },
   freeConsult: {
     title: 'Sākotnējā konsultācija ir bezmaksas',
-    text: 'Pierakstieties sākotnējam novērtējumam un saņemiet 10–15% atlaidi turpmākajai ārstniecībai, pārejot uz pilnu plānu.',
+    text: 'Ja turpināt ārstēšanu mūsu klīnikā, sākotnējā konsultācija ir bez maksas. Pārejot uz pilnu ārstēšanas plānu – 10–15% atlaide turpmākajai ārstēšanai.',
     cta: 'Reģistrācija tiešsaistē',
     note: '* Atlaides tiek piemērotas saskaņā ar klīnikas noteikumiem. Vairāk informācijas — reģistrācijas laikā.',
   },
@@ -165,7 +150,7 @@ export const implantacijaLv = {
   seo: {
     title: 'Zobu implantācija Klaipēdā',
     description:
-      'Zobu implantācija Klaipēdā — modernākais zaudēto zobu atjaunošanas risinājums. Straumann® un Neodent® implanti. Bezmaksas konsultācija.',
+      'Zobu implantācija Klaipēdā — modernākais zaudēto zobu atjaunošanas risinājums. Straumann® un Neodent® implanti. Konsultācija bez maksas, turpinot ārstēšanu pie mums.',
     keywords:
       'zobu implantācija Klaipēda, zobu implanti, Straumann implanti, ALL-ON-4, zobu atjaunošana',
     canonical: `${SITE_URL}/lv/pakalpojumi/zobu-implantacija`,

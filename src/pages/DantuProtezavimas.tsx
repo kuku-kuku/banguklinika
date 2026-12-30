@@ -7,6 +7,7 @@ import ReviewsCarousel from '../components/ReviewsCarousel'
 import { useRef } from 'react'
 import BeforeAfterSlider from '../components/BeforeAfterSlider'
 import { wrapName } from '../utils/wrapName'
+import RelatedServices from '../components/RelatedServices'
 
 const container = {
   hidden: { opacity: 0, y: 10 },
@@ -93,7 +94,7 @@ export default function DantuProtezavimas() {
   return (
     <AnimatedSection>
       <SEO
-        title="Dantų protezavimas Klaipėdoje - Dantų protezai nuo 350€"
+        title="Dantų protezavimas Klaipėdoje - kainos nuo 350€"
         description="Dantų protezavimas Klaipėdoje – prieinama kaina☑️patikimi sprendimai☑️prarastiems ar pažeistiems dantims atkurti. Sužinokite gydymo galimybes⏩Bangų klinikoje jau dabar."
         keywords="dantu protezavimas, cerec, cirkonio keramika, protezai, klaipeda, implantai"
         structuredData={structuredData}
@@ -188,8 +189,8 @@ export default function DantuProtezavimas() {
             {/* top highlight row — konsultacija */}
             <div className="grid sm:grid-cols-2 gap-3 mb-5">
               {[
-                ['Konsultacija', '20 €'],
-                ['Gydymo plano sudarymas', '30 €'],
+                ['Konsultacija', '30 €'],
+                ['Gydymo plano sudarymas', '50 €'],
               ].map(([name, price], i) => (
                 <div key={i} className="flex justify-between items-center bg-white rounded-2xl px-5 py-3 border" style={{ borderColor: S }}>
                   <span className="text-slate-700 text-sm font-medium">{name}</span>
@@ -206,12 +207,12 @@ export default function DantuProtezavimas() {
                 <h3 className="text-lg font-extrabold mb-4" style={{ color: P }}>Protezavimas ant dantų</h3>
                 <div className="divide-y divide-slate-100">
                   {[
-                    ['Laikinas plastmasinis vainikėlis (kabinete)',    '40 €'],
-                    ['Laikinas plastmasinis vainikėlis (laboratorijoje)', '80 €'],
+                    ['Laikinas plastmasinis vainikėlis (kabinete)',    '65 €'],
+                    ['Laikinas plastmasinis vainikėlis (laboratorijoje)', '90 €'],
                     ['Metalo keramikos vainikėlis',                    '350 €'],
-                    ['Keramikos vainikėlis cirkonio oksido pagrindu (ant danties)', '400 €'],
+                    ['Keramikos vainikėlis cirkonio oksido pagrindu (ant danties)', '430 €'],
                     ['E-max presuotos bemetalės keramikos vainikėlis', '400 €'],
-                    ['Vainiko kulties šlifavimas / paruošimas',        '50 €'],
+                    ['Vainiko kulties šlifavimas / paruošimas',        '80 €'],
                     ['Vainiko atstatymas ant stiklo pluošto kaiščio (priekinis)', '70 €'],
                     ['Vainiko atstatymas ant stiklo pluošto kaiščio (krūminis)',  '100 €'],
                     ['Pilnas vainiko atstatymas ant stiklo pluošto kaiščio',      '150 €'],
@@ -234,7 +235,7 @@ export default function DantuProtezavimas() {
                   {[
                     ['Laikinas vainikėlis ant implanto (su laikinos atramos kaina)', '200 €'],
                     ['Atspaudai / skenavimas nuo implantų',           '150 €'],
-                    ['Keramikos vainikėlis cirkonio oksido pagrindu (ant implanto)', '450 €'],
+                    ['Keramikos vainikėlis cirkonio oksido pagrindu (ant implanto)', '480 €'],
                     ['E-max presuotos bemetalės keramikos vainikėlis','450 €'],
                     ['Neodent standartinė atrama',                    '130 €'],
                     ['Štraumann standartinė atrama',                  '200 €'],
@@ -281,9 +282,9 @@ export default function DantuProtezavimas() {
                 <div className="divide-y divide-slate-100">
                   {[
                     ['Diagnostiniai modeliai',                        '20 €'],
-                    ['Danties pavaškavimas (1 vnt.)',                  '10 €'],
-                    ['Atspaudo nuėmimas naudojant alginatą (1 žandikaulis)',  '20 €'],
-                    ['Atspaudo nuėmimas naudojant silikoną (1 žandikaulis)',  '50 €'],
+                    ['Danties pavaškavimas (1 vnt.)',                  '20 €'],
+                    ['Atspaudo nuėmimas naudojant alginatą (1 žandikaulis)',  '50 €'],
+                    ['Atspaudo nuėmimas naudojant silikoną (1 žandikaulis)',  '100 €'],
                     ['Sąkandžio registras',                           '10 €'],
                     ['Individualus šaukštas (1 vnt.)',                '30 €'],
                     ['KKĮ formavimas',                                '20 €'],
@@ -354,7 +355,7 @@ export default function DantuProtezavimas() {
                   </Link>
                 </div>
 
-                {/* Right: Jonas photo with fade */}
+                {/* Right: doctor photo with fade */}
                 <div className="relative bg-sky-50">
                   <img
                     src="/team/Donatas_light.jpg"
@@ -999,6 +1000,11 @@ export default function DantuProtezavimas() {
               </a>
             </div>
           </motion.section>
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SUSIJUSIOS / KITOS PASLAUGOS
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>

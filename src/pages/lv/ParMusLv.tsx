@@ -97,7 +97,6 @@ let team = [
   { name: "Donatas Kubilius", role: "Sejas un žokļu ķirurgs", license: "MPL-18980", photoFile: "Donatas_Kubliuslight LV" },
   { name: "Eglė Daknienė", role: "Zobu tehniķe", license: "BPL-04671" },
   { name: "Rūta Garšvienė", role: "Mutes higieniste, zobu izlīdzināšanas kapteiņu koordinatore", license: "BPL-07858", photoFile: "Rūta_light LV" },
-  { name: "Jonas Sabulis", role: "Protezēšanas zobārsts", license: "OPL-05936", photoFile: "Jonas-light LV" },
   { name: "Goda Daknytė", role: "Klīnikas administrācijas vadītāja" },
 ]
 

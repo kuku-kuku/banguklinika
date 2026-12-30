@@ -6,6 +6,7 @@ import { TableOfContents } from "../components/TableOfContents"
 import ReviewsCarousel from "../components/ReviewsCarousel"
 import { useRef } from "react"
 import { wrapName } from "../utils/wrapName"
+import RelatedServices from '../components/RelatedServices'
 
 const tocSections = [
   { id: "implantai-kainos", label: "Dantų implantacijos kainos" },
@@ -279,7 +280,7 @@ export default function DantuImplantacija() {
                         ['Neodent standartinė atrama', '130 €'],
                         ['Neodent gijimo galvutė', '80 €'],
                         ['Atspaudai', '150 €'],
-                        ['Cirkonio keramikos vainikėlis', '450 €'],
+                        ['Cirkonio keramikos vainikėlis', '480 €'],
                       ],
                     },
                     {
@@ -288,7 +289,7 @@ export default function DantuImplantacija() {
                         ['Straumann standartinė atrama', '200 €'],
                         ['Straumann gijimo galvutė', '100 €'],
                         ['Atspaudai', '150 €'],
-                        ['Cirkonio keramikos vainikėlis', '450 €'],
+                        ['Cirkonio keramikos vainikėlis', '480 €'],
                       ],
                     },
                   ].map((group, i) => (
@@ -1330,6 +1331,11 @@ export default function DantuImplantacija() {
               </div>
             </div>
           </motion.section>
+
+          {/* ═══════════════════════════════════════════════════════════════
+              SUSIJUSIOS / KITOS PASLAUGOS
+          ══════════════════════════════════════════════════════════════════ */}
+          <RelatedServices />
 
         </div>
       </motion.div>
