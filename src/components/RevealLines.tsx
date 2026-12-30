@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 
 /* ----------------------------------------------------------------------------
  * RevealLines — masked line-by-line heading reveal.
@@ -34,13 +34,16 @@ export default function RevealLines({
   return (
     <span className={`reveal-lines ${className ?? ''}`}>
       {lines.map((line, i) => (
+        <Fragment key={i}>
+        {/* Tarpas tarp eilučių, kad skaityklės ir paieška žodžių nesuliptų. */}
+        {i > 0 && ' '}
         <span
-          key={i}
           className="reveal-line"
           style={{ ['--reveal-delay' as string]: `${startDelay + i * stagger}ms` }}
         >
           <span>{line}</span>
         </span>
+        </Fragment>
       ))}
     </span>
   )

@@ -16,7 +16,6 @@ export default function Services() {
           title: 'Paslaugos',
           lead: 'Visapusiška odontologo pagalba – nuo profilaktikos iki implantų. Pasirinkite dominančią paslaugą.',
           groupsLabel: 'Paslaugų grupės',
-          more: 'Sužinoti daugiau',
         }}
       />
     </>

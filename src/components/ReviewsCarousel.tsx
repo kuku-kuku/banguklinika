@@ -1,4 +1,3 @@
-import { useLang } from '../context/LanguageContext'
 import React, { useEffect, useRef, useState } from "react";
 
 type Review = {
@@ -115,7 +114,6 @@ function ReviewCard({
   when?: string;
   reviewsUrl?: string;
 }) {
-  const isLv = useLang() === "lv";
   const isLong = !!text && text.length > 200;
   const displayText = isLong ? text.slice(0, 200).trimEnd() + "…" : text;
 
@@ -144,7 +142,7 @@ function ReviewCard({
       <div className="h-px mb-3 bg-hairline" />
 
       <p className="muted text-sm leading-relaxed flex-1">
-        {text?.trim() ? displayText : <span className="italic muted">{isLv ? "Bez komentāra" : "Be komentaro"}</span>}
+        {text?.trim() ? displayText : <span className="italic muted">Be komentaro</span>}
       </p>
 
       {reviewsUrl && (
@@ -155,7 +153,7 @@ function ReviewCard({
           className="mt-3 pt-3 border-t border-hairline-strong flex items-center gap-1.5 text-xs muted hover:text-ink transition self-start"
         >
           <GoogleIcon />
-          {isLv ? "Google atsauksmes" : "Google atsiliepimai"}
+          Google atsiliepimai
         </a>
       )}
     </div>
@@ -163,7 +161,6 @@ function ReviewCard({
 }
 
 export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } = {}) {
-  const isLv = useLang() === "lv";
   const [loading, setLoading] = useState(true);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [rating, setRating] = useState<number | null>(null);
@@ -292,7 +289,7 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
           <div>
             {!hideTitle && (
               <h2 className="text-h2 font-extrabold text-ink tracking-tight">
-                {isLv ? "Klientu atsauksmes" : "Klientų atsiliepimai"}
+                Klientų atsiliepimai
               </h2>
             )}
 
@@ -318,7 +315,7 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
                 className="btn-paper !px-5 !py-2 !text-small"
               >
                 <GoogleIcon />
-                {isLv ? "Visas atsauksmes" : "Visi atsiliepimai"}
+                Visi atsiliepimai
               </a>
             )}
 
@@ -327,7 +324,7 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
                 <button
                   onClick={prev}
                   disabled={current === 0}
-                  aria-label={isLv ? "Iepriekšējās atsauksmes" : "Ankstesni atsiliepimai"}
+                  aria-label="Ankstesni atsiliepimai"
                   className="w-9 h-9 rounded-full border border-hairline-strong bg-white flex items-center justify-center text-ink hover:bg-shell disabled:opacity-30 disabled:cursor-not-allowed transition text-lg font-light"
                 >
                   ‹
@@ -335,7 +332,7 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
                 <button
                   onClick={next}
                   disabled={current >= maxIndex}
-                  aria-label={isLv ? "Nākamās atsauksmes" : "Kiti atsiliepimai"}
+                  aria-label="Kiti atsiliepimai"
                   className="w-9 h-9 rounded-full border border-hairline-strong bg-white flex items-center justify-center text-ink hover:bg-shell disabled:opacity-30 disabled:cursor-not-allowed transition text-lg font-light"
                 >
                   ›
@@ -382,7 +379,7 @@ export default function ReviewsCarousel({ hideTitle }: { hideTitle?: boolean } =
               <button
                 key={i}
                 onClick={() => goTo(i)}
-                aria-label={isLv ? `Rādīt ${i + 1}. grupu` : `Rodyti ${i + 1} grupę`}
+                aria-label={`Rodyti ${i + 1} grupę`}
                 className={`rounded-full transition-all duration-300 ${
                   i === current ? "w-6 h-2 bg-tide" : "w-2 h-2 bg-hairline-strong hover:bg-tide"
                 }`}

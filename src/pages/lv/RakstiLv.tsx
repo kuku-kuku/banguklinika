@@ -13,6 +13,7 @@ export default function RakstiLv() {
         canonical={`${SITE_URL}/lv/raksti`}
       />
       <PostsView
+        kicker="Bangų klīnikas blogs"
         lines={['Raksti par', 'zobu veselību']}
         lead="Noderīga informācija, zobārstu padomi un atbildes uz biežāk uzdotajiem jautājumiem par zobu ārstniecību un aprūpi."
         posts={BLOG_CARDS_LV}

@@ -28,7 +28,7 @@ export default function CasesView({ title, lead, alt, methodTitle, method, cta }
           {IMAGES.map((src, i) => (
             <AnimatedSection as="div" className="" key={src} delay={(i % 3) * 0.06}>
               <div className="mask-zoom overflow-hidden rounded-image border border-hairline">
-                <Picture src={src} alt={`${alt} (${i + 1})`} sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 28rem"
+                <Picture src={src} alt={alt} sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 28rem"
                   className="block" imgClassName="block h-auto w-full" />
               </div>
             </AnimatedSection>

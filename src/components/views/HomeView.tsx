@@ -270,13 +270,12 @@ function PostCard({
         <h3 className={`mt-2 font-bold leading-snug ${featured ? 'text-h2' : 'text-h3'}`}>
           {post.title}
         </h3>
-        <p
-          className={`muted measure mb-5 mt-2 text-small leading-relaxed ${
+        {post.excerpt && (
+          <p className={`muted measure mt-2 text-small leading-relaxed ${
             featured ? 'clamp-3' : 'clamp-2'
-          }`}
-        >
-          {post.excerpt}
-        </p>
+          }`}>{post.excerpt}</p>
+        )}
+        <span aria-hidden className="h-5 shrink-0" />
         <span className="mt-auto flex items-center gap-2 border-t border-hairline pt-4 text-small font-bold text-tide-text">
           {blog.more}
           <Arrow />

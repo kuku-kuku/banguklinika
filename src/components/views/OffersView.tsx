@@ -10,15 +10,15 @@ export type Offer = {
   ctaText: string; ctaHref: string; poster?: boolean; poster1?: boolean
 }
 type Props = {
-  title: string; lead: string; offers: Offer[]
+  title: string; offers: Offer[]
   general: { treatmentDiscountTitle: string; treatmentDiscountText: string; note?: string }
   labels: { now: string; call: string }
 }
 
-export default function OffersView({ title, lead, offers, general, labels }: Props) {
+export default function OffersView({ title, offers, general, labels }: Props) {
   return (
     <>
-      <PageHero lines={[title]} lead={lead} />
+      <PageHero lines={[title]} />
       <div className="container-wide space-y-10 pb-section pt-section-tight">
         {offers.map((o) => {
           const poster = o.poster1 ? '/1.jpg' : o.poster ? '/poster.png' : null

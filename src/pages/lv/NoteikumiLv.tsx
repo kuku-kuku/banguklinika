@@ -1,5 +1,5 @@
 import LegalPage, { LegalLink, type LegalSection } from '../../components/LegalPage'
-import { CLINIC, clinicHours } from '../../data/clinic'
+import { CLINIC } from '../../data/clinic'
 
 // Latviškas Taisykles.tsx vertimas – keisdami tekstą atnaujinkite abu failus.
 const email = <LegalLink href={`mailto:${CLINIC.email}`}>{CLINIC.email}</LegalLink>
@@ -20,7 +20,7 @@ const sections: LegalSection[] = [
     id: 'darba-laiks',
     title: 'Darba laiks',
     blocks: [
-      { intro: 'Klīnika strādā:', list: clinicHours('lv').map((h) => `${h.day}: ${h.time.toLowerCase()}`) },
+      { intro: 'Klīnika strādā:', list: CLINIC.hours.map((h) => `${h.day}: ${h.time === 'Nedirbame' ? 'slēgts' : h.time}`) },
       'Lietuvas valsts svētku dienās Klīnika nestrādā. Par citām darba laika izmaiņām paziņojam vietnē vai informējam pierakstītos pacientus.',
     ],
   },

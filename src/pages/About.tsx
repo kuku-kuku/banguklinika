@@ -4,7 +4,6 @@ import about from '../content/about.json'
 
 const CONTENT: AboutContent = {
   h1: ['Odontologai Klaipėdos', 'Bangų klinikoje'],
-  lead: 'Gydytojai, higienistai ir technikai, dirbantys vienoje vietoje – susipažinkite su komanda, kuri rūpinsis Jūsų šypsena.',
   licenseLabel: 'Licencijos Nr.',
   team: [
     ...about.team,

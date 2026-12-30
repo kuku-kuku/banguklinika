@@ -583,7 +583,7 @@ const pages = [
        Lithuanian page fell back to the empty shell for crawlers. */
     route: "/musu-darbai",
     title: "Mūsų darbai | Bangų klinika",
-    description: "Tikri Bangų klinikos pacientų atvejai Klaipėdoje – nuotraukos prieš procedūrą ir po jos.",
+    description: "Realūs pacientų rezultatai — All-on-4 implantacija, dantų atstatymas. Prieš ir po nuotraukos.",
   },
   {
     route: "/ypatingi-pasiulymai",

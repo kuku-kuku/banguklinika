@@ -25,7 +25,6 @@ const CONTENT: HomeContent = {
     prev: 'Iepriekšējais',
     next: 'Nākamais',
     members: [
-      { name: 'Agnė Jurkutė', role: 'Zobārste protēziste', img: '/team/Agnė_light LT.jpg' },
   { name: 'Donatas Bitinas',   role: 'Implantologs, zobārsts',                                img: '/team/Donatas_light LV.jpg' },
   { name: 'Donatas Kubilius',  role: 'Sejas un žokļu ķirurgs',                                img: '/team/Donatas_Kubliuslight LV.jpg' },
   { name: 'Odeta Venckutė',    role: 'Zobārste',                                              img: '/team/Odeta-light LV.jpg' },
@@ -49,7 +48,7 @@ const CONTENT: HomeContent = {
   reviewsTitle: 'Ko saka mūsu pacienti',
   why: { title: ['Kāpēc izvēlēties', 'Bangų klīniku?'], items: homeLv.whyChoose.items },
   consult: {
-    kicker: 'Pirmā vizīte',
+    kicker: 'Pirmais vizīts',
     title: homeLv.freeConsult.title,
     text: homeLv.freeConsult.text,
     cta: homeLv.freeConsult.cta,

@@ -18,13 +18,13 @@ export default function MusuDarbiLv() {
       />
       <CasesView
         title="Mūsu darbi"
-        lead="Īsti pacientu gadījumi – fotogrāfijas pirms procedūras un pēc tās."
-        alt="All-on-4 implantācija – pirms un pēc"
-        methodTitle="All-on-4 implantācija"
+        lead="Īsti pacientu gadījumi - fotogrāfijas pirms procedūras un pēc tās."
+        alt="All-on-4 implantācija — pirms un pēc"
+        methodTitle="All-on-4"
         method="Izmantojot All-on-4 metodiku, viss zobu loks tiek atjaunots uz 4 implantiem vienā vizītē. Pacients aiziet ar funkcionējošu smaidu tajā pašā dienā."
         cta={{
           title: 'Vēlaties šādu rezultātu?',
-          text: 'Sazinieties – apspriedīsim jums piemērotāko risinājumu.',
+          text: 'Sazinieties — apspriedīsim jums piemērotāko risinājumu.',
           button: 'Pierakstīties',
         }}
       />

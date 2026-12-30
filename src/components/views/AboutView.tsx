@@ -6,7 +6,7 @@ import Picture from '../Picture'
 export type Member = { name: string; role: string; license?: string; photoFile?: string }
 
 export type AboutContent = {
-  h1: string[]; lead: string; licenseLabel: string; team: Member[]
+  h1: string[]; licenseLabel: string; team: Member[]
   intro: { title: string; text: string }
   services: { title: string; items: string[] }
   lab: { title: string; p1: string; p2: string }
@@ -38,7 +38,7 @@ export default function AboutView({ c }: { c: AboutContent }) {
 
   return (
     <>
-      <PageHero lines={c.h1} lead={c.lead} />
+      <PageHero lines={c.h1} />
 
       <div className="container-wide pb-section pt-section-tight">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">

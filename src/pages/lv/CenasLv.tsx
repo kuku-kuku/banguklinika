@@ -32,7 +32,7 @@ export default function CenasLv() {
       />
       <PageHero
         lines={['Cenas']}
-        lead="Visas pakalpojumu cenas vienuviet. Izvēlieties grupu vai ierakstiet pakalpojuma nosaukumu meklētājā."
+        lead="Zemāk atradīsiet galvenās kategorijas — noklikšķiniet uz kartes, lai apskatītu konkrētos pakalpojumus un cenas."
       />
       <section className="container-wide pb-section pt-section-tight">
         <PricingCards groups={PRICING_LV} lang="lv" />

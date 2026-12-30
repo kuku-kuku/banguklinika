@@ -11,12 +11,13 @@ export default function Straipsniai() {
         lang="lt"
       />
       <PostsView
+        kicker="Bangų klinikos blogas"
         lines={['Straipsniai apie', 'dantų sveikatą']}
         lead="Naudinga informacija, odontologų patarimai ir atsakymai į dažniausius klausimus apie dantų gydymą ir priežiūrą."
         posts={BLOG_CARDS}
         basePath="/straipsniai"
         formatDate={formatDate}
-        readTimeLabel="min. skaitymo"
+        readTimeLabel="min. skaitymas"
         readMoreLabel="Skaityti daugiau"
       />
     </>

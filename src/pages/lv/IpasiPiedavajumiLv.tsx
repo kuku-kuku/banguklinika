@@ -71,7 +71,6 @@ export default function IpasiPiedavajumiLv() {
       />
       <OffersView
         title="Īpašie piedāvājumi"
-        lead="Sezonāli un ierobežota laika piedāvājumi – pilnam ārstēšanas plānam un atsevišķām procedūrām."
         offers={ACTIVE}
         general={general}
         labels={{ now: 'Tagad tikai', call: `Zvanīt: ${CLINIC.phone}` }}

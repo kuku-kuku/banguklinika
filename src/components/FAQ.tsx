@@ -9,9 +9,9 @@ const QA_LT = [
 ]
 
 const QA_LV = [
-  { q: 'Vai balināšana ir droša?', a: 'Jā, izmantojot klīniskos protokolus un individuālu uzraudzību, procedūra ir droša.' },
+  { q: 'Vai balināšana ir droša?', a: 'Jā, izmantojot klīniskos protokolus un individuālu uzraudzību — procedūra ir droša.' },
   { q: 'Vai jūs izmantojat Straumann implantus?', a: 'Jā, mēs strādājam ar Straumann® un Neodent® sistēmām.' },
-  { q: 'Vai jūs izgatavojat CEREC vainagus 1 vizītes laikā?', a: 'Jā, vairumā gadījumu vainags vai uzliktnis tiek izgatavots tajā pašā dienā.' },
+  { q: 'Vai jūs izgatavojat CEREC vainagus 1 vizītes laikā?', a: 'Jā, vairumā gadījumu vainags vai uzklājs tiek izgatavots tajā pašā dienā.' },
 ]
 
 export default function FAQ() {

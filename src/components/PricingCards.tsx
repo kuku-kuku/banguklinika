@@ -58,10 +58,10 @@ function groupRange(items: PriceItem[]) {
   return { min, max }
 }
 
-function rangeLabel(items: PriceItem[]) {
+function rangeLabel(items: PriceItem[], fromLabel: string) {
   const r = groupRange(items)
   if (!r) return '—'
-  return r.max > r.min ? `€${r.min}–${r.max}` : `€${r.min}`
+  return r.max > r.min ? `€${r.min}–€${r.max}` : `${fromLabel} €${r.min}`
 }
 
 function SearchIcon() {
@@ -88,7 +88,7 @@ function Group({ group, items, fromLabel }: { group: PriceGroup; items: PriceIte
     >
       <header className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-hairline pb-3">
         <h2 className="text-h3 font-extrabold">{renderName(group.title)}</h2>
-        <p className="shrink-0 text-micro font-bold tabular-nums text-tide-text">{rangeLabel(items)}</p>
+        <p className="shrink-0 text-micro font-bold tabular-nums text-tide-text">{rangeLabel(items, fromLabel)} • {items.length} poz.</p>
       </header>
 
       <dl className={clsx('w-full', twoCols && 'md:columns-2 md:gap-x-10')}>
@@ -117,7 +117,6 @@ const COPY = {
     searchLabel: 'Ieškoti paslaugos kainoraštyje', placeholder: 'Ieškokite paslaugos, pvz. „balinimas“',
     found: (n: number, q: string) => `Pagal „${q}“ rasta kainų: ${n}`,
     none: (q: string) => `Pagal „${q}“ nieko nerasta`,
-    total: (n: number, g: number) => `Kainų: ${n}, grupių: ${g}`,
     retry: 'Pabandykite kitą žodį arba', reset: 'peržiūrėkite visą kainoraštį',
   },
   lv: {
@@ -125,7 +124,6 @@ const COPY = {
     searchLabel: 'Meklēt pakalpojumu cenrādī', placeholder: 'Meklējiet pakalpojumu, piem., „balināšana”',
     found: (n: number, q: string) => `Pēc „${q}” atrastas cenas: ${n}`,
     none: (q: string) => `Pēc „${q}” nekas nav atrasts`,
-    total: (n: number, g: number) => `Cenas: ${n}, grupas: ${g}`,
     retry: 'Pamēģiniet citu vārdu vai', reset: 'apskatiet visu cenrādi',
   },
 }
@@ -192,7 +190,7 @@ export default function PricingCards({ groups: all, lang }: { groups: PriceGroup
               ? matchCount > 0
                 ? t.found(matchCount, query.trim())
                 : t.none(query.trim())
-              : t.total(matchCount, all.length)}
+              : null}
           </p>
         </div>
 

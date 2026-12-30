@@ -1,4 +1,4 @@
-import { CLINIC, clinicHours } from '../data/clinic'
+import { CLINIC } from '../data/clinic'
 import { Link, useLocation } from 'react-router-dom'
 import React, { useEffect, useState } from 'react'
 
@@ -92,7 +92,7 @@ const SERVICE_GROUPS_LV: ServiceGroup[] = [
     ],
   },
   {
-    heading: 'Ķirurģija un implanti',
+    heading: 'Ķirurģija un implantāti',
     items: [
       { label: 'Zobu implantācija',            to: '/lv/pakalpojumi/zobu-implantacija' },
       { label: 'Mutes ķirurģija',              to: '/lv/pakalpojumi/mutes-hirurgija' },
@@ -197,23 +197,23 @@ function getClinicStatus(isLv: boolean) {
 
 const NAV = {
   lt: [
-    { to: '/apie', label: 'Apie mus' },
+    { to: '/', label: 'Pradžia' },
     { to: '/paslaugos', label: 'Paslaugos' },
     { to: '/kainos', label: 'Kainos' },
-    { to: '/ypatingi-pasiulymai', label: 'Ypatingi pasiūlymai' },
-    { to: '/musu-darbai', label: 'Mūsų darbai' },
-    { to: '/straipsniai', label: 'Straipsniai' },
-    { to: '/draugai', label: 'Draugai' },
     { to: '/kontaktai', label: 'Kontaktai' },
+    { to: '/apie', label: 'Apie' },
+    { to: '/ypatingi-pasiulymai', label: 'Ypatingi pasiūlymai' },
+    { to: '/draugai', label: 'Draugai' },
+    { to: '/straipsniai', label: 'Straipsniai' },
   ],
   lv: [
-    { to: '/lv/par-mums', label: 'Par mums' },
+    { to: '/lv', label: 'Sākums' },
     { to: '/lv/pakalpojumi', label: 'Pakalpojumi' },
     { to: '/lv/cenas', label: 'Cenas' },
-    { to: '/lv/ipasi-piedavajumi', label: 'Īpašie piedāvājumi' },
-    { to: '/lv/musu-darbi', label: 'Mūsu darbi' },
-    { to: '/lv/raksti', label: 'Raksti' },
     { to: '/lv/kontakti', label: 'Kontakti' },
+    { to: '/lv/par-mums', label: 'Par mums' },
+    { to: '/lv/ipasi-piedavajumi', label: 'Īpaši piedāvājumi' },
+    { to: '/lv/raksti', label: 'Raksti' },
   ],
 }
 
@@ -229,9 +229,6 @@ const LEGAL_LINKS = {
     { to: '/lv/noteikumi', label: 'Klīnikas noteikumi' },
   ],
 }
-
-/** +37067191399 → +370 671 91399 */
-const prettyPhone = CLINIC.phone.replace(/^(\+370)(\d{3})(\d{5})$/, '$1 $2 $3')
 
 export default function Footer() {
   const { pathname, hash } = useLocation()
@@ -276,7 +273,7 @@ export default function Footer() {
 
           <div className="lg:col-span-4">
             <h2 className="footer-heading">{isLv ? 'Kontakti' : 'Kontaktai'}</h2>
-            <a href={`tel:${CLINIC.phone}`} className="footer-link mt-3 text-h3 font-bold tabular-nums">{prettyPhone}</a>
+            <a href={`tel:${CLINIC.phone}`} className="footer-link mt-3 text-h3 font-bold tabular-nums">{CLINIC.phone}</a>
             <br />
             <a href={`mailto:${CLINIC.email}`} className="footer-link text-body">{CLINIC.email}</a>
             <br />
@@ -293,7 +290,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <h2 className="footer-heading">{isLv ? 'Darba laiks' : 'Darbo laikas'}</h2>
             <dl className="mt-4 grid max-w-[16rem] grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-body">
-              {clinicHours(lang).map((h) => (
+              {CLINIC.hours.map((h) => (
                 <React.Fragment key={h.day}>
                   <dt className="text-[var(--text-mute-on-ink)]">{h.day}</dt>
                   <dd className="tabular-nums">{h.time}</dd>
@@ -309,7 +306,7 @@ export default function Footer() {
 
         <div className="mt-12 grid gap-10 border-t border-white/15 pt-10 lg:grid-cols-12 lg:gap-x-8">
           <nav aria-label={isLv ? 'Kājenes navigācija' : 'Poraštės navigacija'} className="lg:col-span-4">
-            <h2 className="footer-heading">{isLv ? 'Klīnika' : 'Klinika'}</h2>
+            <h2 className="footer-heading">{isLv ? 'Navigācija' : 'Navigacija'}</h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 p-0 text-small">
               {NAV[lang].map((l) => (
                 <li key={l.to}><Link to={l.to} className="footer-link">{l.label}</Link></li>
@@ -340,7 +337,7 @@ export default function Footer() {
             ))}
           </ul>
           <p>
-            © {new Date().getFullYear()} {isLv ? 'Bangų klīnika. Visas tiesības aizsargātas.' : 'Bangų klinika. Visos teisės saugomos.'}
+            © {new Date().getFullYear()} {isLv ? 'Bangų klinika. Visas tiesības aizsargātas.' : 'Bangų klinika. Visos teisės saugomos.'}
           </p>
           <p>
             {isLv ? 'Izveidots ar mīlestību' : 'Sukurta su meile'} •{' '}

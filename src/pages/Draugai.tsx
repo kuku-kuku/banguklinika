@@ -39,7 +39,7 @@ export default function Draugai() {
     <>
       <SEO title="Draugai | Bangų klinika" description="Mūsų partneriai ir draugai." />
       <PageHero
-        lines={['Mūsų draugai']}
+        lines={['Mūsų Draugai']}
         lead="Vertiname kokybę ir patikimumą, todėl džiaugiamės galėdami dirbti kartu su šiais projektais bei įmonėmis."
       />
 

@@ -12,7 +12,6 @@ const COPY = {
   lt: {
     anchor: 'kontaktai',
     title: 'Kontaktai',
-    lead: 'Registruokitės vizitui telefonu, el. paštu arba užpildykite formą – susisieksime artimiausiu metu.',
     hours: 'Darbo laikas', call: 'Skambinti', email: 'El. laiškas', route: 'Maršrutas',
     write: 'Parašykite mums', map: 'Bangų klinikos žemėlapis',
     note: 'Jei turite klausimų dėl kainų ar gydymo plano – mielai pakonsultuosime.',
@@ -21,10 +20,9 @@ const COPY = {
   lv: {
     anchor: 'kontakti',
     title: 'Kontakti',
-    lead: 'Pierakstieties vizītei pa tālruni, e-pastu vai aizpildiet veidlapu – sazināsimies tuvākajā laikā.',
     hours: 'Darba laiks', call: 'Zvanīt', email: 'E-pasts', route: 'Maršruts',
     write: 'Rakstiet mums', map: 'Bangų klīnikas karte',
-    note: 'Ja jums ir jautājumi par cenām vai ārstēšanas plānu – labprāt konsultēsim.',
+    note: 'Ja Jums ir jautājumi par cenām vai ārstniecības plānu — labprāt konsultēsim.',
     prices: 'Apskatīt cenas', pricesTo: '/lv/cenas',
   },
 }
@@ -54,9 +52,6 @@ export default function ContactView({ lang }: { lang: 'lt' | 'lv' }) {
             <h1 className="text-display font-black">
               <RevealLines lines={[t.title]} />
             </h1>
-            <p className="muted measure mt-6 text-lead leading-relaxed">
-              {t.lead}
-            </p>
           </div>
           <TideLine className="mt-12 max-w-xl" />
         </div>

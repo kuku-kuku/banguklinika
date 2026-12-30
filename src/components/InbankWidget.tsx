@@ -1,19 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
-import { useLocation } from 'react-router-dom'
 
-const FEATURES_LT = [
+const FEATURES = [
   { title: 'Iki 72 mėnesių', desc: 'Grąžinimo laikotarpis nuo 3 iki 72 mėn.' },
   { title: 'Sprendimas tą pačią dieną', desc: 'Greita paraiška - gydymas neprasideda su vėlavimu.' },
   { title: 'Sutartis telefone', desc: 'Pasirašote Smart-ID arba mobiliu parašu.' },
   { title: '100 € - 10 000 €', desc: 'Tinkama tiek paprastam gydymui, tiek implantacijai.' },
-]
-
-const FEATURES_LV = [
-  { title: 'Līdz 72 mēnešiem', desc: 'Atmaksas termiņš no 3 līdz 72 mēn.' },
-  { title: 'Lēmums tajā pašā dienā', desc: 'Ātrs pieteikums – ārstēšana nesākas ar kavēšanos.' },
-  { title: 'Līgums telefonā', desc: 'Parakstāt ar Smart-ID vai mobilo parakstu.' },
-  { title: '100 € - 10 000 €', desc: 'Piemērots gan vienkāršai ārstēšanai, gan implantācijai.' },
 ]
 
 function InbankLogo({ className }: { className?: string }) {
@@ -26,8 +18,6 @@ function InbankLogo({ className }: { className?: string }) {
 
 export default function InbankWidget() {
   const [open, setOpen] = useState(false)
-  const isLv = useLocation().pathname.startsWith('/lv')
-  const FEATURES = isLv ? FEATURES_LV : FEATURES_LT
 
   return (
     <div
@@ -48,12 +38,12 @@ export default function InbankWidget() {
               <div className="flex items-center gap-3">
                 <InbankLogo className="h-5 w-auto" />
                 <span className="muted text-xs">|</span>
-                <p className="muted text-xs whitespace-nowrap">{isLv ? 'Finansējiet ārstēšanu pa daļām' : 'Finansuokite gydymą dalimis'}</p>
+                <p className="muted text-xs whitespace-nowrap">Finansuokite gydymą dalimis</p>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 className="muted hover:text-ink transition-colors w-6 h-6 flex items-center justify-center rounded-card hover:bg-shell shrink-0 ml-2"
-                aria-label={isLv ? 'Aizvērt' : 'Uždaryti'}
+                aria-label="Uždaryti"
               >
                 <svg viewBox="0 0 16 16" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="M3 3l10 10M13 3L3 13" />
@@ -83,7 +73,7 @@ export default function InbankWidget() {
                 className="block text-center text-white px-4 py-2.5 rounded-card font-bold text-sm transition-all hover:opacity-90"
                 style={{ background: 'var(--ink)' }}
               >
-                {isLv ? 'Uzzināt par nomaksu' : 'Teirautis dėl lizingo'}
+                Teirautis dėl lizingo
               </a>
               <a
                 href="https://www.inbank.lt"
@@ -91,7 +81,7 @@ export default function InbankWidget() {
                 rel="noopener noreferrer"
                 className="block text-center border border-hairline-strong hover:border-tide muted hover:text-ink px-4 py-2.5 rounded-card font-semibold text-sm transition-all"
               >
-                {isLv ? 'Par Inbank' : 'Apie Inbank'}
+                Apie Inbank
               </a>
             </div>
           </m.div>
@@ -107,7 +97,7 @@ export default function InbankWidget() {
       >
         <InbankLogo className="h-4 w-auto" />
         <span className="muted text-xs">|</span>
-        <span className="muted text-sm font-semibold whitespace-nowrap">{isLv ? 'Maksājiet pa daļām' : 'Mokėkite dalimis'}</span>
+        <span className="muted text-sm font-semibold whitespace-nowrap">Mokėkite dalimis</span>
         <m.svg
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.2 }}

@@ -405,7 +405,7 @@ export default function Navbar() {
           onClick={() => setOpenMobile((v) => !v)}
           aria-expanded={openMobile}
         >
-          {isLv ? 'Izvēlne' : 'Meniu'}
+          Meniu
         </button>
       </div>
 

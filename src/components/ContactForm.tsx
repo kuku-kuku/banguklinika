@@ -18,14 +18,14 @@ import { AnimatePresence, m } from 'framer-motion'
 
 const COPY = {
   lt: {
-    name: 'Vardas', email: 'El. paštas', phone: 'Telefonas', message: 'Žinutė',
+    hp: 'Palikite tuščią', name: 'Vardas', email: 'El. paštas', phone: 'Telefonas', message: 'Žinutė',
     placeholder: 'Trumpai aprašykite poreikį...', send: 'Siųsti užklausą', sending: 'Siunčiama...',
     sent: 'Žinutė išsiųsta!', again: 'Siųsti dar vieną', error: 'Įvyko klaida. Bandykite dar kartą arba paskambinkite.',
     notice: 'Pateiktus duomenis naudosime jūsų užklausai atsakyti ir vizitui suderinti. Plačiau –',
     policy: 'Privatumo politikoje', policyHref: '/privatumo-politika/',
   },
   lv: {
-    name: 'Vārds', email: 'E-pasts', phone: 'Tālrunis', message: 'Ziņojums',
+    hp: 'Atstājiet tukšu', name: 'Vārds', email: 'E-pasts', phone: 'Tālrunis', message: 'Ziņojums',
     placeholder: 'Īsi aprakstiet savu vajadzību...', send: 'Nosūtīt pieteikumu', sending: 'Nosūta...',
     sent: 'Ziņojums nosūtīts!', again: 'Nosūtīt vēl vienu', error: 'Radās kļūda. Mēģiniet vēlreiz vai piezvaniet.',
     notice: 'Iesniegtos datus izmantosim, lai atbildētu uz jūsu pieprasījumu un saskaņotu vizīti. Vairāk –',
@@ -115,7 +115,7 @@ export default function ContactForm() {
           >
             {/* Honeypot laukas (slėpti per CSS) */}
             <div className="hidden" aria-hidden>
-              <label>Palikite tuščią</label>
+              <label>{t.hp}</label>
               <input value={hp} onChange={e => setHp(e.target.value)} tabIndex={-1} autoComplete="off" />
             </div>
 

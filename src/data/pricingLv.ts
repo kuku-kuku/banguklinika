@@ -13,7 +13,6 @@ const LV_TITLES: Record<string, string> = {
   'Dantų protezavimas (ant implantų)': 'Zobu protezēšana (uz implantiem)',
   'Kita': 'Cits',
   'Pasiūlymai / paketai': 'Piedāvājumi / paketes',
-  'Dantų gydymas (vaikų)': 'Zobu ārstniecība (bērniem)',
 }
 
 /** Paslaugų pavadinimai (items) */
@@ -153,20 +152,6 @@ const LV_ITEMS: Record<string, string> = {
   // Pasiūlymai
   'Vieno žandikaulio dantų atstatymas All-on-4 sistema': 'Viena žokļa zobu atjaunošana ar All-on-4 sistēmu',
   'Vienmomentė implantacija (Neodent)': 'Vienlaicīga implantācija (Neodent)',
-  'Skubi pagalba, esant danties skausmui': 'Steidzama palīdzība zobu sāpju gadījumā',
-  'Funkcinis dantų plombavimas pagal pavaškavimą, keliant sąkandį (1 dantis)': 'Funkcionālā zobu plombēšana pēc vaskošanas, paceļot sakodienu (1 zobs)',
-  'Pirminė konsultacija, apžiūra, el. pažyma į mokyklą/darželį, iki 15min.': 'Pirmā konsultācija, apskate, e-izziņa skolai/bērnudārzam, līdz 15 min.',
-  'El. pažyma į mokyklą/darželį gydymo metu': 'E-izziņa skolai/bērnudārzam ārstēšanas laikā',
-  'Pirminė konsultacija, apžiūra (jei vaikas nesileidžia gydomas), iki 30min.': 'Pirmā konsultācija, apskate (ja bērns neļauj ārstēt), līdz 30 min.',
-  'Pieninio danties plombavimas stiklo jonomerine plomba': 'Piena zoba plombēšana ar stikla jonomēra plombu',
-  'Pieninio danties nervo uždegimo gydymas': 'Piena zoba nerva iekaisuma ārstēšana',
-  'Pieninio danties šalinimas': 'Piena zoba izraušana',
-  'Neišdygusio, protinio danties operacinis šalinimas': 'Neizšķīluša gudrības zoba ķirurģiska izņemšana',
-  'Keramikos vainikėlis cirkonio oksido pagrindu (ant danties)': 'Keramikas vainags uz cirkonija oksīda bāzes (uz zoba)',
-  'Keramikos vainikėlis cirkonio oksido pagrindu (ant implanto)': 'Keramikas vainags uz cirkonija oksīda bāzes (uz implanta)',
-  'Panoraminė rentgeno nuotrauka': 'Panorāmas rentgena uzņēmums',
-  'Dentalinė rentgeno nuotrauka': 'Dentālais rentgena uzņēmums',
-  'Kompiuterinė tomografo nuotrauka (3D)': 'Datortomogrāfijas uzņēmums (3D)',
 }
 
 /** Pastabos (note) */

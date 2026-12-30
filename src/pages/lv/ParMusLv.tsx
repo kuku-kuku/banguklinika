@@ -4,11 +4,9 @@ import { CLINIC } from '../../data/clinic'
 import { SITE_URL } from '../../i18n/lv'
 
 const CONTENT: AboutContent = {
-  h1: ['Zobārsti Klaipēdā:', 'Bangų klīnika'],
-  lead: 'Ārsti, higiēnisti un tehniķi, kas strādā vienuviet – iepazīstieties ar komandu, kura rūpēsies par jūsu smaidu.',
+  h1: ['Zobārsti Klaipēdā —', 'Bangų klīnika'],
   licenseLabel: 'Licences Nr.',
   team: [
-    { name: "Agnė Jurkutė", role: "Zobārste protēziste", license: "OPL-05703", photoFile: "Agnė_light LT" },
     { name: "Odeta Venckutė", role: "Zobārste", license: "OPL-05163", photoFile: "Odeta-light LV" },
     { name: "Donatas Bitinas", role: "Implantācijas zobārsts", license: "OPL-05611", photoFile: "Donatas_light LV" },
     { name: "Donatas Kubilius", role: "Sejas un žokļu ķirurgs", license: "MPL-18980", photoFile: "Donatas_Kubliuslight LV" },

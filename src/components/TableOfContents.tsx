@@ -1,4 +1,3 @@
-import { useLang } from '../context/LanguageContext'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { motion, AnimatePresence } from "framer-motion"
@@ -36,8 +35,7 @@ function escapeId(id: string) {
     : id.replace(/([ #;?%&,.+*~\\':"!^$[\]()=>|\/@])/g, "\\$1")
 }
 
-export function TableOfContents({ sections, title: titleProp, rootRef, cta, mobileOnly = false }: TableOfContentsProps) {
-  const title = titleProp ?? (useLang() === 'lv' ? 'Saturs' : 'Turinys')
+export function TableOfContents({ sections, title = "Turinys", rootRef, cta, mobileOnly = false }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string>("")
   const [isOpen, setIsOpen] = useState(false)
   const tocRef = useRef<HTMLDivElement>(null)
@@ -178,7 +176,7 @@ export function TableOfContents({ sections, title: titleProp, rootRef, cta, mobi
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
               className="absolute top-full left-0 right-0 mt-2 bg-white border border-hairline-strong rounded-card p-3 max-h-[60vh] overflow-y-auto"
-              aria-label={title}
+              aria-label="Turinio navigacija"
             >
               {sections.map(({ id, label }, index) => (
                 <a
@@ -205,7 +203,7 @@ export function TableOfContents({ sections, title: titleProp, rootRef, cta, mobi
       </div>
 
       {/* Desktop TOC – sticky sidebar (visible on 2xl+, hidden if mobileOnly) */}
-      <nav className={`${mobileOnly ? 'hidden' : 'hidden 2xl:block'} sticky top-20 self-start w-56 shrink-0`} aria-label={title}>
+      <nav className={`${mobileOnly ? 'hidden' : 'hidden 2xl:block'} sticky top-20 self-start w-56 shrink-0`} aria-label="Turinio navigacija">
         <div className="bg-white rounded-card border border-hairline-strong p-5">
           <div className="flex items-center gap-2 mb-4 pb-3 border-b border-hairline-strong">
             <svg className="w-4 h-4 text-tide-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -22,9 +22,8 @@ export default function PakalpojumiLv() {
         copy={{
           kicker: 'Bangų klīnika',
           title: 'Pakalpojumi',
-          lead: 'Visaptveroša zobārsta palīdzība – no profilakses līdz implantiem. Izvēlieties interesējošo pakalpojumu.',
+          lead: 'Visaptveroša zobārsta palīdzība — no profilakses līdz implantiem. Izvēlieties jūs interesējošo pakalpojumu.',
           groupsLabel: 'Pakalpojumu grupas',
-          more: 'Uzzināt vairāk',
         }}
       />
     </>

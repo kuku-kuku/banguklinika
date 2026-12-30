@@ -64,10 +64,6 @@ export default function Map() {
               {isLv ? 'Atvērt Google Maps' : 'Atidaryti Google Maps'}
             </a>
           </div>
-
-          <p className="muted relative text-micro">
-            {isLv ? 'Karte tiek ielādēta no Google tikai pēc atvēršanas.' : 'Žemėlapis įkeliamas iš Google tik jį atvėrus.'}
-          </p>
         </div>
       )}
     </div>

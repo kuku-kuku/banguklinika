@@ -21,7 +21,6 @@ import Picture from './Picture'
 
 export type PreviewItem = {
   title: string
-  summary: string
   image: string
 }
 
@@ -111,7 +110,6 @@ export default function ServicePreview({ item }: { item: PreviewItem | null }) {
 
             <div className="px-4 pb-4 pt-1">
               <p className="text-small font-bold leading-snug">{item.title}</p>
-              <p className="muted mt-1.5 text-micro leading-relaxed">{item.summary}</p>
             </div>
           </div>
         </motion.div>

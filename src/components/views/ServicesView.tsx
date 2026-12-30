@@ -9,18 +9,16 @@ import ServicePreview, { type PreviewItem } from '../ServicePreview'
 import type { ServiceEntry, ServiceGroup } from '../../data/serviceCatalog'
 
 /* ─── Card ────────────────────────────────────────────────────────────────────
-   Was a title in a box. It now carries the one-line summary, and the hover
+   The hover
    state is where the life is: the card lifts, a turquoise wedge wipes in from
    the bottom-left — the same corner the wave-mask cuts elsewhere — and the
    arrow steps right. All of it is transform/opacity, so nothing re-lays-out. */
 function ServiceCard({
   svc,
-  more,
   onEnter,
   onLeave,
 }: {
   svc: ServiceEntry
-  more: string
   onEnter: () => void
   onLeave: () => void
 }) {
@@ -43,11 +41,9 @@ function ServiceCard({
         <h3 className="text-body font-bold leading-snug transition-colors duration-fast group-hover:text-tide-text">
           {svc.title}
         </h3>
-        <p className="muted mb-5 mt-2 text-micro leading-relaxed">{svc.summary}</p>
 
-        <span className="mt-auto inline-flex items-center gap-2 text-micro font-bold text-tide-text">
-          {more}
-          <Arrow className="h-3 w-3" />
+        <span aria-hidden className="mt-auto pt-5 text-tide-text">
+          <Arrow />
         </span>
       </div>
     </Link>
@@ -57,12 +53,10 @@ function ServiceCard({
 /* ─── Group ───────────────────────────────────────────────────────────────── */
 function Group({
   group,
-  t,
   onEnter,
   onLeave,
 }: {
   group: ServiceGroup
-  t: Copy
   onEnter: (item: PreviewItem) => void
   onLeave: () => void
 }) {
@@ -71,7 +65,6 @@ function Group({
       <header className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-h3 font-extrabold">{group.title}</h2>
-          <p className="muted measure mt-1.5 text-small leading-relaxed">{group.blurb}</p>
         </div>
       </header>
 
@@ -86,8 +79,7 @@ function Group({
           <AnimatedSection as="div" key={s.id} delay={Math.min(i, 7) * 0.05} className="h-full">
             <ServiceCard
               svc={s}
-              more={t.more}
-              onEnter={() => onEnter({ title: s.title, summary: s.summary, image: group.image })}
+              onEnter={() => onEnter({ title: s.title, image: group.image })}
               onLeave={onLeave}
             />
           </AnimatedSection>
@@ -97,7 +89,7 @@ function Group({
   )
 }
 
-type Copy = { kicker: string; title: string; lead: string; groupsLabel: string; more: string }
+type Copy = { kicker: string; title: string; lead: string; groupsLabel: string }
 
 export default function ServicesView({ groups, copy: t }: { groups: ServiceGroup[]; copy: Copy }) {
   const [preview, setPreview] = useState<PreviewItem | null>(null)
@@ -155,7 +147,6 @@ export default function ServicesView({ groups, copy: t }: { groups: ServiceGroup
           <Group
             key={g.id}
             group={g}
-            t={t}
             onEnter={setPreview}
             onLeave={() => setPreview(null)}
           />
