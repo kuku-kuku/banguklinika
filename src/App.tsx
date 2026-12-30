@@ -6,7 +6,6 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import TrailingSlashRedirect from './components/TrailingSlashRedirect'
-import BackToTop from './components/BackToTop'
 import MobileStickyBar from './components/MobileStickyBar'
 import InbankWidget from './components/InbankWidget'
 import WaveDivider from './components/WaveDivider'
@@ -65,7 +64,6 @@ export default function App() {
         {/* Wave transition into the charcoal footer. */}
         <WaveDivider from="var(--paper)" to="var(--ink)" crest />
         <Footer />
-        <BackToTop />
 
         <MobileStickyBar
           phone="+37067191399"

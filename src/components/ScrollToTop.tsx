@@ -26,8 +26,7 @@ export default function ScrollToTop() {
 
           const lenis = getLenis();
           if (lenis) {
-            const scrollMarginTop = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-            lenis.scrollTo(el, { offset: -scrollMarginTop, immediate: true });
+            lenis.scrollTo(el, { immediate: true });
           } else {
             el.scrollIntoView({ block: "start", behavior: "auto" });
           }

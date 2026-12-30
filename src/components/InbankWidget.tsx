@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 
 const FEATURES = [
@@ -19,9 +19,24 @@ function InbankLogo({ className }: { className?: string }) {
 export default function InbankWidget() {
   const [open, setOpen] = useState(false)
 
+  /* Pasiekus poraštę mygtukas pasitraukia, kad neuždengtų jos nuorodų. */
+  const [atFooter, setAtFooter] = useState(false)
+  useEffect(() => {
+    const footer = document.querySelector('footer.footer-dark')
+    if (!footer) return
+    const io = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting), {
+      rootMargin: '0px 0px -140px 0px',
+    })
+    io.observe(footer)
+    return () => io.disconnect()
+  }, [])
+  const hidden = atFooter && !open
+
   return (
     <div
-      className="flex fixed bottom-[calc(max(env(safe-area-inset-bottom,0px),10px)_+_82px)] left-1/2 -translate-x-1/2 md:bottom-32 md:left-8 md:translate-x-0 z-40 flex-col items-center md:items-start gap-2"
+      className={`flex fixed bottom-[calc(max(env(safe-area-inset-bottom,0px),10px)_+_82px)] left-1/2 -translate-x-1/2 md:bottom-32 md:left-8 md:translate-x-0 z-40 flex-col items-center md:items-start gap-2 transition-[opacity,visibility] duration-fast ${
+        hidden ? 'invisible opacity-0' : 'visible opacity-100'
+      }`}
       style={{ willChange: 'transform' }}
     >
       <AnimatePresence>

@@ -23,7 +23,9 @@ export default function PakalpojumiLv() {
           kicker: 'Bangų klīnika',
           title: 'Pakalpojumi',
           lead: 'Visaptveroša zobārsta palīdzība — no profilakses līdz implantiem. Izvēlieties jūs interesējošo pakalpojumu.',
-          groupsLabel: 'Pakalpojumu grupas',
+          toc: 'Saturs',
+          book: 'Pieteikties vizītei',
+          bookTo: '/lv/kontakti#registracija',
         }}
       />
     </>

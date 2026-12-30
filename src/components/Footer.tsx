@@ -258,7 +258,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="footer-dark">
+    <footer className="footer-dark pb-[calc(max(env(safe-area-inset-bottom,0px),10px)_+_78px)] md:pb-0">
       <div className="container-wide pb-12 pt-8 lg:pb-16 lg:pt-10">
         {/* Kontaktai – tai, ko poraštėje ieškoma dažniausiai */}
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">

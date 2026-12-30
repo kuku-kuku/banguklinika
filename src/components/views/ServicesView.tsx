@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../AnimatedSection'
 import Arrow from '../Arrow'
@@ -6,6 +6,7 @@ import RevealLines from '../RevealLines'
 import TideLine from '../TideLine'
 import WaveDivider from '../WaveDivider'
 import ServicePreview, { type PreviewItem } from '../ServicePreview'
+import { TableOfContents } from '../TableOfContents'
 import type { ServiceEntry, ServiceGroup } from '../../data/serviceCatalog'
 
 /* ─── Card ────────────────────────────────────────────────────────────────────
@@ -37,6 +38,14 @@ function ServiceCard({
         className="pointer-events-none absolute -bottom-px -left-px h-20 w-20 origin-bottom-left scale-0 rounded-bl-card bg-tide/10 transition-transform duration-mid ease-out-soft group-hover:scale-100"
       />
 
+      <img
+        src="/Asset 53@2x.png"
+        alt=""
+        aria-hidden
+        draggable={false}
+        className="pointer-events-none absolute -bottom-5 -right-5 h-24 w-24 select-none opacity-[0.16] transition-opacity duration-mid group-hover:opacity-[0.3]"
+      />
+
       <div className="relative z-10 flex h-full flex-col">
         <h3 className="text-body font-bold leading-snug transition-colors duration-fast group-hover:text-tide-text">
           {svc.title}
@@ -61,7 +70,7 @@ function Group({
   onLeave: () => void
 }) {
   return (
-    <section className="scroll-mt-28" id={group.id}>
+    <section className="scroll-mt-36 2xl:scroll-mt-24" id={group.id}>
       <header className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-h3 font-extrabold">{group.title}</h2>
@@ -89,9 +98,11 @@ function Group({
   )
 }
 
-type Copy = { kicker: string; title: string; lead: string; groupsLabel: string }
+type Copy = { kicker: string; title: string; lead: string; toc: string; book: string; bookTo: string }
 
 export default function ServicesView({ groups, copy: t }: { groups: ServiceGroup[]; copy: Copy }) {
+  const pageRef = useRef<HTMLDivElement>(null)
+  const sections = useMemo(() => groups.map((g) => ({ id: g.id, label: g.title })), [groups])
   const [preview, setPreview] = useState<PreviewItem | null>(null)
 
   return (
@@ -120,20 +131,6 @@ export default function ServicesView({ groups, copy: t }: { groups: ServiceGroup
               {t.lead}
             </p>
           </div>
-
-          {/* Jump links: 37 services is a long page, and the groups are the
-              fastest way into it. */}
-          <nav aria-label={t.groupsLabel} className="mt-10 flex flex-wrap gap-2">
-            {groups.map((g) => (
-              <a
-                key={g.id}
-                href={`#${g.id}`}
-                className="rounded-pill border border-hairline bg-paper px-4 py-2 text-micro font-semibold transition-colors duration-fast hover:border-tide hover:bg-tide/10"
-              >
-                {g.title}
-              </a>
-            ))}
-          </nav>
         </div>
 
         <TideLine className="relative z-10 -mt-2" weight={1.75} opacity={0.75} />
@@ -142,7 +139,14 @@ export default function ServicesView({ groups, copy: t }: { groups: ServiceGroup
       <WaveDivider from="var(--shell)" to="var(--paper)" />
 
       {/* ══ GROUPED GRID ═════════════════════════════════════════════════════ */}
-      <div className="container-wide space-y-16 pb-section pt-section-tight sm:space-y-20">
+      <div ref={pageRef} className="container-wide pb-section pt-section-tight 2xl:flex 2xl:items-start 2xl:gap-8">
+        <TableOfContents
+          sections={sections}
+          title={t.toc}
+          rootRef={pageRef}
+          cta={{ label: t.book, to: t.bookTo }}
+        />
+        <div className="min-w-0 flex-1 space-y-16 sm:space-y-20">
         {groups.map((g) => (
           <Group
             key={g.id}
@@ -151,6 +155,7 @@ export default function ServicesView({ groups, copy: t }: { groups: ServiceGroup
             onLeave={() => setPreview(null)}
           />
         ))}
+        </div>
       </div>
     </>
   )

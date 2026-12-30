@@ -15,7 +15,9 @@ export default function Services() {
           kicker: 'Bangų klinika',
           title: 'Paslaugos',
           lead: 'Visapusiška odontologo pagalba – nuo profilaktikos iki implantų. Pasirinkite dominančią paslaugą.',
-          groupsLabel: 'Paslaugų grupės',
+          toc: 'Turinys',
+          book: 'Registruotis vizitui',
+          bookTo: '/kontaktai#registracija',
         }}
       />
     </>

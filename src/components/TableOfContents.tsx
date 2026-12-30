@@ -115,8 +115,8 @@ export function TableOfContents({ sections, title = "Turinys", rootRef, cta, mob
         // pusiaukelėje – todėl čia scroll'inam per pačio Lenis scrollTo().
         const lenis = getLenis()
         if (lenis) {
-          const scrollMarginTop = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
-          lenis.scrollTo(el, { offset: -scrollMarginTop })
+          // Lenis pats atsižvelgia į scroll-margin-top, papildomo poslinkio nereikia
+          lenis.scrollTo(el)
         } else {
           el.scrollIntoView({ behavior: "smooth", block: "start" })
         }
